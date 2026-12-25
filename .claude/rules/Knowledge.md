@@ -6,6 +6,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 - `test.m14n.com` is the only web environment (Cloudflare Pages project `m14n-test`). Production has never been launched, so `m14n.com` not resolving is expected. (Confirmed by the maintainer, 2026-12-25)
 - The test site uses the backend at `api.m14n.com`, hosted on Railway.
 - Pushes to `main` that touch the web app deploy it to test through `deploy-web-test.yml`. It can also be run manually.
+- Test a database backup with `powershell -ExecutionPolicy Bypass -File scripts\test-backup-restore.ps1`. It restores the newest file from `Backups/m14n` in the home folder into a temporary Docker database and compares the row counts. Backups contain personal data: never upload them.
 - Database scripts in `backend/src/main/resources/db/migration` are applied by hand with `psql`. There is no Flyway.
 
 ## Secrets
