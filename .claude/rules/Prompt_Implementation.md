@@ -69,6 +69,7 @@ Please provide these details so I can implement the right solution.
 - Only code that goes to production counts. Tests, scripts, build scripts, documentation and generated files do not.
 - Design big features as a list of small iterations first, and agree on it with the maintainer.
 - No iteration breaks anything. After each one, the project compiles, all checks pass and the product works.
+- Hide unfinished features behind a feature flag, so that a big feature can go live in small steps.
 - Open one pull request at a time, with a short summary and a way to try the change.
 - **The maintainer merges every pull request.** Never merge or enable auto-merge. A merge into `main` goes live immediately.
 
