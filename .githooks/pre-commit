@@ -43,7 +43,7 @@ echo ""
 
 # Run detekt check (frontend multiplatform modules)
 echo "⏳ Running detekt..."
-./gradlew detektMetadataCommonMain --quiet
+./gradlew detektCommonMainSourceSet --quiet
 
 if [ $? -ne 0 ]; then
     echo ""

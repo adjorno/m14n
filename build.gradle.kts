@@ -35,14 +35,14 @@ subprojects {
 
     // Configure frontend-specific tools and configuration
     if (project.path.startsWith(":frontend")) {
-        apply(plugin = "io.gitlab.arturbosch.detekt")
+        apply(plugin = "dev.detekt")
 
-        plugins.withId("io.gitlab.arturbosch.detekt") {
-            configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
+        plugins.withId("dev.detekt") {
+            configure<dev.detekt.gradle.extensions.DetektExtension> {
                 buildUponDefaultConfig = true
                 config.setFrom(files("$rootDir/detekt.yml"))
             }
-            tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
+            tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
                 exclude { it.file.invariantSeparatorsPath.contains("/build/") }
             }
         }
