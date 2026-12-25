@@ -6,7 +6,10 @@ on:
     paths-ignore: [ "**/*.md" ]
   pull_request:
     branches: [ "main" ]
-    paths-ignore: [ "**/*.md" ]
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
   build-and-test:
@@ -14,19 +17,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A required check has to run for every pull request, so only the slow steps are skipped.
+      - name: Look for changes outside Markdown files
+        id: changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          predicate-quantifier: every
+          filters: |
+            code:
+              - "**"
+              - "!**/*.md"
+
       - name: Set up JDK 21
+        if: steps.changes.outputs.code == 'true'
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
 
       - name: Setup Gradle
+        if: steps.changes.outputs.code == 'true'
         uses: gradle/actions/setup-gradle@v5
 
       - name: Run ktlint (all modules)
+        if: steps.changes.outputs.code == 'true'
         run: ./gradlew ktlintCheck
 
       - name: Run detekt (frontend multiplatform modules)
+        if: steps.changes.outputs.code == 'true'
         run: ./gradlew detektMetadataCommonMain
 
       # Backend/libraries detekt - Disabled due to Kotlin version incompatibility
@@ -36,4 +54,5 @@ jobs:
       #   run: ./gradlew :backend:detekt :libraries:m14n-importer:detekt :libraries:data-source:billboard:detekt
 
       - name: Run unit tests
+        if: steps.changes.outputs.code == 'true'
         run: ./gradlew test
