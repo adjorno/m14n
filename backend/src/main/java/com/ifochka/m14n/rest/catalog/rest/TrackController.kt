@@ -12,6 +12,7 @@ import com.ifochka.m14n.rest.shared.ArtistNotFoundException
 import com.ifochka.m14n.rest.shared.M14n
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
 import jakarta.persistence.EntityManager
+import org.springframework.data.domain.Limit
 import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
@@ -49,12 +50,11 @@ class TrackController(
     override fun getTracks(
         artist: Artist,
         size: Int,
-    ): List<Track> {
-        val theTracks = mTrackRepository.findByArtist(artist)
-        val theResult = mTrackRepository
-            .sortByGlobalRank(TrackUtils.asTrackIds(theTracks), if (size == 0) theTracks.size else size)
-        return theResult
-    }
+    ): List<Track> =
+        mTrackRepository.findWithCollaborationsByGlobalRank(
+            artist,
+            if (size == 0) Limit.unlimited() else Limit.of(size),
+        )
 
     @RequestMapping(value = ["track/best"], method = [RequestMethod.GET])
     fun bestTracks(

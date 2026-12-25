@@ -1,5 +1,6 @@
 package com.ifochka.m14n.rest.catalog.domain
 
+import org.springframework.data.domain.Limit
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.CrudRepository
@@ -56,6 +57,16 @@ interface TrackRepository : CrudRepository<Track, Long> {
     )
 
     fun findByArtist(artist: Artist): List<Track>
+
+    @Query(
+        value = "select t from Track t join fetch t.artist join GlobalRankTrack r on r.trackId = t.id " +
+            "where t.artist = ?1 or t.id in (select ar.track.id from ArtistRelation ar where ar.memberArtist = ?1) " +
+            "order by r.rank",
+    )
+    fun findWithCollaborationsByGlobalRank(
+        artist: Artist,
+        limit: Limit,
+    ): List<Track>
 
     @Query(value = "SELECT * FROM TRACK ORDER BY RANDOM() LIMIT 1", nativeQuery = true)
     fun findRandom(): Track?
