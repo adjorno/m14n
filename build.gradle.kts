@@ -11,7 +11,6 @@ plugins {
     alias(libs.plugins.composeMultiplatform) apply false
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.kotlinMultiplatform) apply false
-    alias(libs.plugins.kotlinAndroid) apply false
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.buildkonfig) apply false
@@ -46,10 +45,7 @@ subprojects {
 
     // Configure frontend-specific tools and configuration
     if (project.path.startsWith(":frontend")) {
-        // detekt breaks the Android module with Kotlin 2.5 until the Android Gradle plugin 9 is used (issue 215)
-        if (project.path != ":frontend:androidApp") {
-            apply(plugin = "dev.detekt")
-        }
+        apply(plugin = "dev.detekt")
 
         plugins.withId("com.codingfeline.buildkonfig") {
             configure<com.codingfeline.buildkonfig.gradle.BuildKonfigExtension> {
