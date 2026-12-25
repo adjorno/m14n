@@ -85,7 +85,7 @@ Please provide these details so I can implement the right solution.
 
 ### Dependencies
 - Well-established open source libraries are welcome. Do not reinvent the wheel.
-- Keep dependencies updated, each update in its own pull request.
+- Keep dependencies updated. Small, related updates may share one pull request. Big ones, such as Gradle, Spring Boot, Kotlin, Compose and new major versions, stay separate.
 
 ---
 
