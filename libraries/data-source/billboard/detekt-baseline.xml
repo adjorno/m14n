@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:AllBBReader.kt:theFormatDate != theHtmlDate &amp;&amp; // Billboard mistake as always :-) !( "2018-11-10" == theHtmlDate &amp;&amp; "2018-11-03" == theFormatDate &amp;&amp; "Youtube" == theChartMetadata.name )</ID>
+    <ID>CyclomaticComplexMethod:AllBBReader.kt:@Throws(ParseException::class) private fun fetchChart</ID>
+    <ID>CyclomaticComplexMethod:RefetchInconsistentCharts.kt:fun compareCharts</ID>
+    <ID>LongMethod:AllBBReader.kt:@Throws(ParseException::class) private fun fetchChart</ID>
+    <ID>LoopWithTooManyJumpStatements:AllBBReader.kt:while</ID>
+    <ID>MagicNumber:AllBBReader.kt:12</ID>
+    <ID>MagicNumber:AllBBReader.kt:3</ID>
+    <ID>MagicNumber:AllBBReader.kt:4</ID>
+    <ID>MagicNumber:AllBBReader.kt:6000</ID>
+    <ID>MagicNumber:AllBBReader.kt:7</ID>
+    <ID>MagicNumber:BBDates.kt:12</ID>
+    <ID>MagicNumber:BBDates.kt:3</ID>
+    <ID>MagicNumber:BBDates.kt:4</ID>
+    <ID>MagicNumber:BBDates.kt:7</ID>
+    <ID>MagicNumber:BBHtmlParser.kt:BBHtmlParser$10</ID>
+    <ID>MagicNumber:BBHtmlParser.kt:BBHtmlParser$1000</ID>
+    <ID>MagicNumber:BBHtmlParser.kt:BBHtmlParser$1024</ID>
+    <ID>MagicNumber:BBHtmlParser.kt:BBHtmlParser$60</ID>
+    <ID>MagicNumber:RefetchInconsistentCharts.kt:10</ID>
+    <ID>MagicNumber:RefetchInconsistentCharts.kt:3000</ID>
+    <ID>MagicNumber:RefetchInconsistentCharts.kt:80</ID>
+    <ID>PrintStackTrace:AllBBReader.kt:e</ID>
+    <ID>PrintStackTrace:BB.kt:BB$e</ID>
+    <ID>PrintStackTrace:HtmlChartDateParser.kt:CompositeHtmlChartDateParser$e</ID>
+    <ID>PrintStackTrace:HtmlChartListParser.kt:CompositeChartListParser$e</ID>
+    <ID>PrintStackTrace:RefetchInconsistentCharts.kt:e</ID>
+    <ID>StringShouldBeRawString:JsoupKt.kt:"Attribute with the key \"${key}\" has not been found inside the node \"${nodeName()}\""</ID>
+    <ID>StringShouldBeRawString:JsoupKt.kt:"Element with the id \"${id}\" has not been found inside the element \"${tagName()}\""</ID>
+    <ID>StringShouldBeRawString:JsoupKt.kt:"Elements with the class \"${className}\" have not been found inside the element \"${tagName()}\""</ID>
+    <ID>StringShouldBeRawString:JsoupKt.kt:"Elements with the tag \"${tag}\" have not been found inside the element \"${tagName()}\""</ID>
+    <ID>SwallowedException:CurrentTrackElementParser.kt:CurrentTrackElementParser$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AllBBReader.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CurrentTrackElementParser.kt:CurrentTrackElementParser$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:RefetchInconsistentCharts.kt:e: Exception</ID>
+  </CurrentIssues>
+</SmellBaseline>

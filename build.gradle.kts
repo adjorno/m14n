@@ -33,19 +33,20 @@ subprojects {
         }
     }
 
+    plugins.withId("dev.detekt") {
+        configure<dev.detekt.gradle.extensions.DetektExtension> {
+            buildUponDefaultConfig = true
+            config.setFrom(files("$rootDir/detekt.yml"))
+            baseline = file("detekt-baseline.xml")
+        }
+        tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+            exclude { it.file.invariantSeparatorsPath.contains("/build/") }
+        }
+    }
+
     // Configure frontend-specific tools and configuration
     if (project.path.startsWith(":frontend")) {
         apply(plugin = "dev.detekt")
-
-        plugins.withId("dev.detekt") {
-            configure<dev.detekt.gradle.extensions.DetektExtension> {
-                buildUponDefaultConfig = true
-                config.setFrom(files("$rootDir/detekt.yml"))
-            }
-            tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-                exclude { it.file.invariantSeparatorsPath.contains("/build/") }
-            }
-        }
 
         plugins.withId("com.codingfeline.buildkonfig") {
             configure<com.codingfeline.buildkonfig.gradle.BuildKonfigExtension> {
