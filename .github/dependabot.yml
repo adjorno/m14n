@@ -20,6 +20,12 @@ updates:
           - "org.jetbrains.compose"
           - "org.jetbrains.compose:*"
           - "org.jetbrains.compose.*"
+    # Bigger Compose updates often need a newer Android SDK or build plugin, so they are done by hand.
+    ignore:
+      - dependency-name: "org.jetbrains.compose*"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
 
   - package-ecosystem: github-actions
     directory: /
