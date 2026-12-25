@@ -161,6 +161,20 @@
       "size": 20,
       "start_date": "2010-07-17",
       "prefix": "summer-songs"
+    },
+    {
+      "name": "Afrobeats",
+      "folder": "billboard-u-s-afrobeats-songs",
+      "size": 50,
+      "start_date": "2022-04-02",
+      "prefix": "afrobeats"
+    },
+    {
+      "name": "Soundtracks",
+      "folder": "soundtracks",
+      "size": 25,
+      "start_date": "2001-06-30",
+      "prefix": "soundtracks"
     }
   ]
 }
