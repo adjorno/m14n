@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import java.time.LocalDate
 
 @RestController
 class TrackController(
@@ -59,14 +60,20 @@ class TrackController(
     fun bestTracks(
         @RequestParam(name = "chart_id") chartId: Long,
         @RequestParam(value = "from", required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING)
-        from: String?,
+        from: LocalDate?,
         @RequestParam(value = "to", required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING)
-        to: String?,
+        to: LocalDate?,
         @RequestParam(value = "size", required = false, defaultValue = "100") size: Int,
     ): Iterable<Track> {
         @Suppress("UNCHECKED_CAST")
-        val results = mEntityManager.createNativeQuery(TrackUtils.getBestTracksQuery(chartId, size, from, to))
-            .resultList as List<Array<Any>>
+        val results = mEntityManager
+            .createNativeQuery(TrackUtils.getBestTracksQuery(hasFrom = from != null, hasTo = to != null))
+            .setParameter("chartId", chartId)
+            .setParameter("size", size)
+            .apply {
+                from?.let { setParameter("from", it) }
+                to?.let { setParameter("to", it) }
+            }.resultList as List<Array<Any>>
 
         return results.map { row ->
             val artist = Artist(
