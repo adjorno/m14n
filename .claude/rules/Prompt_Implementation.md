@@ -86,6 +86,7 @@ Please provide these details so I can implement the right solution.
 ### Dependencies
 - Well-established open source libraries are welcome. Do not reinvent the wheel.
 - Keep dependencies updated. Small, related updates may share one pull request. Big ones, such as Gradle, Spring Boot, Kotlin, Compose and new major versions, stay separate.
+- Read the release notes of every version that is skipped. The pull request says what could break and what could be useful for M14N.
 
 ---
 
