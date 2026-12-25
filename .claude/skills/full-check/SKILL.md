@@ -11,7 +11,7 @@ This skill runs all quality checks and builds to ensure the project is in a heal
 ## Checks Performed
 
 1. **ktlintCheck** - Verify Kotlin code style compliance
-2. **detekt** - Static code analysis (frontend modules only)
+2. **detekt** - Static code analysis (all modules)
 3. **test** - Run all unit and integration tests
 4. **build** - Compile and build all modules
 5. **Gradle cleanup** - Stop daemons to free resources
@@ -25,9 +25,9 @@ Run the following commands sequentially:
 echo "Running ktlint..."
 ./gradlew ktlintCheck
 
-# Step 2: detekt (frontend only due to Kotlin version compatibility)
+# Step 2: detekt
 echo "Running detekt..."
-./gradlew detektCommonMainSourceSet
+./gradlew detektCommonMainSourceSet :backend:detekt :libraries:m14n-importer:detekt :libraries:data-source:billboard:detekt
 
 # Step 3: Run tests
 echo "Running tests..."

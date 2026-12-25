@@ -41,9 +41,9 @@ fi
 
 echo ""
 
-# Run detekt check (frontend multiplatform modules)
+# Run detekt check (all modules)
 echo "⏳ Running detekt..."
-./gradlew detektCommonMainSourceSet --quiet
+./gradlew detektCommonMainSourceSet :backend:detekt :libraries:m14n-importer:detekt :libraries:data-source:billboard:detekt --quiet
 
 if [ $? -ne 0 ]; then
     echo ""

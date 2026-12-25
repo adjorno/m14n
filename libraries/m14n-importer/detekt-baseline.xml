@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:ChartPositionImporter.kt:ChartPositionImporter$fun importChartPositions</ID>
+    <ID>MagicNumber:ChartImporter.kt:ChartImporter$3</ID>
+    <ID>MagicNumber:ChartImporter.kt:ChartImporter$4</ID>
+    <ID>MagicNumber:ChartPositionImporter.kt:ChartPositionImporter$3</ID>
+    <ID>MagicNumber:ChartPositionImporter.kt:ChartPositionImporter$4</ID>
+    <ID>MagicNumber:ChartPositionImporter.kt:ChartPositionImporter$5</ID>
+    <ID>MagicNumber:ChartPositionImporter.kt:ChartPositionImporter$6</ID>
+    <ID>MagicNumber:ChartPositionImporter.kt:ChartPositionImporter$7</ID>
+    <ID>MagicNumber:ChartPositionImporter.kt:ChartPositionImporter$8</ID>
+    <ID>MagicNumber:ChartPositionImporter.kt:ChartPositionImporter$9</ID>
+    <ID>MagicNumber:ProgressTracker.kt:ProgressTracker$80</ID>
+    <ID>MagicNumber:TrackImporter.kt:TrackImporter$3</ID>
+    <ID>NestedBlockDepth:ChartPositionImporter.kt:ChartPositionImporter$fun importChartPositions</ID>
+    <ID>PrintStackTrace:DatabaseConnection.kt:DatabaseConnection$e</ID>
+    <ID>PrintStackTrace:Importer.kt:e</ID>
+    <ID>SwallowedException:ChartPositionImporter.kt:ChartPositionImporter$e: Exception</ID>
+    <ID>SwallowedException:DatabaseConnection.kt:DatabaseConnection$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BillboardImporter.kt:BillboardImporter$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChartPositionImporter.kt:ChartPositionImporter$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DatabaseConnection.kt:DatabaseConnection$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Importer.kt:e: Exception</ID>
+    <ID>TooGenericExceptionThrown:BillboardImporter.kt:BillboardImporter$throw RuntimeException("Failed to connect to database. Please check your configuration.")</ID>
+    <ID>TooGenericExceptionThrown:BillboardImporter.kt:BillboardImporter$throw RuntimeException("Metadata file not found: ${metadataFile.absolutePath}")</ID>
+    <ID>TooGenericExceptionThrown:DatabaseConnection.kt:DatabaseConnection$throw RuntimeException("Failed to connect to database: ${e.message}", e)</ID>
+    <ID>TooGenericExceptionThrown:DatabaseConnection.kt:DatabaseConnection$throw RuntimeException("PostgreSQL JDBC driver not found", e)</ID>
+  </CurrentIssues>
+</SmellBaseline>

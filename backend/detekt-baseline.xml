@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:DuplicateController.kt:DuplicateController$@Transactional @RequestMapping(value = ["/duplicate/checkCollaborations"], method = [RequestMethod.POST]) fun removeDuplicateCollaborationsAPI</ID>
+    <ID>CyclomaticComplexMethod:DuplicateController.kt:DuplicateController$override fun checkLastWeek</ID>
+    <ID>LongMethod:DuplicateController.kt:DuplicateController$override fun checkLastWeek</ID>
+    <ID>LoopWithTooManyJumpStatements:ChartTrackHistoryService.kt:ChartTrackHistoryService$for</ID>
+    <ID>LoopWithTooManyJumpStatements:DayTrackService.kt:DayTrackService$for</ID>
+    <ID>LoopWithTooManyJumpStatements:DuplicateController.kt:DuplicateController$for</ID>
+    <ID>LoopWithTooManyJumpStatements:TrendsController.kt:TrendsController$for</ID>
+    <ID>LoopWithTooManyJumpStatements:TrendsService.kt:TrendsService$for</ID>
+    <ID>MagicNumber:DayTrackService.kt:DayTrackService$13L</ID>
+    <ID>MagicNumber:DuplicateController.kt:DuplicateController$100</ID>
+    <ID>MagicNumber:DuplicateController.kt:DuplicateController$500</ID>
+    <ID>MagicNumber:TrendsService.kt:TrendsService.Companion$13L</ID>
+    <ID>MagicNumber:TrendsService.kt:TrendsService.Companion$17L</ID>
+    <ID>MagicNumber:TrendsService.kt:TrendsService.Companion$18L</ID>
+    <ID>NestedBlockDepth:DuplicateController.kt:DuplicateController$@Transactional @RequestMapping(value = ["/duplicate/checkTracks"], method = [RequestMethod.POST]) fun checkTracksAPI</ID>
+    <ID>NestedBlockDepth:DuplicateController.kt:DuplicateController$override fun checkLastWeek</ID>
+    <ID>ReturnCount:ArtistUtils.kt:ArtistUtils$@JvmStatic fun optimizeDuetWith: String</ID>
+    <ID>ReturnCount:AuthController.kt:AuthController$@PostMapping("/apple/callback", consumes = [MediaType.APPLICATION_FORM_URLENCODED_VALUE]) fun appleCallback: ResponseEntity&lt;Unit&gt;</ID>
+    <ID>ReturnCount:ChartUpdateService.kt:ChartUpdateService$private fun importChart: Pair&lt;String, String&gt;?</ID>
+    <ID>ReturnCount:DuplicateArtistResolverService.kt:DuplicateArtistResolverService$override fun prepareRename: Boolean</ID>
+    <ID>ReturnCount:PlayIntegrityService.kt:PlayIntegrityService$override fun verify: IntegrityVerdict</ID>
+    <ID>StringShouldBeRawString:ArtistRepository.kt:ArtistRepository$"SELECT ARTIST._ID, ARTIST.NAME, ARTIST.NAME_NORMALIZED FROM ARTIST\n" + "LEFT JOIN GLOBAL_RANK_ARTIST ON GLOBAL_RANK_ARTIST.ARTIST_ID = ARTIST._ID\n" + "WHERE ARTIST._ID IN (?1)\n" + "ORDER BY GLOBAL_RANK_ARTIST.RANK NULLS LAST, ARTIST.NAME\n" + "LIMIT ?2"</ID>
+    <ID>StringShouldBeRawString:ArtistRepository.kt:ArtistRepository$"SELECT ARTIST._ID, ARTIST.NAME, ARTIST.NAME_NORMALIZED FROM GLOBAL_RANK_ARTIST\n" + "INNER JOIN ARTIST ON ARTIST._ID = GLOBAL_RANK_ARTIST.ARTIST_ID\n" + "WHERE GLOBAL_RANK_ARTIST.RANK &gt;= ?1 AND GLOBAL_RANK_ARTIST.RANK &lt; ?2\n" + "ORDER BY GLOBAL_RANK_ARTIST.RANK"</ID>
+    <ID>StringShouldBeRawString:ArtistUtils.kt:ArtistUtils$"( &amp; )|" + "(, )|" + "( and )|" + "( vs\\.? )|" + "( feat\\.? )|" + "( y )|" + "( / )|" + "( presents )|" + "( pres\\.? )|" + "( starr?ing )|" + "( introducing )|" + "| ( \\+ )".toRegex()</ID>
+    <ID>StringShouldBeRawString:ChartTrackRepository.kt:ChartTrackRepository$"SELECT _RANK FROM CHART_TRACK\n" + " INNER JOIN TRACK ON TRACK._ID = CHART_TRACK.TRACK_ID\n" + " INNER JOIN CHART_LIST ON CHART_TRACK.CHART_LIST_ID = CHART_LIST._ID\n" + " WHERE CHART_TRACK.CHART_LIST_ID IN (\n" + " SELECT CHART_LIST.PREVIOUS_CHART_LIST_ID FROM CHART_LIST\n" + " INNER JOIN CHART_TRACK ON CHART_TRACK.CHART_LIST_ID = CHART_LIST._ID\n" + " WHERE CHART_TRACK._ID = :id)\n" + " AND TRACK_ID IN (\n" + " SELECT TRACK_ID FROM CHART_TRACK\n" + " WHERE CHART_TRACK._ID = :id)"</ID>
+    <ID>StringShouldBeRawString:FirebaseConfig.kt:FirebaseConfig$"No Firebase credentials configured. Set one of:\n" + " FIREBASE_SERVICE_ACCOUNT_PATH=/path/to/sa.json in ~/.gradle/gradle.properties\n" + " FIREBASE_SERVICE_ACCOUNT_JSON=&lt;json&gt; env var\n" + " USE_FIREBASE_EMULATOR=true in ~/.gradle/gradle.properties"</ID>
+    <ID>StringShouldBeRawString:GlobalRankArtistRepository.kt:GlobalRankArtistRepository$"INSERT INTO GLOBAL_RANK_ARTIST (ARTIST_ID)\n" + "SELECT ARTIST._ID FROM CHART_LIST\n" + "JOIN CHART_TRACK ON CHART_LIST._ID = CHART_TRACK.CHART_LIST_ID\n" + "JOIN CHART ON CHART._ID = CHART_LIST.CHART_ID\n" + "JOIN TRACK ON TRACK._ID = CHART_TRACK.TRACK_ID\n" + "JOIN ARTIST ON ARTIST._ID = TRACK.ARTIST_ID\n" + "GROUP BY ARTIST_ID ORDER BY SUM((LIST_SIZE + 1 - _RANK) * (LIST_SIZE + 1 - _RANK)) DESC"</ID>
+    <ID>StringShouldBeRawString:GlobalRankArtistRepository.kt:GlobalRankArtistRepository$"INSERT INTO GLOBAL_RANK_ARTIST (ARTIST_ID)\n" + "SELECT ARTIST._ID \n" + "FROM ARTIST \n" + "WHERE ARTIST._ID NOT IN \n" + "(SELECT ARTIST_ID \n" + "FROM GLOBAL_RANK_ARTIST)"</ID>
+    <ID>StringShouldBeRawString:GlobalRankTrackRepository.kt:GlobalRankTrackRepository$"INSERT INTO GLOBAL_RANK_TRACK (TRACK_ID)\n" + "SELECT TRACK._ID FROM CHART_LIST\n" + "JOIN CHART_TRACK ON CHART_LIST._ID = CHART_TRACK.CHART_LIST_ID\n" + "JOIN CHART ON CHART._ID = CHART_LIST.CHART_ID\n" + "JOIN TRACK ON TRACK._ID = CHART_TRACK.TRACK_ID\n" + "JOIN ARTIST ON ARTIST._ID = TRACK.ARTIST_ID\n" + "GROUP BY TRACK_ID\n" + "ORDER BY SUM((LIST_SIZE + 1 - _RANK) * (LIST_SIZE + 1 - _RANK)) DESC,\n" + "ARTIST.NAME, TRACK.TITLE"</ID>
+    <ID>StringShouldBeRawString:SearchController.kt:SearchController.Companion$"(?i)" + "(and)" + "|(vs\\.?)" + "|(feat\\.?)" + "|(featuring)" + "|(presents)" + "|(^pres\\.?\$)" + "|(introducing)" + "|(starr?ing)" + "|(y)"</ID>
+    <ID>StringShouldBeRawString:SearchController.kt:SearchController.Companion$"(\\)|\\])?(\\s+|^|$)(\\(|\\[)?"</ID>
+    <ID>StringShouldBeRawString:TrackRepository.kt:TrackRepository$"SELECT CT1.TRACK_ID FROM CHART_TRACK CT1\n" + "INNER JOIN CHART_LIST ON CHART_LIST._ID = CT1.CHART_LIST_ID\n" + "INNER JOIN WEEK ON WEEK.WEEK_ID = CHART_LIST.WEEK_ID\n" + "INNER JOIN TRACK ON TRACK._ID = CT1.TRACK_ID\n" + "INNER JOIN\n" + " (\n" + " SELECT TRACK_ID, MIN(WEEK.DATE) MINWEEK FROM CHART_TRACK CT2\n" + " INNER JOIN CHART_LIST ON CHART_LIST._ID = CT2.CHART_LIST_ID\n" + " INNER JOIN WEEK ON WEEK.WEEK_ID = CHART_LIST.WEEK_ID\n" + " GROUP BY TRACK_ID\n" + " ) T ON CT1.TRACK_ID = T.TRACK_ID AND DATE = T.MINWEEK\n" + "WHERE DATE LIKE CONCAT('%-', ?1)"</ID>
+    <ID>StringShouldBeRawString:TrackRepository.kt:TrackRepository$"SELECT TRACK.TITLE FROM TRACK\n" + "WHERE ARTIST_ID IN (?1, ?2)\n" + "GROUP BY TRACK.TITLE\n" + "HAVING COUNT(*) &gt; 1\n"</ID>
+    <ID>StringShouldBeRawString:TrackRepository.kt:TrackRepository$"SELECT TRACK._ID, TRACK.TITLE, TRACK.ARTIST_ID, TRACK.ARTIST_NAME, " + "TRACK.FIRST_CHART_DATE, TRACK.PEAK_GLOBAL_RANK, TRACK.TOTAL_WEEKS_ON_CHART " + "FROM GLOBAL_RANK_TRACK\n" + "INNER JOIN TRACK ON TRACK._ID = GLOBAL_RANK_TRACK.TRACK_ID\n" + "INNER JOIN ARTIST ON ARTIST._id = TRACK.ARTIST_ID\n" + "WHERE GLOBAL_RANK_TRACK.RANK &gt;= ?1 AND GLOBAL_RANK_TRACK.RANK &lt; ?2\n" + "ORDER BY GLOBAL_RANK_TRACK.RANK"</ID>
+    <ID>StringShouldBeRawString:TrackRepository.kt:TrackRepository$"SELECT TRACK._ID, TRACK.TITLE, TRACK.ARTIST_ID, TRACK.ARTIST_NAME, " + "TRACK.FIRST_CHART_DATE, TRACK.PEAK_GLOBAL_RANK, TRACK.TOTAL_WEEKS_ON_CHART " + "FROM GLOBAL_RANK_TRACK\n" + "INNER JOIN TRACK ON TRACK._ID = GLOBAL_RANK_TRACK.TRACK_ID\n" + "INNER JOIN ARTIST ON ARTIST._id = TRACK.ARTIST_ID\n" + "WHERE TRACK_ID IN (?1)\n" + "ORDER BY GLOBAL_RANK_TRACK.RANK\n" + "LIMIT ?2"</ID>
+    <ID>SwallowedException:AdminController.kt:AdminController$e: FirebaseAuthException</ID>
+    <ID>SwallowedException:ChartUpdateService.kt:ChartUpdateService$e: NullPointerException</ID>
+    <ID>ThrowsCount:FirebaseConfig.kt:FirebaseConfig$@Bean fun firebaseApp: FirebaseApp</ID>
+    <ID>ThrowsCount:FirebaseJwtDecoder.kt:FirebaseJwtDecoder$override fun decode: Jwt</ID>
+    <ID>TooGenericExceptionCaught:ChartUpdateService.kt:ChartUpdateService$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:FirebaseFcmService.kt:FirebaseFcmService$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:UpdateController.kt:UpdateController$e: Exception</ID>
+    <ID>TooManyFunctions:ArtistUtils.kt:ArtistUtils</ID>
+    <ID>TooManyFunctions:ChartTrackRepository.kt:ChartTrackRepository : CrudRepository</ID>
+    <ID>TooManyFunctions:DuplicateController.kt:DuplicateController : IDuplicateController</ID>
+  </CurrentIssues>
+</SmellBaseline>

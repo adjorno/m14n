@@ -26,5 +26,5 @@ jobs:
             */src/test/* */src/*Test/*
             *.md *.kts *.toml *.json *.yml *.yaml *.sh *.rb *.bat *.svg *.podspec *.pbxproj *.lock
             gradlew gradle/* gradle.properties */gradle.properties */Podfile
-            .github/* .githooks/* .claude/* .idea/*
+            .github/* .githooks/* .claude/* .idea/* */detekt-baseline.xml
             .gitignore */.gitignore .gitattributes */.gitattributes .editorconfig
