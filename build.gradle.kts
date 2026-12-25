@@ -46,7 +46,10 @@ subprojects {
 
     // Configure frontend-specific tools and configuration
     if (project.path.startsWith(":frontend")) {
-        apply(plugin = "dev.detekt")
+        // detekt breaks the Android module with Kotlin 2.5 until the Android Gradle plugin 9 is used (issue 215)
+        if (project.path != ":frontend:androidApp") {
+            apply(plugin = "dev.detekt")
+        }
 
         plugins.withId("com.codingfeline.buildkonfig") {
             configure<com.codingfeline.buildkonfig.gradle.BuildKonfigExtension> {
