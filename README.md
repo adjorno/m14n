@@ -74,3 +74,4 @@ MIT License — See LICENSE file for details.
 
 For bugs, feature requests, or questions open an issue or contact via personal message.
 All contributions will be reviewed and implemented by the maintainer.
+
