@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    # Broken or malicious releases are usually noticed within a few days.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: Build
+    groups:
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin:*"
+          - "org.jetbrains.kotlin.*"
+      compose-multiplatform:
+        patterns:
+          - "org.jetbrains.compose"
+          - "org.jetbrains.compose:*"
+          - "org.jetbrains.compose.*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: CI
