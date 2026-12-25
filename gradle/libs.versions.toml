@@ -10,8 +10,8 @@ kotlinxCoroutines = "1.11.0"
 kotlinxDatetime = "0.7.1"
 
 # Compose Multiplatform & Android
-agp = "8.13.2"
-android-compileSdk = "36"
+agp = "9.3.3"
+android-compileSdk = "37"
 android-minSdk = "24"
 android-targetSdk = "36"
 
@@ -145,7 +145,6 @@ multiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", versio
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
-kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }

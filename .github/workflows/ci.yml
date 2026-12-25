@@ -46,7 +46,7 @@ jobs:
 
       - name: Run detekt (all modules)
         if: steps.changes.outputs.code == 'true'
-        run: ./gradlew detektCommonMainSourceSet :backend:detekt :libraries:m14n-importer:detekt :libraries:data-source:billboard:detekt
+        run: ./gradlew detektCommonMainSourceSet :frontend:androidApp:detekt :backend:detekt :libraries:m14n-importer:detekt :libraries:data-source:billboard:detekt
 
       - name: Run unit tests
         if: steps.changes.outputs.code == 'true'
