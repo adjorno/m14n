@@ -44,9 +44,9 @@
 - ❌ `BaseUserService` (generic, not descriptive)
 
 ### Class Size Limit
-- **Maximum 100 meaningful lines of code per class**
+- **About 100 meaningful lines of code per class.** This is a guideline, not a hard limit
 - Excludes comments, blank lines, and imports
-- If a class exceeds this limit, refactor into smaller, focused classes
+- If a class is much longer, consider smaller, focused classes. Do not split a class only to meet the number
 - Promotes single responsibility principle and maintainability
 
 ## Dependency Inversion Principle
@@ -221,6 +221,10 @@ fun createUser(
 // ✅ OK: Single line - no trailing comma needed
 createUser(name = "John", email = "john@example.com", isActive = true, role = "admin")
 ```
+
+## Comments
+- Write almost no comments. Clear names explain what the code does.
+- A comment only says why something is unusual, for example "Billboard skipped this week in 1962".
 
 ## Rationale
 
