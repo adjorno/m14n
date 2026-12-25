@@ -15,3 +15,8 @@
 ## This Repository Is Public
 - Never write secrets, tokens, keys, personal data, or paths and names from a personal machine into it.
 - Never ask for secrets in chat. Say where the maintainer should put them.
+
+## Messages
+- Be concise but specific. Each message must make sense on its own.
+- For every step the maintainer has to do, name the device, the application and the exact window, tab or button.
+- Repeat a link or location instead of referring to an earlier message.
