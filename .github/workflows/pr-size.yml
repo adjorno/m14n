@@ -1,0 +1,30 @@
+name: Pull request size
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  pr-size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: CodelyTV/pr-size-labeler@19c335e7695ba922de938806dd129f0a9b992644 # v1.12.0
+        with:
+          xs_max_size: '10'
+          s_max_size: '50'
+          m_max_size: '100'
+          l_max_size: '200'
+          fail_if_xl: 'true'
+          message_if_xl: >-
+            This pull request changes or adds 200 or more lines of production code.
+            Please split it into smaller steps that do not break anything.
+          ignore_line_deletions: 'true'
+          files_to_ignore: >-
+            */src/test/* */src/*Test/*
+            *.md *.kts *.toml *.json *.yml *.yaml *.sh *.rb *.bat *.svg *.podspec *.pbxproj *.lock
+            gradlew gradle/* gradle.properties */gradle.properties */Podfile
+            .github/* .githooks/* .claude/* .idea/*
+            .gitignore */.gitignore .gitattributes */.gitattributes .editorconfig
