@@ -62,146 +62,30 @@ Please provide these details so I can implement the right solution.
 
 ---
 
-## 2. Iterative Development with Manual Review
+## 2. Small Iterations
 
-### Rule
-**Plan feature development in iterations where each iteration:**
-- Contains **maximum 200 changed/added lines of code**
-- Keeps the project in a **working, non-broken state**
-- Is **manually reviewed and committed** before proceeding to the next iteration
+### Pull Requests
+- **Fewer than 200 changed or added lines** in every pull request.
+- Only code that goes to production counts. Tests, scripts, build scripts, documentation and generated files do not.
+- Design big features as a list of small iterations first, and agree on it with the maintainer.
+- No iteration breaks anything. After each one, the project compiles, all checks pass and the product works.
+- Hide unfinished features behind a feature flag, so that a big feature can go live in small steps.
+- Open one pull request at a time, with a short summary and a way to try the change.
+- **The maintainer merges every pull request.** Never merge or enable auto-merge. A merge into `main` goes live immediately.
 
-### Guidelines
+### Issues
+- One thing at a time. Every finding becomes its own small GitHub issue in `adjorno/m14n`, and is addressed later.
+- When the maintainer confirms that work is needed, create an issue for it.
+- An issue must be complete on its own, so that another person or agent can solve it without additional context.
+- Check for an existing issue first.
 
-#### Iteration Size
-- **Maximum 200 lines** changed/added per iteration
-- Count only meaningful code (exclude comments, blank lines, imports)
-- If a feature requires more, break it into logical iterations
-- Each iteration should deliver a complete, testable increment
+### Boy Scout Rule
+- Leave code better than you found it. Fix small violations of the rules nearby, or create an issue.
+- The goal is a consistent code base that follows these rules.
 
-#### Project State
-- After each iteration, the project **MUST compile**
-- After each iteration, existing tests **MUST pass**
-- After each iteration, the app **MUST be runnable** (if applicable)
-- No breaking changes within an iteration
-- Use feature flags if needed to hide incomplete features
-
-#### Review Process
-After completing each iteration:
-
-1. **STOP and present the changes:**
-   - Summary of what was implemented
-   - Files changed and line count
-   - How to test the changes
-   - What's next in the following iteration
-
-2. **WAIT for manual review:**
-   - User reviews the code
-   - User tests the functionality
-   - User approves or requests changes
-
-3. **COMMIT only after approval:**
-   - User commits the changes (or asks you to commit)
-   - Move to next iteration only after commit
-
-### Iteration Planning Template
-
-When starting a feature, present a plan:
-
-```markdown
-## Feature: [Feature Name]
-
-### Iteration Plan
-
-**Iteration 1:** [Description]
-- Files: [List of files to change]
-- Estimated lines: ~[N] lines
-- Deliverable: [What will work after this iteration]
-- Testing: [How to verify it works]
-
-**Iteration 2:** [Description]
-- Files: [List of files to change]
-- Estimated lines: ~[N] lines
-- Deliverable: [What will work after this iteration]
-- Testing: [How to verify it works]
-
-**Iteration 3:** [Description]
-- ...
-
-Shall I proceed with Iteration 1?
-```
-
-### After Each Iteration
-
-```markdown
-## ✅ Iteration [N] Complete
-
-### Changes Summary
-- [File 1]: Added X lines (description)
-- [File 2]: Modified Y lines (description)
-- **Total: ~[N] lines changed/added**
-
-### What Works Now
-- [Feature/functionality that now works]
-
-### Testing Instructions
-1. [Step 1 to verify]
-2. [Step 2 to verify]
-3. Expected result: [What should happen]
-
-### Next Iteration
-- [Brief description of what's next]
-
-**Please review, test, and commit these changes before I proceed to Iteration [N+1].**
-```
-
-### Examples
-
-**❌ BAD - One big implementation:**
-```
-User: "Add user authentication with login, signup, password reset, and OAuth"
-Assistant: *Implements entire authentication system in one go - 1200 lines*
-```
-
-**✅ GOOD - Iterative approach:**
-```
-User: "Add user authentication with login, signup, password reset, and OAuth"
-Assistant: I'll break this into iterations of max 200 lines each:
-
-**Iteration 1:** Basic data models and interfaces (~150 lines)
-- Create User model
-- Create AuthRepository interface
-- Create AuthService interface
-- Add to DI configuration
-
-**Iteration 2:** Login UI and ViewModel (~180 lines)
-- LoginScreen composable
-- LoginViewModel with state management
-- Form validation
-- Navigation integration
-
-**Iteration 3:** Login API implementation (~160 lines)
-- Implement AuthRepository with Ktor
-- Handle login API calls
-- Token storage
-- Error handling
-
-**Iteration 4:** Signup UI and flow (~180 lines)
-- SignupScreen composable
-- SignupViewModel
-- Connect to AuthRepository
-
-**Iteration 5:** Password reset flow (~150 lines)
-- Password reset UI
-- Email verification
-- Reset token handling
-
-**Iteration 6:** OAuth integration (~200 lines)
-- Google OAuth setup
-- OAuth flow implementation
-- Account linking
-
-Shall I start with Iteration 1?
-```
+### Dependencies
+- Well-established open source libraries are welcome. Do not reinvent the wheel.
+- Keep dependencies updated, each update in its own pull request.
 
 ---
 
@@ -285,7 +169,7 @@ ls frontend/composeApp/build/dist/wasmJs/productionExecutable/
 ## Summary
 
 1. **When in doubt, ASK** - Never assume unclear requirements
-2. **Small iterations** - Max 200 lines per iteration
+2. **Small iterations** - Fewer than 200 lines of production code per pull request
 3. **Always working** - Keep project compilable and runnable
-4. **Manual review** - Wait for approval before next iteration
+4. **The maintainer merges** - Never merge a pull request yourself
 5. **Incremental value** - Each iteration delivers something testable
