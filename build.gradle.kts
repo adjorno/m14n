@@ -25,9 +25,10 @@ subprojects {
 
     plugins.withId("org.jlleitschuh.gradle.ktlint") {
         configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
+            version.set(rootProject.libs.versions.ktlint)
             debug.set(true)
             filter {
-                exclude { it.file.path.contains("/build/") }
+                exclude { it.file.invariantSeparatorsPath.contains("/build/") }
             }
         }
     }
@@ -42,7 +43,7 @@ subprojects {
                 config.setFrom(files("$rootDir/detekt.yml"))
             }
             tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
-                exclude { it.file.path.contains("/build/") }
+                exclude { it.file.invariantSeparatorsPath.contains("/build/") }
             }
         }
 
