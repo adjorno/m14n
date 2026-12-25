@@ -27,7 +27,7 @@ echo "Running ktlint..."
 
 # Step 2: detekt (frontend only due to Kotlin version compatibility)
 echo "Running detekt..."
-./gradlew detektMetadataCommonMain
+./gradlew detektCommonMainSourceSet
 
 # Step 3: Run tests
 echo "Running tests..."

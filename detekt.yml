@@ -33,6 +33,6 @@ style:
       - 'Composable'
   MaxLineLength:
     active: false
-  MayBeConst:
+  MayBeConstant:
     excludes:
       - '**/build/**'

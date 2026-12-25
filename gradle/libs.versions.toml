@@ -27,7 +27,7 @@ androidx-nav3 = "1.0.0-alpha06"
 androidx-lifecycle-nav3 = "2.10.0-alpha08"
 ktlint = "2.0.0"
 ktlintGradle = "15.0.1"
-detekt = "1.23.8"
+detekt = "2.0.0-alpha.8"
 buildkonfig = "0.17.1"
 ktor = "3.4.0"
 coil = "3.3.0"
@@ -147,7 +147,7 @@ composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "k
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
 gmsGoogleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
