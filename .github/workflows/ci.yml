@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [ "main" ]
-    paths-ignore: [ "**/*.md" ]
+    paths-ignore: [ "**/*.md", "scripts/**" ]
   pull_request:
     branches: [ "main" ]
 
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # A required check has to run for every pull request, so only the slow steps are skipped.
-      - name: Look for changes outside Markdown files
+      - name: Look for changes outside Markdown files and scripts
         id: changes
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
@@ -27,6 +27,7 @@ jobs:
             code:
               - "**"
               - "!**/*.md"
+              - "!scripts/**"
 
       - name: Set up JDK 21
         if: steps.changes.outputs.code == 'true'
