@@ -15,10 +15,10 @@ interface ArtistRepository : CrudRepository<Artist, Long> {
     )
 
     @Query(
-        value = "SELECT ARTIST._ID, ARTIST.NAME, ARTIST.NAME_NORMALIZED FROM GLOBAL_RANK_ARTIST\n" +
-            "INNER JOIN ARTIST ON ARTIST._ID = GLOBAL_RANK_ARTIST.ARTIST_ID\n" +
-            "WHERE ARTIST_ID IN (?1)\n" +
-            "ORDER BY GLOBAL_RANK_ARTIST.RANK\n" + "LIMIT ?2",
+        value = "SELECT ARTIST._ID, ARTIST.NAME, ARTIST.NAME_NORMALIZED FROM ARTIST\n" +
+            "LEFT JOIN GLOBAL_RANK_ARTIST ON GLOBAL_RANK_ARTIST.ARTIST_ID = ARTIST._ID\n" +
+            "WHERE ARTIST._ID IN (?1)\n" +
+            "ORDER BY GLOBAL_RANK_ARTIST.RANK NULLS LAST, ARTIST.NAME\n" + "LIMIT ?2",
         nativeQuery = true,
     )
     fun sortByGlobalRank(

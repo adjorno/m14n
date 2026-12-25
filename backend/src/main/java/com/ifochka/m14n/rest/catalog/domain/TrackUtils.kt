@@ -6,10 +6,8 @@ object TrackUtils {
 
     @JvmStatic
     fun getBestTracksQuery(
-        chartId: Long,
-        limit: Int,
-        from: String?,
-        to: String?,
+        hasFrom: Boolean,
+        hasTo: Boolean,
     ): String {
         val theQueryBuilder = StringBuilder(
             "SELECT TRACK._ID, TRACK.TITLE, TRACK.ARTIST_ID, TRACK.ARTIST_NAME, " +
@@ -21,21 +19,21 @@ object TrackUtils {
                 "INNER JOIN TRACK ON TRACK._ID = CHART_TRACK.TRACK_ID " +
                 "INNER JOIN WEEK ON WEEK.WEEK_ID = CHART_LIST.WEEK_ID " +
                 "INNER JOIN ARTIST ON ARTIST._ID = TRACK.ARTIST_ID " +
-                "WHERE CHART_LIST.CHART_ID = $chartId ",
+                "WHERE CHART_LIST.CHART_ID = :chartId ",
         )
-        if (!from.isNullOrEmpty()) {
-            theQueryBuilder.append("AND WEEK.DATE > '").append(from).append("' ")
+        if (hasFrom) {
+            theQueryBuilder.append("AND WEEK.DATE > :from ")
         }
-        if (!to.isNullOrEmpty()) {
-            theQueryBuilder.append("AND WEEK.DATE < '").append(to).append("' ")
+        if (hasTo) {
+            theQueryBuilder.append("AND WEEK.DATE < :to ")
         }
         theQueryBuilder.append(
             "GROUP BY TRACK._ID, TRACK.TITLE, TRACK.ARTIST_ID, TRACK.ARTIST_NAME, " +
                 "TRACK.FIRST_CHART_DATE, TRACK.PEAK_GLOBAL_RANK, TRACK.TOTAL_WEEKS_ON_CHART, " +
                 "ARTIST._ID, ARTIST.NAME, ARTIST.NAME_NORMALIZED " +
-                "ORDER BY SUM((CHART.LIST_SIZE + 1 - CHART_TRACK._RANK) * (CHART.LIST_SIZE + 1 - CHART_TRACK._RANK)) DESC ",
+                "ORDER BY SUM(POWER(GREATEST(CHART.LIST_SIZE + 1 - CHART_TRACK._RANK, 0), 2)) DESC, TRACK._ID ",
         )
-        theQueryBuilder.append("LIMIT ").append(limit)
+        theQueryBuilder.append("LIMIT :size")
 
         return theQueryBuilder.toString()
     }
