@@ -48,6 +48,7 @@ class SecurityConfig(
                 "/auth/apple/custom-token",
                 "/auth/apple/callback",
                 "/integrity/verify",
+                "/telegram/webhook",
             )
             .cors { it.configurationSource(corsSource()) }
             .csrf { it.disable() }
