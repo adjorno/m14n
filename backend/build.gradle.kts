@@ -43,6 +43,9 @@ dependencies {
 
     implementation(libs.firebase.admin)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.ktor.client.cio)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.spring.boot.starter.security)
     implementation(libs.spring.boot.starter.oauth2.rs)
     implementation(libs.springdoc.openapi.webmvc.ui)
@@ -54,6 +57,7 @@ dependencies {
 
     // Project dependencies
     implementation(project(":libraries:data-source:billboard"))
+    implementation(project(":libraries:m14n-api"))
 }
 
 tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
