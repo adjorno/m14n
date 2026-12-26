@@ -2,11 +2,13 @@
   "name": "m14n-developer-site",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "api": "curl --fail --silent --show-error --output openapi.json https://api.m14n.com/v3/api-docs",
-    "dev": "zudoku dev",
-    "build": "zudoku build"
+    "dev": "patch-package --error-on-fail && zudoku dev",
+    "build": "patch-package --error-on-fail && zudoku build"
   },
   "dependencies": {
     "firebase": "^12.19.0",
@@ -16,6 +18,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
+    "patch-package": "^8.0.1",
     "typescript": "^5.9.0"
   }
 }

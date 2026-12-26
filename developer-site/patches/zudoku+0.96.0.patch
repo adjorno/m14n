@@ -1,0 +1,117 @@
+diff --git a/node_modules/zudoku/src/lib/authentication/providers/firebase.tsx b/node_modules/zudoku/src/lib/authentication/providers/firebase.tsx
+index 753a15f..9150eb6 100644
+--- a/node_modules/zudoku/src/lib/authentication/providers/firebase.tsx
++++ b/node_modules/zudoku/src/lib/authentication/providers/firebase.tsx
+@@ -2,8 +2,12 @@ import { type FirebaseApp, initializeApp } from "firebase/app";
+ import {
+   type Auth,
+   createUserWithEmailAndPassword,
++  FacebookAuthProvider,
++  GithubAuthProvider,
++  GoogleAuthProvider,
+   getAuth,
+   isSignInWithEmailLink,
++  OAuthProvider,
+   sendEmailVerification,
+   sendPasswordResetEmail,
+   sendSignInLinkToEmail,
+@@ -11,6 +15,7 @@ import {
+   signInWithEmailLink,
+   signInWithPopup,
+   signOut,
++  TwitterAuthProvider,
+   type User,
+ } from "firebase/auth";
+ import type { FirebaseAuthenticationConfig } from "../../../config/config.js";
+@@ -281,8 +286,9 @@ class FirebaseAuthenticationProvider
+                   `Provider ${providerId} not found`,
+                 );
+               }
+-              const result = await signInWithPopup(this.auth, provider);
+-              useAuthState.setState({ isPending: false });
++              const result = await signInWithPopup(this.auth, provider).finally(() =>
++                useAuthState.setState({ isPending: false }),
++              );
+               useAuthState.getState().setLoggedIn({
+                 providerData: { type: "firebase", user: result.user },
+                 profile: {
+@@ -454,31 +460,24 @@ export default firebaseAuth;
+ const getProviderForId = async (providerId: string) => {
+   switch (providerId) {
+     case "google": {
+-      const { GoogleAuthProvider } = await import("firebase/auth");
+       return new GoogleAuthProvider();
+     }
+     case "github": {
+-      const { GithubAuthProvider } = await import("firebase/auth");
+       return new GithubAuthProvider();
+     }
+     case "facebook": {
+-      const { FacebookAuthProvider } = await import("firebase/auth");
+       return new FacebookAuthProvider();
+     }
+     case "twitter": {
+-      const { TwitterAuthProvider } = await import("firebase/auth");
+       return new TwitterAuthProvider();
+     }
+     case "microsoft": {
+-      const { OAuthProvider } = await import("firebase/auth");
+       return new OAuthProvider("microsoft.com");
+     }
+     case "apple": {
+-      const { OAuthProvider } = await import("firebase/auth");
+       return new OAuthProvider("apple.com");
+     }
+     case "yahoo": {
+-      const { OAuthProvider } = await import("firebase/auth");
+       return new OAuthProvider("yahoo.com");
+     }
+   }
+diff --git a/node_modules/zudoku/src/lib/authentication/ui/ZudokuAuthUi.tsx b/node_modules/zudoku/src/lib/authentication/ui/ZudokuAuthUi.tsx
+index fbfb34a..c5c5f5d 100644
+--- a/node_modules/zudoku/src/lib/authentication/ui/ZudokuAuthUi.tsx
++++ b/node_modules/zudoku/src/lib/authentication/ui/ZudokuAuthUi.tsx
+@@ -22,6 +22,7 @@ import {
+ } from "../../ui/Form.js";
+ import { cn } from "../../util/cn.js";
+ import { redirectAfterAuth } from "../utils/redirectAfterAuth.js";
++import { useAuthState } from "../state.js";
+ import { getRelativeRedirectUrl } from "../utils/relativeRedirectUrl.js";
+ import { AuthCard } from "./AuthCard.js";
+ import AppleIcon from "./icons/Apple.js";
+@@ -190,6 +191,7 @@ export const ZudokuSignInUi = ({
+     },
+   });
+ 
++  const authPending = useAuthState((state) => state.isPending);
+   const pending =
+     signInUsernameMutation.isPending || signInByProviderMutation.isPending;
+ 
+@@ -237,6 +239,7 @@ export const ZudokuSignInUi = ({
+         {providers.length > 0 && (
+           <ProviderButtons
+             providers={providers}
++            disabled={authPending && !signInByProviderMutation.isPending}
+             onClick={(providerId) =>
+               signInByProviderMutation.mutate({ providerId })
+             }
+@@ -408,9 +411,11 @@ export const ZudokuSignUpUi = ({
+ 
+ const ProviderButtons = ({
+   providers,
++  disabled,
+   onClick,
+ }: {
+   providers: AuthProviderId[];
++  disabled?: boolean;
+   onClick: (providerId: string) => void;
+ }) => {
+   return (
+@@ -424,6 +429,7 @@ const ProviderButtons = ({
+         <AuthProviderButton
+           key={provider}
+           providerId={provider}
++          disabled={disabled}
+           onClick={() => onClick(provider)}
+         />
+       ))}
