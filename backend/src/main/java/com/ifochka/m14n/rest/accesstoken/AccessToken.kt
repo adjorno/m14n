@@ -5,11 +5,13 @@ import jakarta.persistence.Entity
 import jakarta.persistence.Id
 import jakarta.persistence.Table
 import java.time.Instant
+import java.util.UUID
 
 @Entity
 @Table(name = "access_tokens", schema = "users")
 data class AccessToken(
     @Id
+    val id: UUID = UUID.randomUUID(),
     @Column(name = "firebase_uid")
     val firebaseUid: String,
     @Column(name = "token_hash")
