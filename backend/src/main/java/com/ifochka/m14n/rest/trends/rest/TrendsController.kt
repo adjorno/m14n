@@ -4,6 +4,7 @@ import com.ifochka.m14n.rest.chart.domain.ChartListRepository
 import com.ifochka.m14n.rest.chart.domain.WeekRepository
 import com.ifochka.m14n.rest.shared.M14n
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
+import com.ifochka.m14n.rest.shared.WeekNotFoundException
 import com.ifochka.m14n.rest.trends.domain.DayTrack
 import com.ifochka.m14n.rest.trends.domain.DayTrackRepository
 import com.ifochka.m14n.rest.trends.domain.DayTrackService
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import java.time.LocalDate
 
 @RestController
 class TrendsController(
@@ -35,15 +37,15 @@ class TrendsController(
 
     @GetMapping("/v1/trends")
     fun getTrendsAPI(
-        @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: String?,
+        @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,
     ): Trends {
         val theWeek = (
             if (date == null) {
                 mChartListRepository.findLast(1L, PageRequest.of(0, 1)).content.firstOrNull()?.week
             } else {
-                mWeekRepository.findByDate(M14n.CHART_DATE_FORMAT.format(date))
+                mWeekRepository.findByDate(date.toString())
             }
-        ) ?: throw IllegalStateException("Week not found for date: $date")
+        ) ?: throw WeekNotFoundException()
         val theTrendTracks = mTrendTrackRepository.findTrendsOfTheWeek(theWeek) ?: emptyList()
         val theTrendLists = mutableMapOf<Long, TrendList>()
         for (theTrendTrack in theTrendTracks) {
@@ -65,9 +67,9 @@ class TrendsController(
 
     @GetMapping("/v1/track-of-the-day")
     fun dayTrack(
-        @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: String?,
+        @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,
     ): DayTrack {
-        val theOne = if (!date.isNullOrEmpty()) {
+        val theOne = if (date != null) {
             mDayTrackRepository.findByDay(java.sql.Date.valueOf(date))
         } else {
             mDayTrackRepository.findLast(PageRequest.of(0, 1)).content.firstOrNull()

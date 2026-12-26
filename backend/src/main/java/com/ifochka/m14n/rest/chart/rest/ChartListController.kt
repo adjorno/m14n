@@ -6,6 +6,7 @@ import com.ifochka.m14n.rest.chart.domain.ChartRepository
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
 import com.ifochka.m14n.rest.chart.domain.WeekRepository
 import com.ifochka.m14n.rest.shared.ChartListNotFoundException
+import com.ifochka.m14n.rest.shared.ChartNotFoundException
 import com.ifochka.m14n.rest.shared.M14n
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.repository.findByIdOrNull
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import java.time.LocalDate
 
 @RestController
 class ChartListController(
@@ -25,14 +27,14 @@ class ChartListController(
     @GetMapping("/v1/charts/{id}")
     fun getChartListByDate(
         @PathVariable("id") chartId: Long,
-        @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: String?,
+        @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,
     ): ChartList {
-        val theChart = chartRepository.findByIdOrNull(chartId) ?: throw ChartListNotFoundException()
+        val theChart = chartRepository.findByIdOrNull(chartId) ?: throw ChartNotFoundException()
         var theChartList: ChartList? = null
-        if (date.isNullOrBlank()) {
+        if (date == null) {
             theChartList = chartListRepository.findLast(theChart, PageRequest.of(0, 1)).content.firstOrNull()
         } else {
-            val theWeeks = weekRepository.findClosest(date)
+            val theWeeks = weekRepository.findClosest(date.toString())
             if (!theWeeks.isNullOrEmpty()) {
                 theChartList = chartListRepository.findByChartAndWeek(theChart, theWeeks[0])
             }

@@ -1,16 +1,23 @@
 package com.ifochka.m14n.rest.shared
 
 import org.springframework.http.HttpStatus
-import org.springframework.web.bind.annotation.ResponseStatus
+import org.springframework.http.ProblemDetail
+import org.springframework.web.ErrorResponseException
 
-@ResponseStatus(value = HttpStatus.NOT_FOUND, reason = "Chart not found")
-class ChartNotFoundException : RuntimeException()
+abstract class NotFoundException(
+    detail: String,
+) : ErrorResponseException(
+        HttpStatus.NOT_FOUND,
+        ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, detail),
+        null,
+    )
 
-@ResponseStatus(value = HttpStatus.NOT_FOUND, reason = "Chart list not found")
-class ChartListNotFoundException : RuntimeException()
+class ChartNotFoundException : NotFoundException("Chart not found")
 
-@ResponseStatus(value = HttpStatus.NOT_FOUND, reason = "Artist not found")
-class ArtistNotFoundException : RuntimeException()
+class ChartListNotFoundException : NotFoundException("Chart list not found")
 
-@ResponseStatus(value = HttpStatus.NOT_FOUND, reason = "Track not found")
-class TrackNotFoundException : RuntimeException()
+class ArtistNotFoundException : NotFoundException("Artist not found")
+
+class TrackNotFoundException : NotFoundException("Track not found")
+
+class WeekNotFoundException : NotFoundException("Week not found")
