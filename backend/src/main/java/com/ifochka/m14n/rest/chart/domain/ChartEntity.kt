@@ -1,6 +1,5 @@
 package com.ifochka.m14n.rest.chart.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
@@ -11,22 +10,23 @@ import jakarta.persistence.OneToOne
 import jakarta.persistence.Table
 
 @Entity
-@Table(name = "CHART_TRACK")
-data class ChartTrack(
+@Table(name = "CHART")
+data class ChartEntity(
     @Id
     @Column(name = "_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
+    @Column(name = "NAME")
+    var name: String? = null,
     @OneToOne
-    @JoinColumn(name = "TRACK_ID")
-    var track: Track? = null,
-    @OneToOne
-    @JoinColumn(name = "CHART_LIST_ID")
-    var chartList: ChartList? = null,
-    @Column(name = "_RANK")
-    var rank: Int = 0,
-    @Column(name = "LAST_WEEK_RANK")
-    var lastWeekRank: Int = 0,
+    @JoinColumn(name = "JOURNAL_ID")
+    var journal: Journal? = null,
+    @Column(name = "LIST_SIZE")
+    var listSize: Int? = null,
+    @Column(name = "START_DATE")
+    var startDate: String? = null,
+    @Column(name = "END_DATE")
+    var endDate: String? = null,
 ) {
-    override fun toString() = "$chartList - $rank. $track"
+    override fun toString(): String = name.toString()
 }

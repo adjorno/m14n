@@ -2,9 +2,9 @@ package com.ifochka.m14n.rest.chart.rest
 
 import com.ifochka.m14n.rest.catalog.domain.Track
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
-import com.ifochka.m14n.rest.chart.domain.ChartList
+import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
-import com.ifochka.m14n.rest.chart.domain.ChartTrack
+import com.ifochka.m14n.rest.chart.domain.ChartTrackEntity
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
 import com.ifochka.m14n.rest.shared.ChartListNotFoundException
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
@@ -74,10 +74,10 @@ class ChartTrackController(
     }
 
     fun addMissingTrackInternal(
-        chartList: ChartList,
+        chartList: ChartListEntity,
         track: Track,
         rank: Int,
-    ): ChartTrack {
+    ): ChartTrackEntity {
         var theLastWeekRank = 0
         val thePreviousChartList = chartList.previousChartListId?.let {
             mChartListRepository.findById(it).orElse(null)
@@ -88,7 +88,7 @@ class ChartTrackController(
                 theLastWeekRank = thePrevious.rank
             }
         }
-        val theMissingChartTrack = ChartTrack()
+        val theMissingChartTrack = ChartTrackEntity()
         theMissingChartTrack.lastWeekRank = theLastWeekRank
         theMissingChartTrack.chartList = chartList
         theMissingChartTrack.track = track

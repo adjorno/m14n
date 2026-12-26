@@ -1,6 +1,7 @@
 package com.ifochka.m14n.rest.chart.rest
 
-import com.ifochka.m14n.rest.chart.domain.ChartList
+import com.ifochka.m14n.data.model.ChartList
+import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
 import com.ifochka.m14n.rest.chart.domain.ChartRepository
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
@@ -19,7 +20,6 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import java.time.LocalDate
-import com.ifochka.m14n.data.model.ChartList as ChartListResponse
 
 @Tag(name = "Charts")
 @RestController
@@ -40,9 +40,9 @@ class ChartListController(
     fun getChartListByDate(
         @PathVariable("id") chartId: Long,
         @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,
-    ): ChartListResponse {
+    ): ChartList {
         val theChart = chartRepository.findByIdOrNull(chartId) ?: throw ChartNotFoundException()
-        var theChartList: ChartList? = null
+        var theChartList: ChartListEntity? = null
         if (date == null) {
             theChartList = chartListRepository.findLast(theChart, PageRequest.of(0, 1)).content.firstOrNull()
         } else {

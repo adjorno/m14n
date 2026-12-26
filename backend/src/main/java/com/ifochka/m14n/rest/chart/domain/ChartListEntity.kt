@@ -10,23 +10,22 @@ import jakarta.persistence.OneToOne
 import jakarta.persistence.Table
 
 @Entity
-@Table(name = "CHART")
-data class Chart(
+@Table(name = "CHART_LIST")
+data class ChartListEntity(
     @Id
     @Column(name = "_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
-    @Column(name = "NAME")
-    var name: String? = null,
     @OneToOne
-    @JoinColumn(name = "JOURNAL_ID")
-    var journal: Journal? = null,
-    @Column(name = "LIST_SIZE")
-    var listSize: Int? = null,
-    @Column(name = "START_DATE")
-    var startDate: String? = null,
-    @Column(name = "END_DATE")
-    var endDate: String? = null,
+    @JoinColumn(name = "CHART_ID")
+    var chart: ChartEntity? = null,
+    @OneToOne
+    @JoinColumn(name = "WEEK_ID")
+    var week: WeekEntity? = null,
+    @Column(name = "NUMBER")
+    var number: Int? = null,
+    @Column(name = "PREVIOUS_CHART_LIST_ID")
+    var previousChartListId: Long? = null,
 ) {
-    override fun toString(): String = name.toString()
+    override fun toString() = "$number. $chart $week"
 }

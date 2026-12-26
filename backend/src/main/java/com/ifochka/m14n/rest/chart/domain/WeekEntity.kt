@@ -9,7 +9,7 @@ import jakarta.persistence.Table
 
 @Entity
 @Table(name = "WEEK")
-data class Week(
+data class WeekEntity(
     @Id
     @Column(name = "WEEK_ID")
     @GeneratedValue(strategy = GenerationType.IDENTITY)

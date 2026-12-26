@@ -6,9 +6,9 @@ import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistUtils
 import com.ifochka.m14n.rest.catalog.domain.Track
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
-import com.ifochka.m14n.rest.chart.domain.ChartList
+import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
-import com.ifochka.m14n.rest.chart.domain.ChartTrack
+import com.ifochka.m14n.rest.chart.domain.ChartTrackEntity
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
 import com.ifochka.m14n.rest.chart.rest.ChartTrackController
 import com.ifochka.m14n.rest.duplicate.domain.DuplicateArtist
@@ -218,8 +218,8 @@ class DuplicateController(
         size: Long,
     ) {
         val theSize = mChartListRepository.count()
-        var thePreviousChartList: ChartList? = null
-        var thePreviousChartTracks = mutableListOf<ChartTrack>()
+        var thePreviousChartList: ChartListEntity? = null
+        var thePreviousChartTracks = mutableListOf<ChartTrackEntity>()
         val thePossibleArtistUpdates = mutableMapOf<Artist, Artist>()
         val start = from
         var currentFrom = from
@@ -246,7 +246,7 @@ class DuplicateController(
                     val theLastWeekRank = theChartTrack.lastWeekRank
                     if (theLastWeekRank != 0 && theLastWeekRank <= theChartList.chart!!.listSize!!) {
                         var found = false
-                        val theSameRankTracks = mutableListOf<ChartTrack>()
+                        val theSameRankTracks = mutableListOf<ChartTrackEntity>()
                         for (thePreviousChartTrack in thePreviousChartTracks) {
                             if (thePreviousChartTrack.rank == theLastWeekRank) {
                                 theSameRankTracks.add(thePreviousChartTrack)
@@ -432,10 +432,10 @@ class DuplicateController(
     }
 
     private fun reportLastWeekRankProblem(
-        previousChartList: ChartList,
-        chartList: ChartList,
-        theChartTrack: ChartTrack,
-        sameRankTracks: List<ChartTrack>,
+        previousChartList: ChartListEntity,
+        chartList: ChartListEntity,
+        theChartTrack: ChartTrackEntity,
+        sameRankTracks: List<ChartTrackEntity>,
     ) {
         println("****************")
         println("--- ORIGINAL TRACK FROM CHART LIST ${chartList.id}")
