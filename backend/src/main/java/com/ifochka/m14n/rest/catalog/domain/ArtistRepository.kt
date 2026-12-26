@@ -4,13 +4,13 @@ import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.CrudRepository
 
-interface ArtistRepository : CrudRepository<Artist, Long> {
-    fun findByName(artistName: String): Artist?
+interface ArtistRepository : CrudRepository<ArtistEntity, Long> {
+    fun findByName(artistName: String): ArtistEntity?
 
     @Modifying
-    @Query(value = "update Artist a set a.name = ?2 where a = ?1")
+    @Query(value = "update ArtistEntity a set a.name = ?2 where a = ?1")
     fun rename(
-        artist: Artist,
+        artist: ArtistEntity,
         newName: String,
     )
 
@@ -24,7 +24,7 @@ interface ArtistRepository : CrudRepository<Artist, Long> {
     fun sortByGlobalRank(
         ids: List<Long>,
         size: Int,
-    ): List<Artist>
+    ): List<ArtistEntity>
 
     @Query(
         value = "SELECT ARTIST._ID, ARTIST.NAME, ARTIST.NAME_NORMALIZED FROM GLOBAL_RANK_ARTIST\n" +
@@ -36,7 +36,7 @@ interface ArtistRepository : CrudRepository<Artist, Long> {
     fun findGlobalList(
         from: Long,
         to: Long,
-    ): List<Artist>
+    ): List<ArtistEntity>
 
-    fun findByNameLike(name: String): List<Artist>
+    fun findByNameLike(name: String): List<ArtistEntity>
 }

@@ -1,10 +1,10 @@
 package com.ifochka.m14n.rest.duplicate.rest
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
 import com.ifochka.m14n.rest.catalog.domain.ArtistRelationRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistUtils
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
@@ -46,7 +46,7 @@ class DuplicateController(
         @RequestParam(name = "checkSize", defaultValue = "100") size: Int,
     ) {
         val theArtists = mArtistRepository.findAll().toList()
-        val theLeftDuplicates = mutableMapOf<Track, Track>()
+        val theLeftDuplicates = mutableMapOf<TrackEntity, TrackEntity>()
         for (a in from until theArtists.size) {
             val theTracks = mTrackRepository.findByArtist(theArtists[a])
             for (t1 in theTracks.indices) {
@@ -92,7 +92,7 @@ class DuplicateController(
         @RequestParam(name = "checkSize", defaultValue = "100") size: Int,
     ) {
         val theArtists = mArtistRepository.findAll().toList()
-        val theLeftDuplicates = mutableMapOf<Artist, Artist>()
+        val theLeftDuplicates = mutableMapOf<ArtistEntity, ArtistEntity>()
         for (i in from until theArtists.size) {
             val theArtist1 = theArtists[i]
             for (j in (i + 1) until theArtists.size) {
@@ -154,7 +154,7 @@ class DuplicateController(
     fun removeDuplicateTrackAPI(
         @RequestParam(name = "originalTrackId") originalId: Long,
         @RequestParam(name = "duplicateTrackId") duplicateId: Long,
-    ): MergeOperation<Track>? {
+    ): MergeOperation<TrackEntity>? {
         val theTrackMergeOperation = removeDuplicateTrack(originalId, duplicateId)
         return theTrackMergeOperation ?: throw TrackNotFoundException()
     }
@@ -220,7 +220,7 @@ class DuplicateController(
         val theSize = mChartListRepository.count()
         var thePreviousChartList: ChartListEntity? = null
         var thePreviousChartTracks = mutableListOf<ChartTrackEntity>()
-        val thePossibleArtistUpdates = mutableMapOf<Artist, Artist>()
+        val thePossibleArtistUpdates = mutableMapOf<ArtistEntity, ArtistEntity>()
         val start = from
         var currentFrom = from
         println("CHECK STARTED")
@@ -410,7 +410,7 @@ class DuplicateController(
     private fun removeDuplicateTrack(
         originalId: Long,
         duplicateId: Long,
-    ): MergeOperation<Track>? {
+    ): MergeOperation<TrackEntity>? {
         val duplicateTrack = mTrackRepository.findById(duplicateId).orElse(null)
         val originalTrack = mTrackRepository.findById(originalId).orElse(null)
         if (originalTrack != null && duplicateTrack != null) {

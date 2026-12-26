@@ -1,8 +1,9 @@
 package com.ifochka.m14n.rest.catalog.rest
 
+import com.ifochka.m14n.data.model.Artist
 import com.ifochka.m14n.data.model.ArtistInfo
-import com.ifochka.m14n.rest.catalog.domain.Artist
 import com.ifochka.m14n.rest.catalog.domain.ArtistDuplicateResolver
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
 import com.ifochka.m14n.rest.catalog.domain.ArtistRelationRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistUtils
@@ -19,7 +20,6 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import com.ifochka.m14n.data.model.Artist as ArtistResponse
 
 @Tag(name = "Artists")
 @RestController
@@ -63,12 +63,12 @@ open class ArtistController(
     fun getGlobalArtists(
         @RequestParam from: Long,
         @RequestParam(required = false, defaultValue = "1") size: Long,
-    ): List<ArtistResponse> = artistRepository.findGlobalList(from, from + size).map { it.toResponse() }
+    ): List<Artist> = artistRepository.findGlobalList(from, from + size).map { it.toResponse() }
 
     private fun getRelations(
         id: Long,
         size: Int,
-    ): List<Artist> {
+    ): List<ArtistEntity> {
         val theArtist = artistRepository.findByIdOrNull(id) ?: throw ArtistNotFoundException()
 
         val directRelations = artistRelationRepository.findByArtist(theArtist)
@@ -113,7 +113,7 @@ open class ArtistController(
         println("RENAMED! $theOldName => $newName")
     }
 
-    open fun findArtist(artistName: String): Artist? {
+    open fun findArtist(artistName: String): ArtistEntity? {
         var theArtist = artistRepository.findByName(artistName)
         if (theArtist == null) {
             theArtist = artistDuplicateResolver.findByAlternativeName(artistName)

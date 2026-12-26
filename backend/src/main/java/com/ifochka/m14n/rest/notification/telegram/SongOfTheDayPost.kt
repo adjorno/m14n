@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.notification.telegram
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackHistoryPort
 import org.springframework.stereotype.Service
 
@@ -10,7 +10,7 @@ class SongOfTheDayPost(
     private val texts: TelegramTexts,
     private val channel: PublicChannel,
 ) {
-    fun publish(track: Track) {
+    fun publish(track: TrackEntity) {
         val debut = trackHistory.getTrackHistory(track.id!!, ALL_CHARTS).values.flatMap { it.keys }.minOrNull()
         channel.post { locale ->
             listOfNotNull(

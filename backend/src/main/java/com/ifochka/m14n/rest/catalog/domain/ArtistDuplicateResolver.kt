@@ -1,16 +1,16 @@
 package com.ifochka.m14n.rest.catalog.domain
 
 interface ArtistDuplicateResolver {
-    fun findByAlternativeName(name: String): Artist?
+    fun findByAlternativeName(name: String): ArtistEntity?
 
     /** Returns false if the rename is blocked by a different artist. */
     fun prepareRename(
-        artist: Artist,
+        artist: ArtistEntity,
         newName: String,
     ): Boolean
 
     fun recordRename(
-        artist: Artist,
+        artist: ArtistEntity,
         oldName: String,
     )
 }

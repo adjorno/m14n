@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.trends.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.chart.domain.WeekEntity
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
@@ -13,7 +13,7 @@ interface TrendTrackRepository : CrudRepository<TrendTrack, Long> {
     @Modifying
     @Query(value = "update TrendTrack tt set tt.track = ?2 where tt.track = ?1")
     fun updateTracks(
-        from: Track,
-        to: Track,
+        from: TrackEntity,
+        to: TrackEntity,
     )
 }

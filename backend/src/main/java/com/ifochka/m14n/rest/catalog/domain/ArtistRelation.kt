@@ -18,14 +18,14 @@ data class ArtistRelation(
     var id: Long? = null,
     @OneToOne
     @JoinColumn(name = "collaboration_artist_id")
-    var collaborationArtist: Artist? = null,
+    var collaborationArtist: ArtistEntity? = null,
     @OneToOne
     @JoinColumn(name = "member_artist_id")
-    var memberArtist: Artist? = null,
+    var memberArtist: ArtistEntity? = null,
     @OneToOne
     @JoinColumn(name = "track_id")
-    var track: Track? = null,
+    var track: TrackEntity? = null,
 ) {
-    constructor(collaborationArtist: Artist?, memberArtist: Artist?, track: Track?) :
+    constructor(collaborationArtist: ArtistEntity?, memberArtist: ArtistEntity?, track: TrackEntity?) :
         this(null, collaborationArtist, memberArtist, track)
 }

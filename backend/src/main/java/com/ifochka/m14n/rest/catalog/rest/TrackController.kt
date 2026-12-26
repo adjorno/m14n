@@ -1,8 +1,10 @@
 package com.ifochka.m14n.rest.catalog.rest
 
+import com.ifochka.m14n.data.model.Artist
+import com.ifochka.m14n.data.model.Track
 import com.ifochka.m14n.data.model.TrackInfo
-import com.ifochka.m14n.rest.catalog.domain.Artist
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackHistoryPort
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.catalog.domain.TrackUtils
@@ -20,8 +22,6 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import java.time.LocalDate
-import com.ifochka.m14n.data.model.Artist as ArtistResponse
-import com.ifochka.m14n.data.model.Track as TrackResponse
 
 @Tag(name = "Songs")
 @RestController
@@ -32,9 +32,9 @@ class TrackController(
     private val mTrackHistoryPort: TrackHistoryPort,
 ) : ITrackController {
     override fun getTracks(
-        artist: Artist,
+        artist: ArtistEntity,
         size: Int,
-    ): List<Track> =
+    ): List<TrackEntity> =
         mTrackRepository.findWithCollaborationsByGlobalRank(
             artist,
             if (size == 0) Limit.unlimited() else Limit.of(size),
@@ -57,7 +57,7 @@ class TrackController(
         @RequestParam(value = "to", required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING)
         to: LocalDate?,
         @RequestParam(value = "size", required = false, defaultValue = "100") size: Int,
-    ): List<TrackResponse> {
+    ): List<Track> {
         @Suppress("UNCHECKED_CAST")
         val results = mEntityManager
             .createNativeQuery(TrackUtils.getBestTracksQuery(hasFrom = from != null, hasTo = to != null))
@@ -69,11 +69,11 @@ class TrackController(
             }.resultList as List<Array<Any?>>
 
         return results.map { row ->
-            val artist = ArtistResponse(
+            val artist = Artist(
                 id = (row[7] as? Number)?.toLong(),
                 name = row[8] as String,
             )
-            TrackResponse(
+            Track(
                 id = (row[0] as? Number)?.toLong(),
                 title = row[1] as String,
                 artist = artist,
@@ -129,5 +129,5 @@ class TrackController(
     fun getGlobalTracks(
         @RequestParam from: Long,
         @RequestParam(required = false, defaultValue = "1") size: Long,
-    ): List<TrackResponse> = mTrackRepository.findGlobalList(from, from + size).map { it.toResponse() }
+    ): List<Track> = mTrackRepository.findGlobalList(from, from + size).map { it.toResponse() }
 }

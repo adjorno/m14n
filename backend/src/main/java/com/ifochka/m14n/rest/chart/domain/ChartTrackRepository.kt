@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.chart.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.CrudRepository
@@ -10,7 +10,7 @@ interface ChartTrackRepository : CrudRepository<ChartTrackEntity, Long> {
     fun findByChartList(chartList: ChartListEntity): List<ChartTrackEntity>
 
     fun findByTrackAndChartList(
-        track: Track,
+        track: TrackEntity,
         chartList: ChartListEntity,
     ): ChartTrackEntity?
 
@@ -48,8 +48,8 @@ interface ChartTrackRepository : CrudRepository<ChartTrackEntity, Long> {
     @Modifying
     @Query(value = "update ChartTrackEntity ct set ct.track = ?2 where ct.track = ?1")
     fun updateTracks(
-        from: Track,
-        to: Track,
+        from: TrackEntity,
+        to: TrackEntity,
     )
 
     @Modifying
@@ -70,7 +70,7 @@ interface ChartTrackRepository : CrudRepository<ChartTrackEntity, Long> {
     @Query(value = "update ChartTrackEntity ct set ct.track = ?2 where ct = ?1")
     fun updateTrack(
         chartTrack: ChartTrackEntity,
-        track: Track,
+        track: TrackEntity,
     )
 
     @Query(value = "select ct from ChartTrackEntity ct where ct.chartList = ?1")
@@ -81,16 +81,16 @@ interface ChartTrackRepository : CrudRepository<ChartTrackEntity, Long> {
     )
     fun findByTrackAndChart(
         chart: ChartEntity,
-        track: Track,
+        track: TrackEntity,
     ): List<ChartTrackEntity>
 
-    fun findByTrack(track: Track): List<ChartTrackEntity>
+    fun findByTrack(track: TrackEntity): List<ChartTrackEntity>
 
     @Query(
         value = "select ct from ChartTrackEntity ct inner join ct.chartList cl where cl.chart in ?2 and ct.track = ?1",
     )
     fun findByTrackInCharts(
-        track: Track,
+        track: TrackEntity,
         charts: Iterable<ChartEntity>,
     ): List<ChartTrackEntity>
 

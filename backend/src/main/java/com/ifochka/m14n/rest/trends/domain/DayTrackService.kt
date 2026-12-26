@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.trends.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
 import org.slf4j.LoggerFactory
@@ -17,7 +17,7 @@ class DayTrackService(
     private val logger = LoggerFactory.getLogger(DayTrackService::class.java)
 
     @Transactional
-    fun updateDayTrack(formattedDay: String): Track {
+    fun updateDayTrack(formattedDay: String): TrackEntity {
         val monthDay = formattedDay.substring(5) // MM-dd
         val trackIds = trackRepository.findDebutsOfTheDay(monthDay)
         val track = trackRepository.sortByGlobalRank(trackIds, 10).firstOrNull()

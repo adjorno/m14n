@@ -12,7 +12,7 @@ import java.time.LocalDate
 
 @Entity
 @Table(name = "TRACK")
-data class Track(
+data class TrackEntity(
     @Id
     @Column(name = "_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,7 +21,7 @@ data class Track(
     var title: String? = null,
     @OneToOne
     @JoinColumn(name = "ARTIST_ID")
-    var artist: Artist? = null,
+    var artist: ArtistEntity? = null,
     // Denormalized fields for search performance
     @Column(name = "ARTIST_NAME")
     var artistName: String? = null,

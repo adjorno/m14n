@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.trends.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.chart.domain.WeekEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -23,7 +23,7 @@ data class TrendTrack(
     var week: WeekEntity? = null,
     @OneToOne
     @JoinColumn(name = "track_id")
-    var track: Track? = null,
+    var track: TrackEntity? = null,
     @OneToOne
     @JoinColumn(name = "trend_type_id")
     var type: TrendType? = null,

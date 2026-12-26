@@ -2,7 +2,7 @@ package com.ifochka.m14n.rest.catalog.domain
 
 object TrackUtils {
     @JvmStatic
-    fun asTrackIds(tracks: List<Track>): List<Long> = tracks.mapNotNull { it.id }
+    fun asTrackIds(tracks: List<TrackEntity>): List<Long> = tracks.mapNotNull { it.id }
 
     @JvmStatic
     fun getBestTracksQuery(
@@ -40,9 +40,9 @@ object TrackUtils {
 
     @JvmStatic
     fun findTrack(
-        tracks: List<Track>,
+        tracks: List<TrackEntity>,
         trackId: Long,
-    ): Track? {
+    ): TrackEntity? {
         for (theTrack in tracks) {
             if (theTrack.id == trackId) {
                 return theTrack
