@@ -9,6 +9,7 @@
     "build": "zudoku build"
   },
   "dependencies": {
+    "firebase": "^12.19.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zudoku": "0.96.0"
