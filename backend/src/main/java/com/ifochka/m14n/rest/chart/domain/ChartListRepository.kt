@@ -26,6 +26,16 @@ interface ChartListRepository : CrudRepository<ChartList, Long> {
 
     @Query(
         value = "select cl from ChartList cl inner join cl.week w " +
+            "where cl.chart = ?1 and w.date <= ?2 order by w.date desc",
+    )
+    fun findLastUntil(
+        chart: Chart,
+        date: String,
+        pageable: Pageable,
+    ): List<ChartList>
+
+    @Query(
+        value = "select cl from ChartList cl inner join cl.week w " +
             "where cl.chart = ?1 and w.date > ?2 order by w.date asc",
     )
     fun findAfter(
