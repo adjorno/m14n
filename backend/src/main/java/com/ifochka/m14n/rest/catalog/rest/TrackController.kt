@@ -1,11 +1,13 @@
 package com.ifochka.m14n.rest.catalog.rest
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.data.model.Artist
+import com.ifochka.m14n.data.model.Track
+import com.ifochka.m14n.data.model.TrackInfo
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackHistoryPort
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.catalog.domain.TrackUtils
-import com.ifochka.m14n.rest.catalog.rest.dtos.TrackInfo
 import com.ifochka.m14n.rest.rankings.domain.GlobalRankTrackRepository
 import com.ifochka.m14n.rest.shared.M14n
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
@@ -30,9 +32,9 @@ class TrackController(
     private val mTrackHistoryPort: TrackHistoryPort,
 ) : ITrackController {
     override fun getTracks(
-        artist: Artist,
+        artist: ArtistEntity,
         size: Int,
-    ): List<Track> =
+    ): List<TrackEntity> =
         mTrackRepository.findWithCollaborationsByGlobalRank(
             artist,
             if (size == 0) Limit.unlimited() else Limit.of(size),
@@ -64,20 +66,19 @@ class TrackController(
             .apply {
                 from?.let { setParameter("from", it) }
                 to?.let { setParameter("to", it) }
-            }.resultList as List<Array<Any>>
+            }.resultList as List<Array<Any?>>
 
         return results.map { row ->
             val artist = Artist(
                 id = (row[7] as? Number)?.toLong(),
                 name = row[8] as String,
-                nameNormalized = row[9] as? String,
             )
             Track(
                 id = (row[0] as? Number)?.toLong(),
                 title = row[1] as String,
                 artist = artist,
                 artistName = row[3] as? String,
-                firstChartDate = (row[4] as? java.sql.Date)?.toLocalDate(),
+                firstChartDate = row[4]?.toString(),
                 peakGlobalRank = (row[5] as? Number)?.toInt(),
                 totalWeeksOnChart = (row[6] as? Number)?.toInt() ?: 0,
             )
@@ -112,10 +113,10 @@ class TrackController(
     ): TrackInfo {
         val theTrack = mTrackRepository.findById(id).orElse(null)
             ?: throw TrackNotFoundException()
-        val theTrackInfo = TrackInfo()
-        theTrackInfo.track = theTrack
-        theTrackInfo.globalRank = theTrack.id?.let { mGlobalRankTrackRepository.findByTrackId(it)?.rank } ?: 0
-        return theTrackInfo
+        return TrackInfo(
+            track = theTrack.toResponse(),
+            globalRank = theTrack.id?.let { mGlobalRankTrackRepository.findByTrackId(it)?.rank } ?: 0,
+        )
     }
 
     @Operation(
@@ -128,8 +129,5 @@ class TrackController(
     fun getGlobalTracks(
         @RequestParam from: Long,
         @RequestParam(required = false, defaultValue = "1") size: Long,
-    ): List<Track> {
-        val theGlobalTracks = mTrackRepository.findGlobalList(from, from + size)
-        return theGlobalTracks
-    }
+    ): List<Track> = mTrackRepository.findGlobalList(from, from + size).map { it.toResponse() }
 }

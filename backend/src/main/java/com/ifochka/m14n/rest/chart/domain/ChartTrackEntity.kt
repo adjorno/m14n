@@ -1,7 +1,6 @@
 package com.ifochka.m14n.rest.chart.domain
 
-import com.fasterxml.jackson.annotation.JsonIgnore
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
@@ -13,19 +12,17 @@ import jakarta.persistence.Table
 
 @Entity
 @Table(name = "CHART_TRACK")
-data class ChartTrack(
+data class ChartTrackEntity(
     @Id
     @Column(name = "_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonIgnore
     var id: Long? = null,
     @OneToOne
     @JoinColumn(name = "TRACK_ID")
-    var track: Track? = null,
+    var track: TrackEntity? = null,
     @OneToOne
     @JoinColumn(name = "CHART_LIST_ID")
-    @JsonIgnore
-    var chartList: ChartList? = null,
+    var chartList: ChartListEntity? = null,
     @Column(name = "_RANK")
     var rank: Int = 0,
     @Column(name = "LAST_WEEK_RANK")

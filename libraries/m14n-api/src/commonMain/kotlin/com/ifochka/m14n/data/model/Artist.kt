@@ -6,6 +6,5 @@ import kotlinx.serialization.Serializable
 data class Artist(
     val id: Long? = null,
     val name: String? = null,
-    val nameNormalized: String? = null,
     val artworkUrl: String? = null,
 )

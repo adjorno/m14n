@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.CrudRepository
 
-interface TrackRepository : CrudRepository<Track, Long> {
+interface TrackRepository : CrudRepository<TrackEntity, Long> {
     @Query(
         value = "SELECT CT1.TRACK_ID FROM CHART_TRACK CT1\n" +
             "INNER JOIN CHART_LIST ON CHART_LIST._ID = CT1.CHART_LIST_ID\n" +
@@ -32,12 +32,12 @@ interface TrackRepository : CrudRepository<Track, Long> {
     fun sortByGlobalRank(
         ids: List<Long>,
         size: Int,
-    ): List<Track>
+    ): List<TrackEntity>
 
     fun findByTitleAndArtist(
         trackTitle: String,
-        artist: Artist,
-    ): Track?
+        artist: ArtistEntity,
+    ): TrackEntity?
 
     @Query(
         value = "SELECT TRACK.TITLE FROM TRACK\n" + "WHERE ARTIST_ID IN (?1, ?2)\n" + "GROUP BY TRACK.TITLE\n" +
@@ -50,26 +50,26 @@ interface TrackRepository : CrudRepository<Track, Long> {
     ): List<String>
 
     @Modifying
-    @Query(value = "update Track t set t.artist = ?2 where t.artist = ?1")
+    @Query(value = "update TrackEntity t set t.artist = ?2 where t.artist = ?1")
     fun updateArtists(
-        from: Artist,
-        to: Artist,
+        from: ArtistEntity,
+        to: ArtistEntity,
     )
 
-    fun findByArtist(artist: Artist): List<Track>
+    fun findByArtist(artist: ArtistEntity): List<TrackEntity>
 
     @Query(
-        value = "select t from Track t join fetch t.artist join GlobalRankTrack r on r.trackId = t.id " +
+        value = "select t from TrackEntity t join fetch t.artist join GlobalRankTrack r on r.trackId = t.id " +
             "where t.artist = ?1 or t.id in (select ar.track.id from ArtistRelation ar where ar.memberArtist = ?1) " +
             "order by r.rank",
     )
     fun findWithCollaborationsByGlobalRank(
-        artist: Artist,
+        artist: ArtistEntity,
         limit: Limit,
-    ): List<Track>
+    ): List<TrackEntity>
 
     @Query(value = "SELECT * FROM TRACK ORDER BY RANDOM() LIMIT 1", nativeQuery = true)
-    fun findRandom(): Track?
+    fun findRandom(): TrackEntity?
 
     @Query(
         value =
@@ -85,5 +85,5 @@ interface TrackRepository : CrudRepository<Track, Long> {
     fun findGlobalList(
         from: Long,
         to: Long,
-    ): List<Track>
+    ): List<TrackEntity>
 }

@@ -1,6 +1,7 @@
 package com.ifochka.m14n.rest.chart.rest
 
-import com.ifochka.m14n.rest.chart.domain.ChartList
+import com.ifochka.m14n.data.model.ChartList
+import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
 import com.ifochka.m14n.rest.chart.domain.ChartRepository
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
@@ -41,7 +42,7 @@ class ChartListController(
         @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,
     ): ChartList {
         val theChart = chartRepository.findByIdOrNull(chartId) ?: throw ChartNotFoundException()
-        var theChartList: ChartList? = null
+        var theChartList: ChartListEntity? = null
         if (date == null) {
             theChartList = chartListRepository.findLast(theChart, PageRequest.of(0, 1)).content.firstOrNull()
         } else {
@@ -53,12 +54,6 @@ class ChartListController(
         if (theChartList == null) {
             throw ChartListNotFoundException()
         }
-        return getPrintableChartList(theChartList)
-    }
-
-    private fun getPrintableChartList(chartList: ChartList): ChartList {
-        val theChartTracks = chartTrackRepository.findByChartList(chartList)
-        chartList.chartTracks = theChartTracks
-        return chartList
+        return theChartList.toResponse(chartTrackRepository.findByChartList(theChartList))
     }
 }

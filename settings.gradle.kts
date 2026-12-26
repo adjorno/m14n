@@ -38,6 +38,7 @@ include("backend")
 include("libraries:data-source:billboard")
 project(":libraries:data-source:billboard").name = "billboard"
 include("libraries:m14n-importer")
+include("libraries:m14n-api")
 
 // Railway deployment skips frontend (doesn't have Android SDK)
 val isRailwayBuild = System.getenv("RAILWAY_ENVIRONMENT") != null

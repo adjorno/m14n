@@ -1,6 +1,5 @@
 package com.ifochka.m14n.rest.chart.domain
 
-import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
@@ -12,25 +11,21 @@ import jakarta.persistence.Table
 
 @Entity
 @Table(name = "CHART_LIST")
-data class ChartList(
+data class ChartListEntity(
     @Id
     @Column(name = "_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
     @OneToOne
     @JoinColumn(name = "CHART_ID")
-    var chart: Chart? = null,
+    var chart: ChartEntity? = null,
     @OneToOne
     @JoinColumn(name = "WEEK_ID")
-    var week: Week? = null,
+    var week: WeekEntity? = null,
     @Column(name = "NUMBER")
-    @JsonIgnore
     var number: Int? = null,
     @Column(name = "PREVIOUS_CHART_LIST_ID")
-    @JsonIgnore
     var previousChartListId: Long? = null,
-    @Transient
-    var chartTracks: List<ChartTrack>? = null,
 ) {
     override fun toString() = "$number. $chart $week"
 }

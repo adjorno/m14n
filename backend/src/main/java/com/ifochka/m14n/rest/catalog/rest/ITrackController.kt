@@ -1,13 +1,13 @@
 package com.ifochka.m14n.rest.catalog.rest
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 
 interface ITrackController {
     fun getTracks(
-        artist: Artist,
+        artist: ArtistEntity,
         size: Int,
-    ): List<Track>
+    ): List<TrackEntity>
 
     fun getTrackHistory(
         id: Long,

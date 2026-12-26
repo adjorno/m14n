@@ -17,7 +17,6 @@ fun DbArtist.toDomain(): Artist =
     Artist(
         id = id,
         name = name,
-        nameNormalized = name_normalized,
     )
 
 fun DbWeek.toDomain(): Week =
@@ -57,7 +56,7 @@ fun Artist.toDb(): DbArtist =
     DbArtist(
         id = id ?: 0,
         name = name ?: "",
-        name_normalized = nameNormalized,
+        name_normalized = null,
     )
 
 fun Week.toDb(): DbWeek =

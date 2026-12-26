@@ -12,6 +12,7 @@ on:
       - 'frontend/ifochka-*/src/commonMain/**'
       - 'frontend/ifochka-*/src/wasmJsMain/**'
       - 'frontend/ifochka-*/build.gradle.kts'
+      - 'libraries/m14n-api/**'
       - 'gradle/**'
       - 'build.gradle.kts'
       - 'gradle.properties'

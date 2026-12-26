@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.trends.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
 import org.slf4j.LoggerFactory
@@ -17,14 +17,14 @@ class DayTrackService(
     private val logger = LoggerFactory.getLogger(DayTrackService::class.java)
 
     @Transactional
-    fun updateDayTrack(formattedDay: String): Track {
+    fun updateDayTrack(formattedDay: String): TrackEntity {
         val monthDay = formattedDay.substring(5) // MM-dd
         val trackIds = trackRepository.findDebutsOfTheDay(monthDay)
         val track = trackRepository.sortByGlobalRank(trackIds, 10).firstOrNull()
             ?: throw TrackNotFoundException()
         val existing = dayTrackRepository.findByDay(Date.valueOf(formattedDay))
         dayTrackRepository.save(
-            DayTrack(
+            DayTrackEntity(
                 id = existing?.id,
                 day = Date.valueOf(formattedDay),
                 track = track,
@@ -57,7 +57,7 @@ class DayTrackService(
                 logger.warn("No debut track found for $date (month-day: $monthDay), skipping")
                 continue
             }
-            dayTrackRepository.save(DayTrack(day = sqlDate, track = track))
+            dayTrackRepository.save(DayTrackEntity(day = sqlDate, track = track))
             logger.info("Auto-filled DayTrack for $date: ${track.artistName} — ${track.title}")
         }
     }

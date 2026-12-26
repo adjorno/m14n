@@ -1,11 +1,12 @@
 package com.ifochka.m14n.rest.catalog.rest
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
+import com.ifochka.m14n.data.model.Artist
+import com.ifochka.m14n.data.model.ArtistInfo
 import com.ifochka.m14n.rest.catalog.domain.ArtistDuplicateResolver
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
 import com.ifochka.m14n.rest.catalog.domain.ArtistRelationRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistUtils
-import com.ifochka.m14n.rest.catalog.rest.dtos.ArtistInfo
 import com.ifochka.m14n.rest.rankings.domain.GlobalRankArtistRepository
 import com.ifochka.m14n.rest.shared.ArtistNotFoundException
 import io.swagger.v3.oas.annotations.Operation
@@ -44,12 +45,12 @@ open class ArtistController(
         @RequestParam(name = "tracks_size", required = false, defaultValue = "5") tracksSize: Int,
     ): ArtistInfo {
         val theArtist = artistRepository.findByIdOrNull(id) ?: throw ArtistNotFoundException()
-        val theInfo = ArtistInfo()
-        theInfo.artist = theArtist
-        theInfo.globalRank = theArtist.id?.let { globalRankArtistRepository.findByArtistId(it)?.rank } ?: 0
-        theInfo.artistRelations = getRelations(id, relationsSize)
-        theInfo.tracks = trackController.getTracks(theArtist, tracksSize)
-        return theInfo
+        return ArtistInfo(
+            artist = theArtist.toResponse(),
+            globalRank = theArtist.id?.let { globalRankArtistRepository.findByArtistId(it)?.rank } ?: 0,
+            artistRelations = getRelations(id, relationsSize).map { it.toResponse() },
+            tracks = trackController.getTracks(theArtist, tracksSize).map { it.toResponse() },
+        )
     }
 
     @Operation(
@@ -62,12 +63,12 @@ open class ArtistController(
     fun getGlobalArtists(
         @RequestParam from: Long,
         @RequestParam(required = false, defaultValue = "1") size: Long,
-    ): List<Artist> = artistRepository.findGlobalList(from, from + size)
+    ): List<Artist> = artistRepository.findGlobalList(from, from + size).map { it.toResponse() }
 
     private fun getRelations(
         id: Long,
         size: Int,
-    ): List<Artist> {
+    ): List<ArtistEntity> {
         val theArtist = artistRepository.findByIdOrNull(id) ?: throw ArtistNotFoundException()
 
         val directRelations = artistRelationRepository.findByArtist(theArtist)
@@ -112,7 +113,7 @@ open class ArtistController(
         println("RENAMED! $theOldName => $newName")
     }
 
-    open fun findArtist(artistName: String): Artist? {
+    open fun findArtist(artistName: String): ArtistEntity? {
         var theArtist = artistRepository.findByName(artistName)
         if (theArtist == null) {
             theArtist = artistDuplicateResolver.findByAlternativeName(artistName)

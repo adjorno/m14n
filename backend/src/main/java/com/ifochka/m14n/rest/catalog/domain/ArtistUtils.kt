@@ -97,19 +97,19 @@ object ArtistUtils {
             ).toTypedArray()
 
     @JvmStatic
-    fun asCollaborationArtists(artistRelations: List<ArtistRelation>): List<Artist> =
+    fun asCollaborationArtists(artistRelations: List<ArtistRelation>): List<ArtistEntity> =
         artistRelations.mapNotNull { it.collaborationArtist }
 
     @JvmStatic
-    fun asMemberArtists(artistRelations: List<ArtistRelation>): List<Artist> =
+    fun asMemberArtists(artistRelations: List<ArtistRelation>): List<ArtistEntity> =
         artistRelations.mapNotNull { it.memberArtist }
 
     @JvmStatic
     fun extractCollaborators(
         artistRelations: List<ArtistRelation>,
-        excludeArtist: Artist,
-    ): List<Artist> {
-        val collaborators = mutableSetOf<Artist>()
+        excludeArtist: ArtistEntity,
+    ): List<ArtistEntity> {
+        val collaborators = mutableSetOf<ArtistEntity>()
 
         artistRelations.filter { it.collaborationArtist?.id == excludeArtist.id }
             .forEach { it.memberArtist?.let { member -> collaborators.add(member) } }
@@ -130,58 +130,8 @@ object ArtistUtils {
     }
 
     @JvmStatic
-    fun asArtistIds(artists: List<Artist>): List<Long> = artists.mapNotNull { it.id }
+    fun asArtistIds(artists: List<ArtistEntity>): List<Long> = artists.mapNotNull { it.id }
 
     @JvmStatic
-    fun getSearchQuery(
-        keywords: Array<String>,
-        offset: Int,
-        limit: Int,
-        alphabetical: Boolean,
-    ): String {
-        val theQueryBuilder = StringBuilder("SELECT ARTIST._ID, ARTIST.NAME, ARTIST.NAME_NORMALIZED FROM ARTIST")
-        if (!alphabetical) {
-            theQueryBuilder.append(" JOIN GLOBAL_RANK_ARTIST ON ARTIST._ID = GLOBAL_RANK_ARTIST.ARTIST_ID")
-        }
-        var where = false
-        for (keyWord in keywords) {
-            if (!where) {
-                theQueryBuilder.append(" WHERE")
-                where = true
-            } else {
-                theQueryBuilder.append(" AND")
-            }
-            theQueryBuilder.append(" ARTIST.NAME LIKE '%").append(keyWord.replace("'", "''")).append("%'")
-        }
-        theQueryBuilder.append(" ORDER BY ").append(
-            if (alphabetical) {
-                "ARTIST.NAME ASC"
-            } else {
-                "GLOBAL_RANK_ARTIST.RANK ASC"
-            },
-        )
-        if (limit != 0) {
-            theQueryBuilder.append(" LIMIT ").append(limit).append(" OFFSET ").append(offset)
-        }
-        return theQueryBuilder.toString()
-    }
-
-    @JvmStatic
-    fun getCountSearchQuery(keywords: Array<String>): String {
-        val theQueryBuilder = StringBuilder("SELECT COUNT(*) FROM ARTIST")
-        var where = false
-        for (keyWord in keywords) {
-            if (!where) {
-                theQueryBuilder.append(" WHERE")
-                where = true
-            } else {
-                theQueryBuilder.append(" AND")
-            }
-            theQueryBuilder.append(" ARTIST.NAME LIKE '%").append(keyWord.replace("'", "''")).append("%'")
-        }
-        return theQueryBuilder.toString()
-    }
-
-    @JvmStatic
-    fun asArtists(tracks: List<Track>): List<Artist> = tracks.mapNotNull { it.artist }
+    fun asArtists(tracks: List<TrackEntity>): List<ArtistEntity> = tracks.mapNotNull { it.artist }
 }

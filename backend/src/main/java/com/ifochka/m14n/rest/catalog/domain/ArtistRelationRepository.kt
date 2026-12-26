@@ -8,15 +8,15 @@ interface ArtistRelationRepository : CrudRepository<ArtistRelation, Long> {
     @Modifying
     @Query(value = "update ArtistRelation ar set ar.collaborationArtist = ?2 where ar.collaborationArtist = ?1")
     fun updateCollaborationArtist(
-        duplicateArtist: Artist,
-        originalArtist: Artist,
+        duplicateArtist: ArtistEntity,
+        originalArtist: ArtistEntity,
     )
 
     @Modifying
     @Query(value = "update ArtistRelation ar set ar.memberArtist = ?2 where ar.memberArtist = ?1")
     fun updateMemberArtist(
-        duplicateArtist: Artist,
-        originalArtist: Artist,
+        duplicateArtist: ArtistEntity,
+        originalArtist: ArtistEntity,
     )
 
     @Query(
@@ -46,13 +46,13 @@ interface ArtistRelationRepository : CrudRepository<ArtistRelation, Long> {
         memberId: Long,
     )
 
-    fun findByCollaborationArtist(artist: Artist): List<ArtistRelation>
+    fun findByCollaborationArtist(artist: ArtistEntity): List<ArtistRelation>
 
-    fun findByMemberArtist(artist: Artist): List<ArtistRelation>
+    fun findByMemberArtist(artist: ArtistEntity): List<ArtistRelation>
 
     @Query(value = "select ar from ArtistRelation ar where ar.memberArtist = ?1")
-    fun findCollaborationsByMember(artist: Artist): List<ArtistRelation>
+    fun findCollaborationsByMember(artist: ArtistEntity): List<ArtistRelation>
 
     @Query(value = "select ar from ArtistRelation ar where ar.collaborationArtist = ?1 or ar.memberArtist = ?1")
-    fun findByArtist(artist: Artist): List<ArtistRelation>
+    fun findByArtist(artist: ArtistEntity): List<ArtistRelation>
 }

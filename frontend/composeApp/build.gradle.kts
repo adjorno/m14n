@@ -64,6 +64,7 @@ kotlin {
             implementation(libs.sqldelight.android.driver)
         }
         commonMain.dependencies {
+            implementation(projects.libraries.m14nApi)
             implementation(projects.frontend.ifochkaCore)
             implementation(projects.frontend.ifochkaAuth)
             implementation(libs.compose.runtime)
