@@ -187,7 +187,7 @@ fun App() {
                         NavDisplay(
                             entries = navigationState.toEntries(provider),
                             onBack = { navigator.goBack() },
-                            sceneStrategy = rememberListDetailSceneStrategy(),
+                            sceneStrategies = listOf(rememberListDetailSceneStrategy()),
                             modifier = Modifier.fillMaxSize(),
                             transitionSpec = {
                                 slideInHorizontally(initialOffsetX = { it }) togetherWith ExitTransition.None
