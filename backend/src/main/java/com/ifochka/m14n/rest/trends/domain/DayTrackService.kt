@@ -24,7 +24,7 @@ class DayTrackService(
             ?: throw TrackNotFoundException()
         val existing = dayTrackRepository.findByDay(Date.valueOf(formattedDay))
         dayTrackRepository.save(
-            DayTrack(
+            DayTrackEntity(
                 id = existing?.id,
                 day = Date.valueOf(formattedDay),
                 track = track,
@@ -57,7 +57,7 @@ class DayTrackService(
                 logger.warn("No debut track found for $date (month-day: $monthDay), skipping")
                 continue
             }
-            dayTrackRepository.save(DayTrack(day = sqlDate, track = track))
+            dayTrackRepository.save(DayTrackEntity(day = sqlDate, track = track))
             logger.info("Auto-filled DayTrack for $date: ${track.artistName} — ${track.title}")
         }
     }

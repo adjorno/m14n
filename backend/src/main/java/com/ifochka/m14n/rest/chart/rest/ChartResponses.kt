@@ -1,16 +1,16 @@
 package com.ifochka.m14n.rest.chart.rest
 
+import com.ifochka.m14n.data.model.Chart
+import com.ifochka.m14n.data.model.ChartList
+import com.ifochka.m14n.data.model.ChartTrack
 import com.ifochka.m14n.data.model.Week
 import com.ifochka.m14n.rest.catalog.rest.toResponse
-import com.ifochka.m14n.rest.chart.domain.Chart
-import com.ifochka.m14n.rest.chart.domain.ChartList
-import com.ifochka.m14n.rest.chart.domain.ChartTrack
-import com.ifochka.m14n.data.model.Chart as ChartResponse
-import com.ifochka.m14n.data.model.ChartList as ChartListResponse
-import com.ifochka.m14n.data.model.ChartTrack as ChartTrackResponse
+import com.ifochka.m14n.rest.chart.domain.ChartEntity
+import com.ifochka.m14n.rest.chart.domain.ChartListEntity
+import com.ifochka.m14n.rest.chart.domain.ChartTrackEntity
 
-fun Chart.toResponse() =
-    ChartResponse(
+fun ChartEntity.toResponse() =
+    Chart(
         id = id,
         name = name,
         listSize = listSize,
@@ -18,12 +18,12 @@ fun Chart.toResponse() =
         endDate = endDate,
     )
 
-fun ChartList.toResponse(tracks: List<ChartTrack>) =
-    ChartListResponse(
+fun ChartListEntity.toResponse(tracks: List<ChartTrackEntity>) =
+    ChartList(
         id = id,
         chart = chart?.toResponse(),
         week = week?.let { Week(id = it.id, date = it.date) },
         chartTracks = tracks.map {
-            ChartTrackResponse(track = it.track?.toResponse(), rank = it.rank, lastWeekRank = it.lastWeekRank)
+            ChartTrack(track = it.track?.toResponse(), rank = it.rank, lastWeekRank = it.lastWeekRank)
         },
     )

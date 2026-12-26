@@ -6,13 +6,13 @@ import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.CrudRepository
 import org.springframework.data.repository.query.Param
 
-interface ChartTrackRepository : CrudRepository<ChartTrack, Long> {
-    fun findByChartList(chartList: ChartList): List<ChartTrack>
+interface ChartTrackRepository : CrudRepository<ChartTrackEntity, Long> {
+    fun findByChartList(chartList: ChartListEntity): List<ChartTrackEntity>
 
     fun findByTrackAndChartList(
         track: Track,
-        chartList: ChartList,
-    ): ChartTrack?
+        chartList: ChartListEntity,
+    ): ChartTrackEntity?
 
     @Query(
         value = "SELECT _RANK FROM CHART_TRACK\n" +
@@ -32,63 +32,68 @@ interface ChartTrackRepository : CrudRepository<ChartTrack, Long> {
 
     @Query(
         value =
-            "select ct, (c.listSize - ct.rank)*(c.listSize - ct.rank) - c.listSize as rating from ChartTrack ct " +
+            "select ct, (c.listSize - ct.rank)*(c.listSize - ct.rank) - c.listSize as rating " +
+                "from ChartTrackEntity ct " +
                 "inner join ct.chartList cl inner join cl.week w inner join cl.chart c " +
                 "where w.id = ?1 and ct.lastWeekRank = 0",
     )
     fun findDebuts(weekId: Long): List<Array<Any>>
 
-    @Query(value = "select ct from ChartTrack ct inner join ct.chartList cl where cl.id = ?1 and ct.rank = ?2")
+    @Query(value = "select ct from ChartTrackEntity ct inner join ct.chartList cl where cl.id = ?1 and ct.rank = ?2")
     fun findByChartListIdAndRank(
         id: Long,
         rank: Int,
-    ): List<ChartTrack>
+    ): List<ChartTrackEntity>
 
     @Modifying
-    @Query(value = "update ChartTrack ct set ct.track = ?2 where ct.track = ?1")
+    @Query(value = "update ChartTrackEntity ct set ct.track = ?2 where ct.track = ?1")
     fun updateTracks(
         from: Track,
         to: Track,
     )
 
     @Modifying
-    @Query(value = "update ChartTrack ct set ct.rank = ?2 where ct = ?1")
+    @Query(value = "update ChartTrackEntity ct set ct.rank = ?2 where ct = ?1")
     fun updateRank(
-        sameTrack: ChartTrack,
+        sameTrack: ChartTrackEntity,
         rank: Int,
     )
 
     @Modifying
-    @Query(value = "update ChartTrack ct set ct.lastWeekRank = ?2 where ct = ?1")
+    @Query(value = "update ChartTrackEntity ct set ct.lastWeekRank = ?2 where ct = ?1")
     fun updateLastWeekRank(
-        sameTrack: ChartTrack,
+        sameTrack: ChartTrackEntity,
         lastWeekRank: Int,
     )
 
     @Modifying
-    @Query(value = "update ChartTrack ct set ct.track = ?2 where ct = ?1")
+    @Query(value = "update ChartTrackEntity ct set ct.track = ?2 where ct = ?1")
     fun updateTrack(
-        chartTrack: ChartTrack,
+        chartTrack: ChartTrackEntity,
         track: Track,
     )
 
-    @Query(value = "select ct from ChartTrack ct where ct.chartList = ?1")
-    fun countRealChartListSize(previousChartList: ChartList): List<ChartTrack>
+    @Query(value = "select ct from ChartTrackEntity ct where ct.chartList = ?1")
+    fun countRealChartListSize(previousChartList: ChartListEntity): List<ChartTrackEntity>
 
-    @Query(value = "select ct from ChartTrack ct inner join ct.chartList cl where cl.chart = ?2 and ct.track = ?1")
+    @Query(
+        value = "select ct from ChartTrackEntity ct inner join ct.chartList cl where cl.chart = ?2 and ct.track = ?1",
+    )
     fun findByTrackAndChart(
-        chart: Chart,
+        chart: ChartEntity,
         track: Track,
-    ): List<ChartTrack>
+    ): List<ChartTrackEntity>
 
-    fun findByTrack(track: Track): List<ChartTrack>
+    fun findByTrack(track: Track): List<ChartTrackEntity>
 
-    @Query(value = "select ct from ChartTrack ct inner join ct.chartList cl where cl.chart in ?2 and ct.track = ?1")
+    @Query(
+        value = "select ct from ChartTrackEntity ct inner join ct.chartList cl where cl.chart in ?2 and ct.track = ?1",
+    )
     fun findByTrackInCharts(
         track: Track,
-        charts: Iterable<Chart>,
-    ): List<ChartTrack>
+        charts: Iterable<ChartEntity>,
+    ): List<ChartTrackEntity>
 
-    @Query(value = "select ct from ChartTrack ct inner join ct.chartList cl where cl.week = ?1")
-    fun findByWeek(week: Week): List<ChartTrack>
+    @Query(value = "select ct from ChartTrackEntity ct inner join ct.chartList cl where cl.week = ?1")
+    fun findByWeek(week: WeekEntity): List<ChartTrackEntity>
 }

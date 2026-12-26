@@ -1,7 +1,7 @@
 package com.ifochka.m14n.rest.trends.domain
 
 import com.ifochka.m14n.rest.catalog.domain.Track
-import com.ifochka.m14n.rest.chart.domain.Week
+import com.ifochka.m14n.rest.chart.domain.WeekEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
@@ -20,7 +20,7 @@ data class TrendTrack(
     var id: Long? = null,
     @OneToOne
     @JoinColumn(name = "week_id")
-    var week: Week? = null,
+    var week: WeekEntity? = null,
     @OneToOne
     @JoinColumn(name = "track_id")
     var track: Track? = null,

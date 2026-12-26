@@ -14,7 +14,7 @@ import java.sql.Date
 
 @Entity
 @Table(name = "DAY_TRACK")
-data class DayTrack(
+data class DayTrackEntity(
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "day_track_seq")
     @SequenceGenerator(name = "day_track_seq", sequenceName = "day_track__id_seq", allocationSize = 1)

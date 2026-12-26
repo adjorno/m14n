@@ -5,12 +5,12 @@ import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.CrudRepository
 
-interface WeekRepository : CrudRepository<Week, Long> {
-    @Query(value = "select w from Week w order by w.date desc")
-    fun findLastWeek(pageable: Pageable): Page<Week>?
+interface WeekRepository : CrudRepository<WeekEntity, Long> {
+    @Query(value = "select w from WeekEntity w order by w.date desc")
+    fun findLastWeek(pageable: Pageable): Page<WeekEntity>?
 
-    fun findByDate(chartDate: String): Week?
+    fun findByDate(chartDate: String): WeekEntity?
 
-    @Query(value = "select w from Week w where w.date >= ?1 order by w.date asc")
-    fun findClosest(chartDate: String): List<Week>?
+    @Query(value = "select w from WeekEntity w where w.date >= ?1 order by w.date asc")
+    fun findClosest(chartDate: String): List<WeekEntity>?
 }

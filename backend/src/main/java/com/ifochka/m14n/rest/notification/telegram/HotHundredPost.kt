@@ -3,7 +3,7 @@ package com.ifochka.m14n.rest.notification.telegram
 import com.ifochka.m14n.rest.catalog.domain.TrackHistoryPort
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
 import com.ifochka.m14n.rest.chart.domain.ChartRepository
-import com.ifochka.m14n.rest.chart.domain.ChartTrack
+import com.ifochka.m14n.rest.chart.domain.ChartTrackEntity
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
 import com.ifochka.m14n.rest.chart.domain.WeekRepository
 import org.springframework.stereotype.Service
@@ -42,7 +42,7 @@ class HotHundredPost(
 
     private fun describeLastWeek(
         locale: Locale,
-        entry: ChartTrack,
+        entry: ChartTrackEntity,
     ) = when (entry.lastWeekRank) {
         0 -> texts.text(locale, "last-week.none")
         entry.rank -> texts.text(locale, "last-week.same")
@@ -51,7 +51,7 @@ class HotHundredPost(
 
     // A song without a position last week can also be an old song that returns, for example at Christmas.
     private fun isDebut(
-        entry: ChartTrack,
+        entry: ChartTrackEntity,
         date: String,
     ): Boolean {
         val history = trackHistory.getTrackHistory(entry.track?.id!!, entry.chartList?.chart?.id!!)

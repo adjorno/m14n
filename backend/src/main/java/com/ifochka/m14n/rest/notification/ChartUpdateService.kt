@@ -4,12 +4,12 @@ import com.ifochka.m14n.rest.catalog.domain.Artist
 import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.Track
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
-import com.ifochka.m14n.rest.chart.domain.ChartList
+import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
 import com.ifochka.m14n.rest.chart.domain.ChartRepository
-import com.ifochka.m14n.rest.chart.domain.ChartTrack
+import com.ifochka.m14n.rest.chart.domain.ChartTrackEntity
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
-import com.ifochka.m14n.rest.chart.domain.Week
+import com.ifochka.m14n.rest.chart.domain.WeekEntity
 import com.ifochka.m14n.rest.chart.domain.WeekRepository
 import com.m14n.data.billboard.BB
 import com.m14n.data.billboard.html.BBHtmlParser
@@ -104,12 +104,12 @@ class ChartUpdateService(
             logger.warn("'${chartMeta.name}' — no date on chart page, likely not available yet, skipping")
             return null
         }
-        val week = weekRepository.findByDate(dateStr) ?: weekRepository.save(Week(date = dateStr))
+        val week = weekRepository.findByDate(dateStr) ?: weekRepository.save(WeekEntity(date = dateStr))
         if (chartListRepository.findByChartAndWeek(chart, week) != null) {
             logger.info("'${chartMeta.name}' already up to date ($dateStr), skipping")
             return null
         }
-        val chartList = chartListRepository.save(ChartList(chart = chart, week = week))
+        val chartList = chartListRepository.save(ChartListEntity(chart = chart, week = week))
         val tracks = tracksParser.parse(document)
         logger.info("'${chartMeta.name}' — new week $dateStr, importing ${tracks.size} tracks")
         tracks.forEach { bbTrack ->
@@ -124,7 +124,7 @@ class ChartUpdateService(
                     ),
                 )
             chartTrackRepository.save(
-                ChartTrack(
+                ChartTrackEntity(
                     track = track,
                     chartList = chartList,
                     rank = bbTrack.rank,
