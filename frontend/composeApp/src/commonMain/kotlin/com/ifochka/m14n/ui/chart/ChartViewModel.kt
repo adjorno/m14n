@@ -29,7 +29,7 @@ class ChartViewModel(
                 (currentState as? ChartUiState.Success)?.let { successState ->
                     val updatedTracks = successState.chartList.chartTracks?.map { chartTrack ->
                         if (chartTrack.track?.id == trackId) {
-                            chartTrack.copy(track = chartTrack.track.copy(artworkUrl = artworkUrl))
+                            chartTrack.copy(track = chartTrack.track?.copy(artworkUrl = artworkUrl))
                         } else {
                             chartTrack
                         }
