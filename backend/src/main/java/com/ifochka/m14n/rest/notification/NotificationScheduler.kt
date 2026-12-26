@@ -1,6 +1,7 @@
 package com.ifochka.m14n.rest.notification
 
 import com.ifochka.m14n.rest.notification.fcm.FcmService
+import com.ifochka.m14n.rest.notification.telegram.HotHundredPost
 import com.ifochka.m14n.rest.notification.telegram.SongOfTheDayPost
 import com.ifochka.m14n.rest.trends.domain.DayTrackRepository
 import com.ifochka.m14n.rest.trends.domain.DayTrackService
@@ -20,6 +21,7 @@ class NotificationScheduler(
     private val trendsService: TrendsService,
     private val dayTrackService: DayTrackService,
     private val songOfTheDayPost: SongOfTheDayPost,
+    private val hotHundredPost: HotHundredPost,
 ) {
     private val logger = LoggerFactory.getLogger(NotificationScheduler::class.java)
 
@@ -62,5 +64,6 @@ class NotificationScheduler(
             title = "New Chart${if (count > 1) "s" else ""} Available",
             body = newCharts.joinToString(", "),
         )
+        if (hot100Week != null) hotHundredPost.publish(hot100Week)
     }
 }
