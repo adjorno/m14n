@@ -1,8 +1,9 @@
-import { Button, ClientOnly, Head } from "zudoku/components";
-import { useAuth, useZudoku } from "zudoku/hooks";
+import { Button, ClientOnly, Head, Link } from "zudoku/components";
+import { useApiIdentitySelection, useAuth, useCache, useZudoku } from "zudoku/hooks";
 import { useMutation, useQuery } from "zudoku/react-query";
 import { Secret } from "zudoku/ui/Secret";
 import { createAccessToken, deleteAccessToken, findAccessTokens } from "./accessTokens";
+import { forgetAccessToken, rememberAccessToken, REQUEST_IDENTITY } from "./requestIdentity";
 
 const formatDate = (date: string) =>
   new Date(date).toLocaleString("en", { dateStyle: "long", timeStyle: "short" });
@@ -19,16 +20,25 @@ const SignIn = () => {
 
 const AccessTokens = () => {
   const context = useZudoku();
+  const { selectIdentity } = useApiIdentitySelection();
+  const { invalidateCache } = useCache();
   const tokens = useQuery({ queryKey: ["access-tokens"], queryFn: () => findAccessTokens(context) });
   const create = useMutation({
     mutationFn: () => createAccessToken(context),
-    onSuccess: () => tokens.refetch(),
+    onSuccess: async ({ token }) => {
+      rememberAccessToken(token);
+      await invalidateCache("API_IDENTITIES");
+      selectIdentity(REQUEST_IDENTITY);
+      await tokens.refetch();
+    },
   });
   const remove = useMutation({
     mutationFn: (id: string) => deleteAccessToken(context, id),
-    onSuccess: () => {
+    onSuccess: async () => {
+      forgetAccessToken();
       create.reset();
-      return tokens.refetch();
+      await invalidateCache("API_IDENTITIES");
+      await tokens.refetch();
     },
   });
   const error = tokens.error ?? create.error ?? remove.error;
@@ -42,6 +52,10 @@ const AccessTokens = () => {
         <div className="flex flex-col gap-2 rounded-xl border bg-card p-4">
           <p className="font-medium">Copy your access token now. It is shown only once.</p>
           <Secret secret={create.data.token} revealed noReveal />
+          <p>Or try it here: open the search, select Test, then Send. Your token is already filled in.</p>
+          <Button asChild className="self-start">
+            <Link to="/api/search">Try it</Link>
+          </Button>
         </div>
       )}
       {tokens.data?.map((token) => (

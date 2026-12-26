@@ -2,13 +2,19 @@ import type { useZudoku } from "zudoku/hooks";
 
 const URL = "https://api.m14n.com/v1/access-tokens";
 
+// The backend counts requests by this name, so that the statistics show what comes from this site.
+export const nameClient = (request: Request): Request => {
+  request.headers.set("X-M14N-Client", "docs");
+  return request;
+};
+
 type Context = ReturnType<typeof useZudoku>;
 
 export type AccessToken = { id: string; start: string; scopes: string[]; expiresAt: string };
 export type CreatedAccessToken = { token: string; info: AccessToken };
 
 const send = async (context: Context, method: string, url = URL): Promise<Response> => {
-  const response = await fetch(await context.signRequest(new Request(url, { method })));
+  const response = await fetch(await context.signRequest(nameClient(new Request(url, { method }))));
   if (!response.ok) throw new Error("That did not work. Please try again in a minute.");
   return response;
 };

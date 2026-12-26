@@ -1,7 +1,7 @@
 import type { ZudokuConfig } from "zudoku";
 import { LandingPage } from "zudoku/components";
-import { createApiIdentityPlugin } from "zudoku/plugins";
 import { AccessTokenPage } from "./src/AccessTokenPage";
+import { requestIdentityPlugins } from "./src/requestIdentity";
 
 const exampleRequest = `curl "https://api.m14n.com/v1/search?query=Queen" \\
   -H "Authorization: Bearer $ACCESS_TOKEN"`;
@@ -58,13 +58,7 @@ const config: ZudokuConfig = {
     providers: ["google", "github"],
     disableSignUp: true,
   },
-  plugins: [
-    createApiIdentityPlugin({
-      getIdentities: async (context) => [
-        { id: "me", label: "Signed-in developer", authorizeRequest: (request) => context.signRequest(request) },
-      ],
-    }),
-  ],
+  plugins: requestIdentityPlugins,
 };
 
 export default config;
