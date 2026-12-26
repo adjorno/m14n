@@ -19,6 +19,6 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "patch-package": "^8.0.1",
-    "typescript": "^5.9.0"
+    "typescript": "^7.1.2"
   }
 }
