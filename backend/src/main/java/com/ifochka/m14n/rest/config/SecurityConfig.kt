@@ -58,6 +58,7 @@ class SecurityConfig(
                     .requestMatchers(HttpMethod.POST, "/admin/claims").hasRole("ADMIN")
                     // User sync is available to any authenticated user (anonymous or registered).
                     .requestMatchers(HttpMethod.POST, "/v1/user/sync").hasRole("USER")
+                    .requestMatchers("/v1/access-tokens/**").hasRole("REGISTERED")
                     // All other POST endpoints in this API are intentionally admin-only (data mutation).
                     .requestMatchers(HttpMethod.POST, "/**").hasRole("ADMIN")
                     .requestMatchers("/duplicate/artist", "/duplicate/track").hasRole("ADMIN")
