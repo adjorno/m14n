@@ -5,13 +5,11 @@ package com.ifochka.m14n.data.db
 import com.ifochka.m14n.data.model.Artist
 import com.ifochka.m14n.data.model.Chart
 import com.ifochka.m14n.data.model.ChartTrack
-import com.ifochka.m14n.data.model.Journal
 import com.ifochka.m14n.data.model.Track
 import com.ifochka.m14n.data.model.Week
 import com.ifochka.m14n.db.Artist as DbArtist
 import com.ifochka.m14n.db.Chart as DbChart
 import com.ifochka.m14n.db.Chart_track as DbChartTrack
-import com.ifochka.m14n.db.Journal as DbJournal
 import com.ifochka.m14n.db.Track as DbTrack
 import com.ifochka.m14n.db.Week as DbWeek
 
@@ -22,23 +20,16 @@ fun DbArtist.toDomain(): Artist =
         nameNormalized = name_normalized,
     )
 
-fun DbJournal.toDomain(): Journal =
-    Journal(
-        id = id,
-        name = name,
-    )
-
 fun DbWeek.toDomain(): Week =
     Week(
         id = id,
         date = date,
     )
 
-fun DbChart.toDomain(journal: Journal?): Chart =
+fun DbChart.toDomain(): Chart =
     Chart(
         id = id,
         name = name,
-        journal = journal,
         listSize = list_size?.toInt(),
         startDate = start_date,
         endDate = end_date,
@@ -69,12 +60,6 @@ fun Artist.toDb(): DbArtist =
         name_normalized = nameNormalized,
     )
 
-fun Journal.toDb(): DbJournal =
-    DbJournal(
-        id = id ?: 0,
-        name = name ?: "",
-    )
-
 fun Week.toDb(): DbWeek =
     DbWeek(
         id = id ?: 0,
@@ -85,7 +70,6 @@ fun Chart.toDb(): DbChart =
     DbChart(
         id = id ?: 0,
         name = name ?: "",
-        journal_id = journal?.id ?: 0,
         list_size = listSize?.toLong(),
         start_date = startDate,
         end_date = endDate,

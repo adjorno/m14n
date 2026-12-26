@@ -306,7 +306,7 @@ private fun SinceCustomDialog(
 @Preview
 @Composable
 fun DateRangeModeSwitcherPreview() {
-    val chart = Chart(id = 1, name = "Billboard Hot 100")
+    val chart = Chart(id = 1, name = "Hot 100")
     val filter = BestSongsFilter(
         selectedChart = chart,
         dateRange = DateRange.LastPeriod(years = 1),

@@ -4,20 +4,13 @@ CREATE TABLE IF NOT EXISTS artist (
     name_normalized TEXT
 );
 
-CREATE TABLE IF NOT EXISTS journal (
-    id INTEGER PRIMARY KEY NOT NULL,
-    name TEXT NOT NULL
-);
-
 CREATE TABLE IF NOT EXISTS chart (
     id INTEGER PRIMARY KEY NOT NULL,
     name TEXT NOT NULL,
-    journal_id INTEGER NOT NULL,
     list_size INTEGER,
     start_date TEXT,
     end_date TEXT,
-    cached_at INTEGER NOT NULL,
-    FOREIGN KEY (journal_id) REFERENCES journal(id)
+    cached_at INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS week (
@@ -84,17 +77,6 @@ insertArtist:
 INSERT OR REPLACE INTO artist (id, name, name_normalized)
 VALUES (?, ?, ?);
 
--- Journal Queries
-selectAllJournals:
-SELECT * FROM journal;
-
-selectJournalById:
-SELECT * FROM journal WHERE id = ?;
-
-insertJournal:
-INSERT OR REPLACE INTO journal (id, name)
-VALUES (?, ?);
-
 -- Chart Queries
 selectAllCharts:
 SELECT * FROM chart;
@@ -103,14 +85,11 @@ selectChartById:
 SELECT * FROM chart WHERE id = ?;
 
 insertChart:
-INSERT OR REPLACE INTO chart (id, name, journal_id, list_size, start_date, end_date, cached_at)
-VALUES (?, ?, ?, ?, ?, ?, ?);
+INSERT OR REPLACE INTO chart (id, name, list_size, start_date, end_date, cached_at)
+VALUES (?, ?, ?, ?, ?, ?);
 
 deleteAllCharts:
 DELETE FROM chart;
-
-deleteAllJournals:
-DELETE FROM journal;
 
 deleteAllWeeks:
 DELETE FROM week;
