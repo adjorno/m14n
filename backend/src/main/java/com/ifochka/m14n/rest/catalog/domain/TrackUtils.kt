@@ -39,65 +39,6 @@ object TrackUtils {
     }
 
     @JvmStatic
-    fun getSearchQuery(
-        keywords: Array<String>,
-        offset: Int,
-        limit: Int,
-        alphabetical: Boolean,
-    ): String {
-        val theQueryBuilder = StringBuilder(
-            "SELECT TRACK._ID, TRACK.TITLE, TRACK.ARTIST_ID, TRACK.ARTIST_NAME, " +
-                "TRACK.FIRST_CHART_DATE, TRACK.PEAK_GLOBAL_RANK, TRACK.TOTAL_WEEKS_ON_CHART FROM TRACK" +
-                " JOIN ARTIST ON ARTIST._ID = TRACK.ARTIST_ID",
-        )
-        if (!alphabetical) {
-            theQueryBuilder.append(" JOIN GLOBAL_RANK_TRACK ON TRACK._ID = GLOBAL_RANK_TRACK.TRACK_ID")
-        }
-        var where = false
-        for (keyWord in keywords) {
-            if (!where) {
-                theQueryBuilder.append(" WHERE")
-                where = true
-            } else {
-                theQueryBuilder.append(" AND")
-            }
-            theQueryBuilder.append(" (ARTIST.NAME LIKE '%").append(keyWord.replace("'", "''")).append("%'")
-                .append(" OR TRACK.TITLE LIKE '%").append(keyWord.replace("'", "''")).append("%')")
-        }
-        theQueryBuilder.append(" ORDER BY ").append(
-            if (alphabetical) {
-                "ARTIST.NAME ASC, TRACK.TITLE ASC"
-            } else {
-                "GLOBAL_RANK_TRACK.RANK ASC"
-            },
-        )
-        if (limit != 0) {
-            theQueryBuilder.append(" LIMIT ").append(limit).append(" OFFSET ").append(offset)
-        }
-        return theQueryBuilder.toString()
-    }
-
-    @JvmStatic
-    fun getCountSearchQuery(keywords: Array<String>): String {
-        val theQueryBuilder = StringBuilder(
-            "SELECT COUNT(TRACK._ID) FROM TRACK" +
-                " JOIN ARTIST ON ARTIST._ID = TRACK.ARTIST_ID",
-        )
-        var where = false
-        for (keyWord in keywords) {
-            if (!where) {
-                theQueryBuilder.append(" WHERE")
-                where = true
-            } else {
-                theQueryBuilder.append(" AND")
-            }
-            theQueryBuilder.append(" (ARTIST.NAME LIKE '%").append(keyWord.replace("'", "''")).append("%'")
-                .append(" OR TRACK.TITLE LIKE '%").append(keyWord.replace("'", "''")).append("%')")
-        }
-        return theQueryBuilder.toString()
-    }
-
-    @JvmStatic
     fun findTrack(
         tracks: List<Track>,
         trackId: Long,
