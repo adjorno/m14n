@@ -1,6 +1,7 @@
 package com.ifochka.m14n.rest.notification
 
 import com.ifochka.m14n.rest.notification.fcm.FcmService
+import com.ifochka.m14n.rest.notification.telegram.SongOfTheDayPost
 import com.ifochka.m14n.rest.trends.domain.DayTrackRepository
 import com.ifochka.m14n.rest.trends.domain.DayTrackService
 import com.ifochka.m14n.rest.trends.domain.TrendType
@@ -18,6 +19,7 @@ class NotificationScheduler(
     private val chartUpdateService: ChartUpdateService,
     private val trendsService: TrendsService,
     private val dayTrackService: DayTrackService,
+    private val songOfTheDayPost: SongOfTheDayPost,
 ) {
     private val logger = LoggerFactory.getLogger(NotificationScheduler::class.java)
 
@@ -38,6 +40,7 @@ class NotificationScheduler(
             title = "Track of the Day",
             body = body,
         )
+        songOfTheDayPost.publish(track)
     }
 
     @Scheduled(cron = "0 0 */3 * * *", zone = "UTC")
