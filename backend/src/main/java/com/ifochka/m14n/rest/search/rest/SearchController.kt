@@ -7,8 +7,7 @@ import com.ifochka.m14n.rest.catalog.domain.TrackUtils
 import com.ifochka.m14n.rest.search.domain.MergedSearchResult
 import com.ifochka.m14n.rest.search.domain.SearchResult
 import jakarta.persistence.EntityManager
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RequestMethod
+import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
@@ -43,7 +42,7 @@ class SearchController(
                 )
     }
 
-    @RequestMapping(value = ["/search"], method = [RequestMethod.GET])
+    @GetMapping("/v1/search")
     fun search(
         @RequestParam() query: String,
         @RequestParam(name = "artists_offset", required = false, defaultValue = "0") artistsOffset: Int,

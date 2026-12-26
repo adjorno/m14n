@@ -14,6 +14,7 @@ import com.ifochka.m14n.rest.trends.rest.dtos.Trends
 import org.springframework.data.domain.PageRequest
 import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.bind.annotation.RequestParam
@@ -32,7 +33,7 @@ class TrendsController(
         private const val LIST_SIZE_PER_TYPE = 10
     }
 
-    @RequestMapping(value = ["/trends"], method = [RequestMethod.GET])
+    @GetMapping("/v1/trends")
     fun getTrendsAPI(
         @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: String?,
     ): Trends {
@@ -62,7 +63,7 @@ class TrendsController(
         )
     }
 
-    @RequestMapping(value = ["/track/day"], method = [RequestMethod.GET])
+    @GetMapping("/v1/track-of-the-day")
     fun dayTrack(
         @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: String?,
     ): DayTrack {

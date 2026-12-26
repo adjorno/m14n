@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.ifochka.m14n.data.api.M14nApi
 import com.ifochka.m14n.data.artwork.ArtworkRepository
 import com.ifochka.m14n.data.model.Track
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,9 +39,10 @@ class TrackDetailsViewModel(
 
     private fun load() {
         viewModelScope.launch {
+            val historyRequest = async { api.getTrackHistory(trackId) }
             api.getTrackInfo(trackId)
                 .onSuccess { info ->
-                    val history = info.history
+                    val history = historyRequest.await().getOrNull()
                     val allDates = history?.values?.flatMap { it.keys } ?: emptyList()
                     val artworkUrl = artworkRepository.getArtworkUrl(info.track)
                     _uiState.value = TrackDetailsUiState.Success(

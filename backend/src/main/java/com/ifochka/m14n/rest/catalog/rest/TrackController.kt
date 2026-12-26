@@ -1,21 +1,19 @@
 package com.ifochka.m14n.rest.catalog.rest
 
 import com.ifochka.m14n.rest.catalog.domain.Artist
-import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.Track
 import com.ifochka.m14n.rest.catalog.domain.TrackHistoryPort
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.catalog.domain.TrackUtils
 import com.ifochka.m14n.rest.catalog.rest.dtos.TrackInfo
 import com.ifochka.m14n.rest.rankings.domain.GlobalRankTrackRepository
-import com.ifochka.m14n.rest.shared.ArtistNotFoundException
 import com.ifochka.m14n.rest.shared.M14n
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
 import jakarta.persistence.EntityManager
 import org.springframework.data.domain.Limit
 import org.springframework.format.annotation.DateTimeFormat
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RequestMethod
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import java.time.LocalDate
@@ -24,29 +22,9 @@ import java.time.LocalDate
 class TrackController(
     private val mTrackRepository: TrackRepository,
     private val mEntityManager: EntityManager,
-    private val mArtistRepository: ArtistRepository,
     private val mGlobalRankTrackRepository: GlobalRankTrackRepository,
     private val mTrackHistoryPort: TrackHistoryPort,
 ) : ITrackController {
-    @RequestMapping(value = ["/track/getById"], method = [RequestMethod.GET])
-    fun track(
-        @RequestParam(value = "id") id: Long,
-    ): Track {
-        val theOne = mTrackRepository.findById(id).orElse(null)
-            ?: throw TrackNotFoundException()
-        return theOne
-    }
-
-    @RequestMapping(value = ["/track/getByArtist"], method = [RequestMethod.GET])
-    fun getTracksAPI(
-        @RequestParam(name = "artist_id") artistId: Long,
-        @RequestParam(required = false, defaultValue = "0") size: Int,
-    ): List<Track> {
-        val theArtist = mArtistRepository.findById(artistId).orElse(null)
-            ?: throw ArtistNotFoundException()
-        return getTracks(theArtist, size)
-    }
-
     override fun getTracks(
         artist: Artist,
         size: Int,
@@ -56,9 +34,9 @@ class TrackController(
             if (size == 0) Limit.unlimited() else Limit.of(size),
         )
 
-    @RequestMapping(value = ["track/best"], method = [RequestMethod.GET])
+    @GetMapping("/v1/charts/{id}/best-tracks")
     fun bestTracks(
-        @RequestParam(name = "chart_id") chartId: Long,
+        @PathVariable("id") chartId: Long,
         @RequestParam(value = "from", required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING)
         from: LocalDate?,
         @RequestParam(value = "to", required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING)
@@ -93,9 +71,9 @@ class TrackController(
         }
     }
 
-    @RequestMapping(value = ["/track/history"], method = [RequestMethod.GET])
+    @GetMapping("/v1/tracks/{id}/history")
     fun getTrackHistoryAPI(
-        @RequestParam() id: Long,
+        @PathVariable id: Long,
         @RequestParam(required = false, name = "chart_id") chartId: Long?,
     ): Map<String, Map<String, Int>> = getTrackHistory(id, chartId)
 
@@ -104,25 +82,24 @@ class TrackController(
         chartId: Long?,
     ): Map<String, Map<String, Int>> = mTrackHistoryPort.getTrackHistory(id, chartId)
 
-    @RequestMapping(value = ["/track/info"], method = [RequestMethod.GET])
+    @GetMapping("/v1/tracks/{id}")
     fun getTrackInfo(
-        @RequestParam() id: Long,
+        @PathVariable id: Long,
     ): TrackInfo {
         val theTrack = mTrackRepository.findById(id).orElse(null)
             ?: throw TrackNotFoundException()
         val theTrackInfo = TrackInfo()
         theTrackInfo.track = theTrack
-        theTrackInfo.history = getTrackHistory(id, null)
         theTrackInfo.globalRank = theTrack.id?.let { mGlobalRankTrackRepository.findByTrackId(it)?.rank } ?: 0
         return theTrackInfo
     }
 
-    @RequestMapping(value = ["/track/global"], method = [RequestMethod.GET])
+    @GetMapping("/v1/rankings/tracks")
     fun getGlobalTracks(
-        @RequestParam() rank: Long,
+        @RequestParam from: Long,
         @RequestParam(required = false, defaultValue = "1") size: Long,
     ): List<Track> {
-        val theGlobalTracks = mTrackRepository.findGlobalList(rank, rank + size)
+        val theGlobalTracks = mTrackRepository.findGlobalList(from, from + size)
         return theGlobalTracks
     }
 }

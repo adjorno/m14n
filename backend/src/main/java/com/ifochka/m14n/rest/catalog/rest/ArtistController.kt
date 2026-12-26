@@ -10,6 +10,8 @@ import com.ifochka.m14n.rest.rankings.domain.GlobalRankArtistRepository
 import com.ifochka.m14n.rest.shared.ArtistNotFoundException
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.bind.annotation.RequestParam
@@ -23,14 +25,9 @@ open class ArtistController(
     private val globalRankArtistRepository: GlobalRankArtistRepository,
     private val trackController: TrackController,
 ) {
-    @RequestMapping(value = ["/artist/getById"], method = [RequestMethod.GET])
-    fun getById(
-        @RequestParam id: Long,
-    ): Artist = artistRepository.findByIdOrNull(id) ?: throw ArtistNotFoundException()
-
-    @RequestMapping(value = ["/artist/info"], method = [RequestMethod.GET])
+    @GetMapping("/v1/artists/{id}")
     fun getInfo(
-        @RequestParam id: Long,
+        @PathVariable id: Long,
         @RequestParam(name = "relations_size", required = false, defaultValue = "5") relationsSize: Int,
         @RequestParam(name = "tracks_size", required = false, defaultValue = "5") tracksSize: Int,
     ): ArtistInfo {
@@ -43,16 +40,15 @@ open class ArtistController(
         return theInfo
     }
 
-    @RequestMapping(value = ["/artist/global"], method = [RequestMethod.GET])
+    @GetMapping("/v1/rankings/artists")
     fun getGlobalArtists(
-        @RequestParam rank: Long,
+        @RequestParam from: Long,
         @RequestParam(required = false, defaultValue = "1") size: Long,
-    ): List<Artist> = artistRepository.findGlobalList(rank, rank + size)
+    ): List<Artist> = artistRepository.findGlobalList(from, from + size)
 
-    @RequestMapping(value = ["/artist/relations"], method = [RequestMethod.GET])
-    fun getRelations(
-        @RequestParam id: Long,
-        @RequestParam(required = false, defaultValue = "0") size: Int,
+    private fun getRelations(
+        id: Long,
+        size: Int,
     ): List<Artist> {
         val theArtist = artistRepository.findByIdOrNull(id) ?: throw ArtistNotFoundException()
 
