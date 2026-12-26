@@ -96,7 +96,7 @@ class SearchController(
                 }
                 val theTotal = catalogSearch.countTracks(theKeywords)
                 var theTracks = emptyList<Track>()
-                if (artistsOffset < theTotal) {
+                if (tracksOffset < theTotal) {
                     theTracks =
                         catalogSearch.findTracks(
                             theKeywords,
