@@ -1,7 +1,7 @@
 package com.ifochka.m14n.rest.chart.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
@@ -43,9 +43,9 @@ data class ChartTrackPosition(
     var isDebut: Boolean = false,
     // Transient fields for relationships (optional - load separately if needed)
     @Transient
-    var track: Track? = null,
+    var track: TrackEntity? = null,
     @Transient
-    var artist: Artist? = null,
+    var artist: ArtistEntity? = null,
 ) {
     override fun toString() = "$artistName - $trackTitle (#$rank on $weekDate)"
 }

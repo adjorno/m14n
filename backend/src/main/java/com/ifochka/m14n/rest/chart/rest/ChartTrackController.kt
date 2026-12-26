@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.chart.rest
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
@@ -75,7 +75,7 @@ class ChartTrackController(
 
     fun addMissingTrackInternal(
         chartList: ChartListEntity,
-        track: Track,
+        track: TrackEntity,
         rank: Int,
     ): ChartTrackEntity {
         var theLastWeekRank = 0

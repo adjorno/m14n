@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.duplicate.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.Id
@@ -16,5 +16,5 @@ data class DuplicateTrack(
     var duplicateTitle: String? = null,
     @OneToOne
     @JoinColumn(name = "TRACK_ID")
-    var track: Track? = null,
+    var track: TrackEntity? = null,
 )

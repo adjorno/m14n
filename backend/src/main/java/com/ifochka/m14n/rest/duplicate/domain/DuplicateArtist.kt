@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.duplicate.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.Id
@@ -16,5 +16,5 @@ data class DuplicateArtist(
     var duplicateName: String? = null,
     @OneToOne
     @JoinColumn(name = "ARTIST_ID")
-    var artist: Artist? = null,
+    var artist: ArtistEntity? = null,
 )

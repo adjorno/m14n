@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.trends.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
@@ -22,7 +22,7 @@ data class DayTrackEntity(
     var id: Long? = null,
     @OneToOne
     @JoinColumn(name = "track_id")
-    var track: Track? = null,
+    var track: TrackEntity? = null,
     @Column(name = "date")
     var day: Date? = null,
 )

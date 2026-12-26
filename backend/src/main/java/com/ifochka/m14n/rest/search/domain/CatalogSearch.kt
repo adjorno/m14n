@@ -1,7 +1,7 @@
 package com.ifochka.m14n.rest.search.domain
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import jakarta.persistence.EntityManager
 import jakarta.persistence.Query
 import org.springframework.stereotype.Repository
@@ -20,22 +20,22 @@ class CatalogSearch(
     fun findArtists(
         keywords: List<String>,
         page: Page,
-    ): List<Artist> {
+    ): List<ArtistEntity> {
         val sql = if (page.alphabetical) {
             "SELECT artist.* FROM artist WHERE ${artistFilter(keywords)} ORDER BY artist.name"
         } else {
             "SELECT artist.* FROM artist JOIN global_rank_artist ranking ON ranking.artist_id = artist._id " +
                 "WHERE ${artistFilter(keywords)} ORDER BY ranking.rank"
         }
-        val query = entityManager.createNativeQuery(sql, Artist::class.java).bind(keywords).limit(page)
-        return query.resultList as List<Artist>
+        val query = entityManager.createNativeQuery(sql, ArtistEntity::class.java).bind(keywords).limit(page)
+        return query.resultList as List<ArtistEntity>
     }
 
     @Suppress("UNCHECKED_CAST")
     fun findTracks(
         keywords: List<String>,
         page: Page,
-    ): List<Track> {
+    ): List<TrackEntity> {
         val sql = if (page.alphabetical) {
             "SELECT track.* FROM track JOIN artist ON artist._id = track.artist_id " +
                 "WHERE ${trackFilter(keywords)} ORDER BY artist.name, track.title"
@@ -43,8 +43,8 @@ class CatalogSearch(
             "SELECT track.* FROM track JOIN global_rank_track ranking ON ranking.track_id = track._id " +
                 "WHERE ${trackFilter(keywords)} ORDER BY ranking.rank"
         }
-        val query = entityManager.createNativeQuery(sql, Track::class.java).bind(keywords).limit(page)
-        return query.resultList as List<Track>
+        val query = entityManager.createNativeQuery(sql, TrackEntity::class.java).bind(keywords).limit(page)
+        return query.resultList as List<TrackEntity>
     }
 
     private fun count(

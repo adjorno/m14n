@@ -1,8 +1,8 @@
 package com.ifochka.m14n.rest.notification
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
+import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
 import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.rest.catalog.domain.TrackEntity
 import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
@@ -114,10 +114,10 @@ class ChartUpdateService(
         logger.info("'${chartMeta.name}' — new week $dateStr, importing ${tracks.size} tracks")
         tracks.forEach { bbTrack ->
             val artist = artistRepository.findByName(bbTrack.artist.trim())
-                ?: artistRepository.save(Artist(name = bbTrack.artist.trim()))
+                ?: artistRepository.save(ArtistEntity(name = bbTrack.artist.trim()))
             val track = trackRepository.findByTitleAndArtist(bbTrack.title.trim(), artist)
                 ?: trackRepository.save(
-                    Track(
+                    TrackEntity(
                         title = bbTrack.title.trim(),
                         artist = artist,
                         artistName = artist.name,

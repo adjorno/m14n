@@ -97,19 +97,19 @@ object ArtistUtils {
             ).toTypedArray()
 
     @JvmStatic
-    fun asCollaborationArtists(artistRelations: List<ArtistRelation>): List<Artist> =
+    fun asCollaborationArtists(artistRelations: List<ArtistRelation>): List<ArtistEntity> =
         artistRelations.mapNotNull { it.collaborationArtist }
 
     @JvmStatic
-    fun asMemberArtists(artistRelations: List<ArtistRelation>): List<Artist> =
+    fun asMemberArtists(artistRelations: List<ArtistRelation>): List<ArtistEntity> =
         artistRelations.mapNotNull { it.memberArtist }
 
     @JvmStatic
     fun extractCollaborators(
         artistRelations: List<ArtistRelation>,
-        excludeArtist: Artist,
-    ): List<Artist> {
-        val collaborators = mutableSetOf<Artist>()
+        excludeArtist: ArtistEntity,
+    ): List<ArtistEntity> {
+        val collaborators = mutableSetOf<ArtistEntity>()
 
         artistRelations.filter { it.collaborationArtist?.id == excludeArtist.id }
             .forEach { it.memberArtist?.let { member -> collaborators.add(member) } }
@@ -130,8 +130,8 @@ object ArtistUtils {
     }
 
     @JvmStatic
-    fun asArtistIds(artists: List<Artist>): List<Long> = artists.mapNotNull { it.id }
+    fun asArtistIds(artists: List<ArtistEntity>): List<Long> = artists.mapNotNull { it.id }
 
     @JvmStatic
-    fun asArtists(tracks: List<Track>): List<Artist> = tracks.mapNotNull { it.artist }
+    fun asArtists(tracks: List<TrackEntity>): List<ArtistEntity> = tracks.mapNotNull { it.artist }
 }
