@@ -1,6 +1,7 @@
 package com.ifochka.m14n.rest.config
 
 import com.ifochka.m14n.rest.security.ApiKeyAuthFilter
+import com.ifochka.m14n.rest.security.ApiScope
 import com.ifochka.m14n.rest.security.FirebaseJwtGrantedAuthoritiesConverter
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
@@ -58,9 +59,14 @@ class SecurityConfig(
                     // User sync is available to any authenticated user (anonymous or registered).
                     .requestMatchers(HttpMethod.POST, "/v1/user/sync").hasRole("USER")
                     // All other POST endpoints in this API are intentionally admin-only (data mutation).
-                    // Read-only (GET) endpoints are accessible to any authenticated user (ROLE_USER).
                     .requestMatchers(HttpMethod.POST, "/**").hasRole("ADMIN")
                     .requestMatchers("/duplicate/artist", "/duplicate/track").hasRole("ADMIN")
+                    .requestMatchers("/v1/search", "/v1/artists/*", "/v1/tracks/*").hasAuthority(
+                        ApiScope.CATALOG.authority,
+                    )
+                    .requestMatchers("/v1/rankings/**").hasAuthority(ApiScope.RANKINGS.authority)
+                    .requestMatchers("/v1/charts/**", "/v1/tracks/*/history", "/v1/trends", "/v1/track-of-the-day")
+                    .hasAuthority(ApiScope.CHARTS.authority)
                     .anyRequest().hasRole("USER")
             }
             .addFilterBefore(ApiKeyAuthFilter(apiKey), BearerTokenAuthenticationFilter::class.java)
