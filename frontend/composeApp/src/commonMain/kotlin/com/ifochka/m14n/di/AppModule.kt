@@ -3,6 +3,7 @@ package com.ifochka.m14n.di
 import com.ifochka.auth.AuthRepository
 import com.ifochka.auth.createFirebaseAuthRepository
 import com.ifochka.auth.getFirebaseToken
+import com.ifochka.core.getPlatform
 import com.ifochka.core.share.ShareManager
 import com.ifochka.core.share.createShareManager
 import com.ifochka.m14n.BuildKonfig
@@ -59,6 +60,7 @@ val appModule = module {
             }
             defaultRequest {
                 url(BuildKonfig.API_BASE_URL)
+                headers.append("X-M14N-Client", getPlatform().name.substringBefore("/"))
             }
         }.also { client ->
             client.plugin(HttpSend).intercept { request ->
