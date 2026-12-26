@@ -15,6 +15,7 @@ class TelegramBot(
     private val chartListRepository: ChartListRepository,
     private val chartTrackRepository: ChartTrackRepository,
     private val texts: TelegramTexts,
+    private val counter: BotRequestCounter,
 ) {
     fun answer(
         message: String,
@@ -22,15 +23,28 @@ class TelegramBot(
     ): String {
         val requested = RequestedDate.from(message)
         val language = requested?.language ?: languageOf(appLanguage)
-        return when {
-            message.startsWith("/start") -> texts.text(language, "bot.welcome")
-            requested == null -> texts.text(language, "bot.help")
-            requested.date > LocalDate.now() -> texts.text(language, "bot.future")
-            requested.date < FIRST_CHART ->
+        val request = kindOf(message, requested?.date)
+        counter.count(request, language)
+        return when (request) {
+            BotRequest.START -> texts.text(language, "bot.welcome")
+            BotRequest.DATE_IN_FUTURE -> texts.text(language, "bot.future")
+            BotRequest.DATE_BEFORE_CHARTS ->
                 texts.text(language, "bot.too-early", texts.date(language, FIRST_CHART.toString())) +
                     "\n\n" + topSongs(FIRST_CHART, language)
-            else -> topSongs(requested.date, language)
+            BotRequest.DATE -> topSongs(requested?.date!!, language)
+            BotRequest.NOT_UNDERSTOOD -> texts.text(language, "bot.help")
         }
+    }
+
+    private fun kindOf(
+        message: String,
+        date: LocalDate?,
+    ) = when {
+        message.startsWith("/start") -> BotRequest.START
+        date == null -> BotRequest.NOT_UNDERSTOOD
+        date > LocalDate.now() -> BotRequest.DATE_IN_FUTURE
+        date < FIRST_CHART -> BotRequest.DATE_BEFORE_CHARTS
+        else -> BotRequest.DATE
     }
 
     private fun topSongs(

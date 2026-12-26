@@ -13,12 +13,18 @@ class ClientChannelObservationConvention(
     override fun getLowCardinalityKeyValues(context: ServerRequestObservationContext): KeyValues {
         val client = context.carrier?.getHeader(CLIENT_HEADER)?.lowercase()
         // The header can contain anything, and every new value would become a metric of its own.
-        val channel = client?.takeIf { it in knownChannels } ?: UNKNOWN_CHANNEL
+        val channel = when {
+            context.carrier?.requestURI == TELEGRAM_PATH -> TELEGRAM_CHANNEL
+            client in knownChannels -> client!!
+            else -> UNKNOWN_CHANNEL
+        }
         return super.getLowCardinalityKeyValues(context).and("channel", channel)
     }
 
     private companion object {
         const val CLIENT_HEADER = "X-M14N-Client"
         const val UNKNOWN_CHANNEL = "unknown"
+        const val TELEGRAM_CHANNEL = "telegram"
+        const val TELEGRAM_PATH = "/telegram/webhook"
     }
 }
