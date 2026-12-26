@@ -7,8 +7,6 @@ import com.ifochka.m14n.rest.chart.domain.ChartTrack
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
 import com.ifochka.m14n.rest.chart.domain.WeekRepository
 import org.springframework.stereotype.Service
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Service
@@ -18,6 +16,7 @@ class HotHundredPost(
     private val chartListRepository: ChartListRepository,
     private val chartTrackRepository: ChartTrackRepository,
     private val trackHistory: TrackHistoryPort,
+    private val texts: TelegramTexts,
     private val channel: PublicChannel,
 ) {
     fun publish(date: String) {
@@ -29,21 +28,26 @@ class HotHundredPost(
         val highestDebut = entries.firstOrNull { it.lastWeekRank == 0 && isDebut(it, date) }
         val biggestJump = entries.filter { it.lastWeekRank > it.rank }.maxByOrNull { it.lastWeekRank - it.rank }
 
-        val sections = listOfNotNull(
-            "🏆 The new Hot 100, ${LocalDate.parse(date).format(DATE_FORMAT)}",
-            "Number 1 (${describeLastWeek(numberOne)})\n${numberOne.track}",
-            highestDebut?.let { "Highest new song: number ${it.rank}\n${it.track}" },
-            biggestJump?.let { "Biggest jump: from ${it.lastWeekRank} to ${it.rank}\n${it.track}" },
-        )
-        channel.post(sections.joinToString("\n\n"))
+        channel.post { locale ->
+            listOfNotNull(
+                texts.text(locale, "hot-100", texts.date(locale, date)),
+                texts.text(locale, "number-one", describeLastWeek(locale, numberOne)) + "\n${numberOne.track}",
+                highestDebut?.let { texts.text(locale, "highest-debut", it.rank) + "\n${it.track}" },
+                biggestJump?.let {
+                    texts.text(locale, "biggest-jump", it.lastWeekRank, it.rank) + "\n${it.track}"
+                },
+            ).joinToString("\n\n")
+        }
     }
 
-    private fun describeLastWeek(entry: ChartTrack) =
-        when (entry.lastWeekRank) {
-            0 -> "not in the chart last week"
-            entry.rank -> "same as last week"
-            else -> "last week ${entry.lastWeekRank}"
-        }
+    private fun describeLastWeek(
+        locale: Locale,
+        entry: ChartTrack,
+    ) = when (entry.lastWeekRank) {
+        0 -> texts.text(locale, "last-week.none")
+        entry.rank -> texts.text(locale, "last-week.same")
+        else -> texts.text(locale, "last-week.position", entry.lastWeekRank)
+    }
 
     // A song without a position last week can also be an old song that returns, for example at Christmas.
     private fun isDebut(
@@ -56,6 +60,5 @@ class HotHundredPost(
 
     private companion object {
         const val CHART_NAME = "Hot 100"
-        val DATE_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH)
     }
 }
