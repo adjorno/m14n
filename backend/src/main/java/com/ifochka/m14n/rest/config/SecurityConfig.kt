@@ -85,19 +85,15 @@ class SecurityConfig(
     }
 
     private fun authenticationManagerResolver(): AuthenticationManagerResolver<HttpServletRequest> {
-        val appUsers = ProviderManager(
-            JwtAuthenticationProvider(jwtDecoder).apply {
-                setJwtAuthenticationConverter(
-                    JwtAuthenticationConverter().apply {
-                        setJwtGrantedAuthoritiesConverter(FirebaseJwtGrantedAuthoritiesConverter())
-                    },
-                )
-            },
-        )
+        val converter = JwtAuthenticationConverter().apply {
+            setJwtGrantedAuthoritiesConverter(FirebaseJwtGrantedAuthoritiesConverter())
+        }
+        val appUserProvider = JwtAuthenticationProvider(jwtDecoder).apply { setJwtAuthenticationConverter(converter) }
+        val appUsers = ProviderManager(appUserProvider)
         val developers = ProviderManager(OpaqueTokenAuthenticationProvider(tokenIntrospector))
-        val tokenResolver = DefaultBearerTokenResolver()
         return AuthenticationManagerResolver { request ->
-            if (tokenResolver.resolve(request).orEmpty().startsWith(ACCESS_TOKEN_PREFIX)) developers else appUsers
+            val token = DefaultBearerTokenResolver().resolve(request).orEmpty()
+            if (token.startsWith(ACCESS_TOKEN_PREFIX)) developers else appUsers
         }
     }
 

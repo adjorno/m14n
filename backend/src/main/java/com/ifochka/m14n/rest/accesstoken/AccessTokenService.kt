@@ -53,7 +53,6 @@ class AccessTokenService(
         AccessTokenInfo(
             start = tokenStart,
             scopes = scopes.split(" "),
-            createdAt = createdAt,
             expiresAt = expiresAt,
         )
 }
