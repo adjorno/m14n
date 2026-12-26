@@ -1,5 +1,7 @@
 import type { ZudokuConfig } from "zudoku";
 import { LandingPage } from "zudoku/components";
+import { createApiIdentityPlugin } from "zudoku/plugins";
+import { AccessTokenPage } from "./src/AccessTokenPage";
 
 const exampleRequest = `curl "https://api.m14n.com/v1/search?query=Queen" \\
   -H "Authorization: Bearer $ACCESS_TOKEN"`;
@@ -9,8 +11,11 @@ const start = (
     variant="split"
     eyebrow="M14N API"
     title="Chart history since 1958, and how the artists are connected"
-    description="Search 117,000 songs and 40,000 artists, follow a song through the charts, and find the best songs of any period. Access tokens for developers are coming soon."
-    actions={[{ label: "See the API", href: "/api" }]}
+    description="Search 117,000 songs and 40,000 artists, follow a song through the charts, and find the best songs of any period."
+    actions={[
+      { label: "Get an access token", href: "/access-token" },
+      { label: "See the API", href: "/api", variant: "outline" },
+    ]}
     aside={
       <pre className="whitespace-pre-wrap break-all rounded-xl border bg-card p-4 font-mono text-sm">{exampleRequest}</pre>
     }
@@ -40,10 +45,26 @@ const config: ZudokuConfig = {
   navigation: [
     { type: "custom-page", path: "/", label: "Start", element: start },
     { type: "link", to: "/api", label: "API" },
+    { type: "custom-page", path: "/access-token", label: "Access token", element: <AccessTokenPage /> },
   ],
   apis: { type: "file", input: "./openapi.json", path: "/api" },
-  // Trying a request needs an access token, which the site cannot create yet.
-  defaults: { apis: { disablePlayground: true } },
+  authentication: {
+    type: "firebase",
+    // Not a secret: every Firebase web app contains it.
+    apiKey: process.env.ZUDOKU_PUBLIC_FIREBASE_API_KEY ?? "missing",
+    authDomain: "m14n-41a5a.firebaseapp.com",
+    projectId: "m14n-41a5a",
+    appId: "developer-site",
+    providers: ["google", "github"],
+    disableSignUp: true,
+  },
+  plugins: [
+    createApiIdentityPlugin({
+      getIdentities: async (context) => [
+        { id: "me", label: "Signed-in developer", authorizeRequest: (request) => context.signRequest(request) },
+      ],
+    }),
+  ],
 };
 
 export default config;

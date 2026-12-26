@@ -1,0 +1,81 @@
+import { Button, ClientOnly, Head } from "zudoku/components";
+import { useAuth, useZudoku } from "zudoku/hooks";
+import { useMutation, useQuery } from "zudoku/react-query";
+import { Secret } from "zudoku/ui/Secret";
+import { createAccessToken, deleteAccessToken, findAccessTokens } from "./accessTokens";
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleString("en", { dateStyle: "long", timeStyle: "short" });
+
+const SignIn = () => {
+  const { login } = useAuth();
+  return (
+    <>
+      <p>Sign in with Google or GitHub to create an access token. Please use the same one every time.</p>
+      <Button onClick={() => login()}>Sign in</Button>
+    </>
+  );
+};
+
+const AccessTokens = () => {
+  const context = useZudoku();
+  const tokens = useQuery({ queryKey: ["access-tokens"], queryFn: () => findAccessTokens(context) });
+  const create = useMutation({
+    mutationFn: () => createAccessToken(context),
+    onSuccess: () => tokens.refetch(),
+  });
+  const remove = useMutation({
+    mutationFn: (id: string) => deleteAccessToken(context, id),
+    onSuccess: () => {
+      create.reset();
+      return tokens.refetch();
+    },
+  });
+  const error = tokens.error ?? create.error ?? remove.error;
+  const busy = tokens.isFetching || create.isPending || remove.isPending;
+  const hasToken = Boolean(tokens.data?.length);
+
+  return (
+    <>
+      {error && <p role="alert" className="text-destructive">{error.message}</p>}
+      {create.data && (
+        <div className="flex flex-col gap-2 rounded-xl border bg-card p-4">
+          <p className="font-medium">Copy your access token now. It is shown only once.</p>
+          <Secret secret={create.data.token} revealed noReveal />
+        </div>
+      )}
+      {tokens.data?.map((token) => (
+        <div key={token.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4">
+          <div>
+            <p className="font-mono">{token.start}…</p>
+            <p className="text-sm text-muted-foreground">Valid until {formatDate(token.expiresAt)}</p>
+          </div>
+          <Button variant="outline" disabled={busy} onClick={() => remove.mutate(token.id)}>Delete</Button>
+        </div>
+      ))}
+      {tokens.data && (
+        <div className="flex flex-col items-start gap-2">
+          <Button variant={hasToken ? "outline" : "default"} disabled={busy} onClick={() => create.mutate()}>
+            {hasToken ? "Replace the access token" : "Create an access token"}
+          </Button>
+          {hasToken && <p className="text-sm text-muted-foreground">The current one stops working immediately.</p>}
+        </div>
+      )}
+    </>
+  );
+};
+
+const Content = () => (useAuth().isAuthenticated ? <AccessTokens /> : <SignIn />);
+
+export const AccessTokenPage = () => (
+  <div className="flex max-w-2xl flex-col items-start gap-6 py-10 *:max-w-full">
+    <Head>
+      <title>Access token</title>
+    </Head>
+    <h1 className="text-3xl font-bold">Access token</h1>
+    <p>Every request to the M14N API needs an access token. It is valid for one week.</p>
+    <ClientOnly>
+      <Content />
+    </ClientOnly>
+  </div>
+);
