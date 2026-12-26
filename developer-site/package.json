@@ -1,0 +1,20 @@
+{
+  "name": "m14n-developer-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "api": "curl --fail --silent --show-error --output openapi.json https://api.m14n.com/v3/api-docs",
+    "dev": "zudoku dev",
+    "build": "zudoku build"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zudoku": "0.96.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

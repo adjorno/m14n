@@ -1,0 +1,39 @@
+name: Deploy Developer Site to Test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'developer-site/**'
+      - '.github/workflows/deploy-developer-site-test.yml'
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare Pages (Test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: developer-site
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm ci --ignore-scripts
+      - run: npm run api
+      - run: npm run build
+
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ./developer-site/dist --project-name=m14n-developers-test --branch main
