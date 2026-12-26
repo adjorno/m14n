@@ -48,20 +48,10 @@ class SqlDelightChartDatabase(
     private val database: M14nDatabase,
 ) : ChartDatabaseRepository {
     override suspend fun getAllCharts(): List<Chart> =
-        database.chartQueries.selectAllCharts().awaitAsList().map { dbChart ->
-            val journal =
-                database.chartQueries.selectJournalById(dbChart.journal_id)
-                    .awaitAsOneOrNull()?.toDomain()
-            dbChart.toDomain(journal)
-        }
+        database.chartQueries.selectAllCharts().awaitAsList().map { it.toDomain() }
 
     override suspend fun getChartById(id: Long): Chart? =
-        database.chartQueries.selectChartById(id).awaitAsOneOrNull()?.let { dbChart ->
-            val journal =
-                database.chartQueries.selectJournalById(dbChart.journal_id)
-                    .awaitAsOneOrNull()?.toDomain()
-            dbChart.toDomain(journal)
-        }
+        database.chartQueries.selectChartById(id).awaitAsOneOrNull()?.let { it.toDomain() }
 
     override suspend fun insertCharts(charts: List<Chart>) =
         database.transaction {
@@ -69,18 +59,9 @@ class SqlDelightChartDatabase(
                 val chartId = requireNotNull(chart.id) { "Cannot cache chart with null ID" }
                 val chartName = requireNotNull(chart.name) { "Cannot cache chart with null name" }
 
-                chart.journal?.let { journal ->
-                    val journalId = requireNotNull(journal.id) { "Journal ID cannot be null" }
-                    val journalName = requireNotNull(journal.name) { "Journal name cannot be null" }
-                    database.chartQueries.insertJournal(
-                        id = journalId,
-                        name = journalName,
-                    )
-                }
                 database.chartQueries.insertChart(
                     id = chartId,
                     name = chartName,
-                    journal_id = requireNotNull(chart.journal?.id) { "Journal ID is required for chart '$chartName'" },
                     list_size = chart.listSize?.toLong(),
                     start_date = chart.startDate,
                     end_date = chart.endDate,
@@ -183,19 +164,9 @@ class SqlDelightChartDatabase(
         requireNotNull(chart) { "Chart cannot be null" }
         val chartName = requireNotNull(chart.name) { "Chart name cannot be null" }
 
-        chart.journal?.let { journal ->
-            val journalId = requireNotNull(journal.id) { "Journal ID cannot be null" }
-            val journalName = requireNotNull(journal.name) { "Journal name cannot be null" }
-            database.chartQueries.insertJournal(
-                id = journalId,
-                name = journalName,
-            )
-        }
-
         database.chartQueries.insertChart(
             id = chartId,
             name = chartName,
-            journal_id = requireNotNull(chart.journal?.id) { "Journal ID is required for chart '$chartName'" },
             list_size = chart.listSize?.toLong(),
             start_date = chart.startDate,
             end_date = chart.endDate,
@@ -265,7 +236,6 @@ class SqlDelightChartDatabase(
             database.chartQueries.deleteAllArtists()
             database.chartQueries.deleteAllWeeks()
             database.chartQueries.deleteAllCharts()
-            database.chartQueries.deleteAllJournals()
         }
 
     override suspend fun getChartsCachedAt(): Long? =

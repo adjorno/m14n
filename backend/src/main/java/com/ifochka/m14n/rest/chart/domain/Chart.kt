@@ -1,5 +1,6 @@
 package com.ifochka.m14n.rest.chart.domain
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -20,6 +21,7 @@ data class Chart(
     var id: Long? = null,
     @Column(name = "NAME")
     var name: String? = null,
+    @JsonIgnore
     @OneToOne
     @JoinColumn(name = "JOURNAL_ID")
     var journal: Journal? = null,

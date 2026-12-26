@@ -1,6 +1,6 @@
 # M14N
 
-Historical Billboard chart data — backend API, web app, and mobile apps.
+Music chart history since 1958 — backend API, web app, and mobile apps.
 
 - **Web**: https://m14n.com
 - **API**: https://api.m14n.com ([Swagger](https://api.m14n.com))
@@ -32,7 +32,7 @@ graph TD
     end
 
     AppleMusic["Apple Music API\nArtwork"]
-    Importer["Billboard Importer"]
+    Importer["Chart Importer"]
     GHA["GitHub Actions\nCI / CD"]
 
     Android & Web & Desktop -->|HTTPS + JWT| API
