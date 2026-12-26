@@ -17,7 +17,7 @@ class TelegramChannel(
 ) : PublicChannel {
     private val logger = LoggerFactory.getLogger(TelegramChannel::class.java)
     private val restClient = RestClient.create(url)
-    private val channels = mapOf(Locale.ENGLISH to englishChannel, Locale.of("ru") to russianChannel)
+    private val channels = mapOf(Locale.ENGLISH to englishChannel, RUSSIAN to russianChannel)
         .filterValues { it.isNotBlank() }
 
     override fun post(write: (Locale) -> String) {
