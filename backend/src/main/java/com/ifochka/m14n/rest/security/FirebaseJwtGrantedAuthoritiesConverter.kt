@@ -8,6 +8,7 @@ import org.springframework.security.oauth2.jwt.Jwt
 class FirebaseJwtGrantedAuthoritiesConverter : Converter<Jwt, Collection<GrantedAuthority>> {
     override fun convert(jwt: Jwt): Collection<GrantedAuthority> {
         val authorities = mutableListOf<GrantedAuthority>(SimpleGrantedAuthority("ROLE_USER"))
+        ApiScope.entries.mapTo(authorities) { SimpleGrantedAuthority(it.authority) }
         if (jwt.getClaim<Boolean>("admin") == true) {
             authorities += SimpleGrantedAuthority("ROLE_ADMIN")
         }

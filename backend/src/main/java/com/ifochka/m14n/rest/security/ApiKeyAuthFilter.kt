@@ -26,7 +26,7 @@ class ApiKeyAuthFilter(
             SecurityContextHolder.getContext().authentication = UsernamePasswordAuthenticationToken(
                 "app-client",
                 null,
-                listOf(SimpleGrantedAuthority("ROLE_USER")),
+                (listOf("ROLE_USER") + ApiScope.entries.map { it.authority }).map(::SimpleGrantedAuthority),
             )
             // Hide Authorization header so BearerTokenAuthenticationFilter
             // does not attempt to decode the API key as a JWT.
