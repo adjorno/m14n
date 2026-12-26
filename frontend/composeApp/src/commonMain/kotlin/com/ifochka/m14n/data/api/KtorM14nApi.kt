@@ -22,7 +22,7 @@ class KtorM14nApi(
 ) : M14nApi {
     override suspend fun getAllCharts(): Result<List<Chart>> =
         runCatching {
-            httpClient.get("/chart/all").body()
+            httpClient.get("/v1/charts").body()
         }
 
     override suspend fun getChartByDate(
@@ -30,22 +30,21 @@ class KtorM14nApi(
         date: String?,
     ): Result<ChartList> =
         runCatching {
-            httpClient.get("/chartList/getByDate") {
-                parameter("chart_id", chartId)
+            httpClient.get("/v1/charts/$chartId") {
                 date?.let { parameter("date", it) }
             }.body()
         }
 
     override suspend fun getTrends(date: String?): Result<Trends> =
         runCatching {
-            httpClient.get("/trends") {
+            httpClient.get("/v1/trends") {
                 date?.let { parameter("date", it) }
             }.body()
         }
 
     override suspend fun getDayTrack(date: String?): Result<DayTrack> =
         runCatching {
-            httpClient.get("/track/day") {
+            httpClient.get("/v1/track-of-the-day") {
                 date?.let { parameter("date", it) }
             }.body()
         }
@@ -57,8 +56,7 @@ class KtorM14nApi(
         size: Int,
     ): Result<List<Track>> =
         runCatching {
-            httpClient.get("/track/best") {
-                parameter("chart_id", chartId)
+            httpClient.get("/v1/charts/$chartId/best-tracks") {
                 from?.let { parameter("from", it) }
                 to?.let { parameter("to", it) }
                 parameter("size", size)
@@ -71,31 +69,26 @@ class KtorM14nApi(
         tracksSize: Int,
     ): Result<MergedSearchResult> =
         runCatching {
-            httpClient.get("/search") {
+            httpClient.get("/v1/search") {
                 parameter("query", query)
                 parameter("artists_size", artistsSize)
                 parameter("tracks_size", tracksSize)
             }.body()
         }
 
-    override suspend fun getTrackById(trackId: Long): Result<Track> =
-        runCatching {
-            httpClient.get("/track/getById") {
-                parameter("id", trackId)
-            }.body()
-        }
-
     override suspend fun getTrackInfo(trackId: Long): Result<TrackInfo> =
         runCatching {
-            httpClient.get("/track/info") {
-                parameter("id", trackId)
-            }.body()
+            httpClient.get("/v1/tracks/$trackId").body()
+        }
+
+    override suspend fun getTrackHistory(trackId: Long): Result<Map<String, Map<String, Int>>> =
+        runCatching {
+            httpClient.get("/v1/tracks/$trackId/history").body()
         }
 
     override suspend fun getArtistInfo(artistId: Long): Result<ArtistInfo> =
         runCatching {
-            httpClient.get("/artist/info") {
-                parameter("id", artistId)
+            httpClient.get("/v1/artists/$artistId") {
                 parameter("relations_size", ARTIST_RELATIONS_SIZE)
                 parameter("tracks_size", ARTIST_TRACKS_SIZE)
             }.body()
@@ -103,7 +96,7 @@ class KtorM14nApi(
 
     override suspend fun syncUser(): Result<Unit> =
         runCatching {
-            httpClient.post("/user/sync")
+            httpClient.post("/v1/user/sync")
             Unit
         }
 }

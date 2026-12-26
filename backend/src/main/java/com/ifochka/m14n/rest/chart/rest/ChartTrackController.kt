@@ -8,7 +8,6 @@ import com.ifochka.m14n.rest.chart.domain.ChartTrack
 import com.ifochka.m14n.rest.chart.domain.ChartTrackRepository
 import com.ifochka.m14n.rest.shared.ChartListNotFoundException
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
-import org.springframework.data.domain.Sort
 import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
@@ -73,8 +72,6 @@ class ChartTrackController(
         val theChartList = mChartListRepository.findById(chartListId).orElse(null)
             ?: throw ChartListNotFoundException()
     }
-
-    fun getDebut(track: Track): ChartTrack = mChartTrackRepository.findByTrackAndSort(track, Sort.by("w.date")).first()
 
     fun addMissingTrackInternal(
         chartList: ChartList,

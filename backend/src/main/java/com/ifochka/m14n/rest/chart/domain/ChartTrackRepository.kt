@@ -1,7 +1,6 @@
 package com.ifochka.m14n.rest.chart.domain
 
 import com.ifochka.m14n.rest.catalog.domain.Track
-import org.springframework.data.domain.Sort
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.CrudRepository
@@ -75,12 +74,6 @@ interface ChartTrackRepository : CrudRepository<ChartTrack, Long> {
 
     @Query(value = "select ct from ChartTrack ct where ct.chartList = ?1")
     fun countRealChartListSize(previousChartList: ChartList): List<ChartTrack>
-
-    @Query(value = "select ct from ChartTrack ct inner join ct.chartList cl inner join cl.week w where ct.track = ?1")
-    fun findByTrackAndSort(
-        track: Track,
-        sort: Sort,
-    ): List<ChartTrack>
 
     @Query(value = "select ct from ChartTrack ct inner join ct.chartList cl where cl.chart = ?2 and ct.track = ?1")
     fun findByTrackAndChart(

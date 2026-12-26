@@ -34,9 +34,9 @@ interface M14nApi {
         tracksSize: Int = 10,
     ): Result<MergedSearchResult>
 
-    suspend fun getTrackById(trackId: Long): Result<Track>
-
     suspend fun getTrackInfo(trackId: Long): Result<TrackInfo>
+
+    suspend fun getTrackHistory(trackId: Long): Result<Map<String, Map<String, Int>>>
 
     suspend fun getArtistInfo(artistId: Long): Result<ArtistInfo>
 

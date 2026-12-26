@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.Authentication
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken
-import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RestController
 import java.time.Instant
@@ -22,7 +21,7 @@ class UserController(
         private const val ANONYMOUS_PROVIDER = "anonymous"
     }
 
-    @PostMapping("/user/sync")
+    @PostMapping("/v1/user/sync")
     fun sync(authentication: Authentication): ResponseEntity<UserProfile> {
         val jwt = authentication.asJwt() ?: return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
         val uid = jwt.name
@@ -55,15 +54,6 @@ class UserController(
         )
         log.info("[UserSync] saved uid={} isAnon={}", saved.firebaseUid, saved.isAnonymous)
         return ResponseEntity.ok(saved)
-    }
-
-    @GetMapping("/user/me")
-    fun me(authentication: Authentication): ResponseEntity<UserProfile> {
-        val jwt = authentication.asJwt() ?: return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
-        val uid = jwt.name
-        return repository.findById(uid)
-            .map { ResponseEntity.ok(it) }
-            .orElse(ResponseEntity.notFound().build())
     }
 
     private fun Authentication.asJwt(): JwtAuthenticationToken? = this as? JwtAuthenticationToken

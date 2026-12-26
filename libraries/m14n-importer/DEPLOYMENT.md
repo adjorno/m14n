@@ -123,8 +123,8 @@ print('week:', d['week'], '| lists:', len(d['trendLists']))
 for tl in d['trendLists']:
     print(' ', tl['name'], '—', len(tl['tracks']), 'tracks')"
 
-curl -s http://localhost:8081/track/day
-curl -s http://localhost:8081/chart/all | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d), 'charts')"
+curl -s http://localhost:8081/v1/track-of-the-day
+curl -s http://localhost:8081/v1/charts | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d), 'charts')"
 ```
 
 **Stop the local app:**
@@ -209,8 +209,8 @@ import sys, json
 d = json.load(sys.stdin)
 print('week:', d['week'], '| lists:', len(d['trendLists']))"
 
-curl -s https://api.m14n.com/track/day
-curl -s https://api.m14n.com/chart/all | python3 -c "import sys,json; print(len(json.load(sys.stdin)), 'charts')"
+curl -s https://api.m14n.com/v1/track-of-the-day
+curl -s https://api.m14n.com/v1/charts | python3 -c "import sys,json; print(len(json.load(sys.stdin)), 'charts')"
 ```
 
 ---
