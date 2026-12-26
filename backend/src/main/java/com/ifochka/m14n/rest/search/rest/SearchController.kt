@@ -6,11 +6,15 @@ import com.ifochka.m14n.rest.catalog.domain.Track
 import com.ifochka.m14n.rest.catalog.domain.TrackUtils
 import com.ifochka.m14n.rest.search.domain.MergedSearchResult
 import com.ifochka.m14n.rest.search.domain.SearchResult
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.Parameter
+import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.persistence.EntityManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
+@Tag(name = "Search")
 @RestController
 class SearchController(
     private val mEntityManager: EntityManager,
@@ -42,6 +46,16 @@ class SearchController(
                 )
     }
 
+    @Operation(
+        summary = "Search artists and songs",
+        description = "Finds artists and songs by name. Scope: `catalog:read`",
+    )
+    @Parameter(name = "query", description = "Words to search for.", example = "Queen")
+    @Parameter(name = "artists_offset", description = "How many artists to skip.")
+    @Parameter(name = "artists_size", description = "How many artists to return, at most 100. 0 for none.")
+    @Parameter(name = "tracks_offset", description = "How many songs to skip.")
+    @Parameter(name = "tracks_size", description = "How many songs to return, at most 100. 0 for none.")
+    @Parameter(name = "alphabetical", description = "Sort by name instead of the all-time ranking.")
     @GetMapping("/v1/search")
     fun search(
         @RequestParam() query: String,
