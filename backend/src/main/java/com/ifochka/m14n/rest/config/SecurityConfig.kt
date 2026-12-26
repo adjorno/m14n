@@ -1,26 +1,18 @@
 package com.ifochka.m14n.rest.config
 
-import com.ifochka.m14n.rest.accesstoken.ACCESS_TOKEN_PREFIX
 import com.ifochka.m14n.rest.security.ApiKeyAuthFilter
 import com.ifochka.m14n.rest.security.ApiScope
 import com.ifochka.m14n.rest.security.FirebaseJwtGrantedAuthoritiesConverter
-import jakarta.servlet.http.HttpServletRequest
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.annotation.Order
 import org.springframework.http.HttpMethod
-import org.springframework.security.authentication.AuthenticationManagerResolver
-import org.springframework.security.authentication.ProviderManager
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.oauth2.jwt.JwtDecoder
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider
-import org.springframework.security.oauth2.server.resource.authentication.OpaqueTokenAuthenticationProvider
-import org.springframework.security.oauth2.server.resource.introspection.OpaqueTokenIntrospector
-import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter
 import org.springframework.security.web.SecurityFilterChain
 import org.springframework.web.cors.CorsConfiguration
@@ -31,7 +23,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource
 class SecurityConfig(
     @param:Value("\${firebase.web-api-key}") private val apiKey: String,
     private val jwtDecoder: JwtDecoder,
-    private val tokenIntrospector: OpaqueTokenIntrospector,
 ) {
     // Public paths: no OAuth2 filter — BearerTokenAuthenticationFilter never runs here.
     @Bean
@@ -54,7 +45,7 @@ class SecurityConfig(
         return http.build()
     }
 
-    // All other paths: require a Firebase token of an app user or an access token of a developer.
+    // All other paths: require a valid Firebase JWT verified by Firebase Admin SDK.
     @Bean
     @Order(2)
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
@@ -80,21 +71,17 @@ class SecurityConfig(
                     .anyRequest().hasRole("USER")
             }
             .addFilterBefore(ApiKeyAuthFilter(apiKey), BearerTokenAuthenticationFilter::class.java)
-            .oauth2ResourceServer { it.authenticationManagerResolver(authenticationManagerResolver()) }
+            .oauth2ResourceServer { oauth2 ->
+                oauth2.jwt { jwt ->
+                    jwt.decoder(jwtDecoder)
+                    jwt.jwtAuthenticationConverter(
+                        JwtAuthenticationConverter().apply {
+                            setJwtGrantedAuthoritiesConverter(FirebaseJwtGrantedAuthoritiesConverter())
+                        },
+                    )
+                }
+            }
         return http.build()
-    }
-
-    private fun authenticationManagerResolver(): AuthenticationManagerResolver<HttpServletRequest> {
-        val converter = JwtAuthenticationConverter().apply {
-            setJwtGrantedAuthoritiesConverter(FirebaseJwtGrantedAuthoritiesConverter())
-        }
-        val appUserProvider = JwtAuthenticationProvider(jwtDecoder).apply { setJwtAuthenticationConverter(converter) }
-        val appUsers = ProviderManager(appUserProvider)
-        val developers = ProviderManager(OpaqueTokenAuthenticationProvider(tokenIntrospector))
-        return AuthenticationManagerResolver { request ->
-            val token = DefaultBearerTokenResolver().resolve(request).orEmpty()
-            if (token.startsWith(ACCESS_TOKEN_PREFIX)) developers else appUsers
-        }
     }
 
     private fun corsSource() =

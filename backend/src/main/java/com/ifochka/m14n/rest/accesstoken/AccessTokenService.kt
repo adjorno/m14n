@@ -12,7 +12,7 @@ import java.util.Base64
 import java.util.HexFormat
 import java.util.UUID
 
-const val ACCESS_TOKEN_PREFIX = "m14n_"
+private const val ACCESS_TOKEN_PREFIX = "m14n_"
 private const val RANDOM_BYTES = 32
 private const val VISIBLE_LENGTH = 10
 
@@ -50,9 +50,6 @@ class AccessTokenService(
         id: UUID,
         firebaseUid: String,
     ) = repository.deleteByIdAndFirebaseUid(id, firebaseUid)
-
-    fun findValid(token: String): AccessToken? =
-        repository.findByTokenHash(hash(token))?.takeIf { it.expiresAt > Instant.now() }
 
     private fun hash(token: String): String =
         HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.toByteArray()))
