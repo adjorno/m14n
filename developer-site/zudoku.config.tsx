@@ -23,7 +23,21 @@ const start = (
 );
 
 const config: ZudokuConfig = {
-  site: { title: "M14N for developers" },
+  site: {
+    title: "M14N for developers",
+    footer: {
+      columns: [
+        {
+          title: "M14N",
+          links: [
+            { label: "Terms and conditions", href: "/terms" },
+            { label: "Privacy notice", href: "/privacy" },
+            { label: "Contact", href: "mailto:adjorno@gmail.com" },
+          ],
+        },
+      ],
+    },
+  },
   metadata: { title: "%s | M14N for developers", defaultTitle: "M14N for developers" },
   theme: {
     light: { primary: "#7C4DFF", primaryForeground: "#FFFFFF", ring: "#7C4DFF" },
@@ -47,6 +61,7 @@ const config: ZudokuConfig = {
     { type: "link", to: "/api", label: "API" },
     { type: "custom-page", path: "/access-token", label: "Access token", element: <AccessTokenPage /> },
   ],
+  docs: { files: "/pages/**/*.md", publishMarkdown: false },
   apis: { type: "file", input: "./openapi.json", path: "/api" },
   authentication: {
     type: "firebase",

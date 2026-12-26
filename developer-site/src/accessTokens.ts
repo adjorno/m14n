@@ -1,6 +1,7 @@
 import type { useZudoku } from "zudoku/hooks";
 
-const URL = "https://api.m14n.com/v1/access-tokens";
+const API = "https://api.m14n.com/v1";
+const URL = `${API}/access-tokens`;
 
 // The backend counts requests by this name, so that the statistics show what comes from this site.
 export const nameClient = (request: Request): Request => {
@@ -12,6 +13,7 @@ type Context = ReturnType<typeof useZudoku>;
 
 export type AccessToken = { id: string; start: string; scopes: string[]; expiresAt: string };
 export type CreatedAccessToken = { token: string; info: AccessToken };
+export type Terms = { version: string; accepted: boolean };
 
 const send = async (context: Context, method: string, url = URL): Promise<Response> => {
   const response = await fetch(await context.signRequest(nameClient(new Request(url, { method }))));
@@ -27,4 +29,11 @@ export const createAccessToken = async (context: Context): Promise<CreatedAccess
 
 export const deleteAccessToken = async (context: Context, id: string): Promise<void> => {
   await send(context, "DELETE", `${URL}/${id}`);
+};
+
+export const findTerms = async (context: Context): Promise<Terms> =>
+  (await send(context, "GET", `${API}/terms`)).json();
+
+export const acceptTerms = async (context: Context, version: string): Promise<void> => {
+  await send(context, "PUT", `${API}/terms/${version}/acceptance`);
 };

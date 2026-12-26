@@ -2,7 +2,8 @@ import { Button, ClientOnly, Head, Link } from "zudoku/components";
 import { useApiIdentitySelection, useAuth, useCache, useZudoku } from "zudoku/hooks";
 import { useMutation, useQuery } from "zudoku/react-query";
 import { Secret } from "zudoku/ui/Secret";
-import { createAccessToken, deleteAccessToken, findAccessTokens } from "./accessTokens";
+import { AcceptTerms } from "./AcceptTerms";
+import { acceptTerms, createAccessToken, deleteAccessToken, findAccessTokens, findTerms } from "./accessTokens";
 import { forgetAccessToken, rememberAccessToken, REQUEST_IDENTITY } from "./requestIdentity";
 
 const formatDate = (date: string) =>
@@ -23,6 +24,11 @@ const AccessTokens = () => {
   const { selectIdentity } = useApiIdentitySelection();
   const { invalidateCache } = useCache();
   const tokens = useQuery({ queryKey: ["access-tokens"], queryFn: () => findAccessTokens(context) });
+  const terms = useQuery({ queryKey: ["terms"], queryFn: () => findTerms(context) });
+  const accept = useMutation({
+    mutationFn: (version: string) => acceptTerms(context, version),
+    onSuccess: () => terms.refetch(),
+  });
   const create = useMutation({
     mutationFn: () => createAccessToken(context),
     onSuccess: async ({ token }) => {
@@ -41,9 +47,10 @@ const AccessTokens = () => {
       await tokens.refetch();
     },
   });
-  const error = tokens.error ?? create.error ?? remove.error;
-  const busy = tokens.isFetching || create.isPending || remove.isPending;
+  const error = tokens.error ?? terms.error ?? accept.error ?? create.error ?? remove.error;
+  const busy = tokens.isFetching || terms.isFetching || accept.isPending || create.isPending || remove.isPending;
   const hasToken = Boolean(tokens.data?.length);
+  const newTerms = terms.data?.accepted ? undefined : terms.data?.version;
 
   return (
     <>
@@ -67,7 +74,8 @@ const AccessTokens = () => {
           <Button variant="outline" disabled={busy} onClick={() => remove.mutate(token.id)}>Delete</Button>
         </div>
       ))}
-      {tokens.data && (
+      {newTerms && <AcceptTerms disabled={busy} onAccept={() => accept.mutate(newTerms)} />}
+      {tokens.data && terms.data?.accepted && (
         <div className="flex flex-col items-start gap-2">
           <Button variant={hasToken ? "outline" : "default"} disabled={busy} onClick={() => create.mutate()}>
             {hasToken ? "Replace the access token" : "Create an access token"}
