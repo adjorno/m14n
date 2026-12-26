@@ -1,5 +1,6 @@
 package com.ifochka.m14n.rest.accesstoken
 
+import com.ifochka.m14n.rest.developer.TermsService
 import com.ifochka.m14n.rest.security.ApiScope
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
@@ -20,11 +21,13 @@ private const val VISIBLE_LENGTH = 10
 @Transactional
 class AccessTokenService(
     private val repository: AccessTokenRepository,
+    private val terms: TermsService,
     @param:Value("\${m14n.access-token.lifetime}") private val lifetime: Duration,
 ) {
     private val random = SecureRandom()
 
     fun create(firebaseUid: String): CreatedAccessToken {
+        terms.requireAccepted(firebaseUid)
         val bytes = ByteArray(RANDOM_BYTES).also(random::nextBytes)
         val token = ACCESS_TOKEN_PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
         val now = Instant.now()
