@@ -61,6 +61,11 @@
 - Consumer must correctly map existing data to the interface defined by the feature
 - This ensures loose coupling and prevents features from depending on implementation details
 
+### Two Versions of a Model
+- **There are only two versions of a model:** the internal one of the database and the client-facing one in `libraries/m14n-api`
+- The backend answers with the client-facing models. The app and the bots read the same ones
+- This is an exception to "Feature Modules Define Their Own Dependencies": do not copy these models into a feature
+
 ### Benefits
 - Features remain independent and reusable
 - Lower modules don't dictate feature requirements

@@ -1,6 +1,6 @@
 package com.ifochka.m14n.rest.chart.rest
 
-import com.ifochka.m14n.rest.chart.domain.Chart
+import com.ifochka.m14n.data.model.Chart
 import com.ifochka.m14n.rest.chart.domain.ChartRepository
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.tags.Tag
@@ -17,5 +17,5 @@ class ChartController(
         description = "All charts with their number, name and size. Scope: `charts:read`",
     )
     @GetMapping("/v1/charts")
-    fun allCharts(): List<Chart> = chartRepository.findAll().toList()
+    fun allCharts(): List<Chart> = chartRepository.findAll().map { it.toResponse() }
 }

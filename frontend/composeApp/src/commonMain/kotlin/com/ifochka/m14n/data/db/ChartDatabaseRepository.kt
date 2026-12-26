@@ -102,7 +102,6 @@ class SqlDelightChartDatabase(
                                     Artist(
                                         id = it,
                                         name = row.artist_name,
-                                        nameNormalized = row.artist_name_normalized,
                                     )
                                 }
                             val track =
@@ -202,7 +201,7 @@ class SqlDelightChartDatabase(
                 database.chartQueries.insertArtist(
                     id = artistId,
                     name = artistName,
-                    name_normalized = artist.nameNormalized,
+                    name_normalized = null,
                 )
             }
 

@@ -8,6 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.ifochka.m14n.data.model.ChartTrack
 import com.ifochka.m14n.data.model.Track
+import com.ifochka.m14n.data.model.isDebut
+import com.ifochka.m14n.data.model.isDown
+import com.ifochka.m14n.data.model.isUp
+import com.ifochka.m14n.data.model.rankChange
 import kotlin.math.abs
 
 @Composable
