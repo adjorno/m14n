@@ -4,6 +4,7 @@ import com.ifochka.m14n.rest.accesstoken.ACCESS_TOKEN_PREFIX
 import com.ifochka.m14n.rest.security.ApiKeyAuthFilter
 import com.ifochka.m14n.rest.security.ApiScope
 import com.ifochka.m14n.rest.security.FirebaseJwtGrantedAuthoritiesConverter
+import jakarta.servlet.DispatcherType
 import jakarta.servlet.http.HttpServletRequest
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
@@ -64,6 +65,7 @@ class SecurityConfig(
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .authorizeHttpRequests { auth ->
                 auth
+                    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                     .requestMatchers(HttpMethod.POST, "/admin/claims").hasRole("ADMIN")
                     // User sync is available to any authenticated user (anonymous or registered).
                     .requestMatchers(HttpMethod.POST, "/v1/user/sync").hasRole("USER")
