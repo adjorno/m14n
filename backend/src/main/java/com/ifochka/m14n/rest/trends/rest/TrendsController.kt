@@ -1,17 +1,18 @@
 package com.ifochka.m14n.rest.trends.rest
 
+import com.ifochka.m14n.data.model.DayTrack
+import com.ifochka.m14n.data.model.TrendList
+import com.ifochka.m14n.data.model.Trends
+import com.ifochka.m14n.rest.catalog.rest.toResponse
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
 import com.ifochka.m14n.rest.chart.domain.WeekRepository
 import com.ifochka.m14n.rest.shared.M14n
 import com.ifochka.m14n.rest.shared.TrackNotFoundException
 import com.ifochka.m14n.rest.shared.WeekNotFoundException
-import com.ifochka.m14n.rest.trends.domain.DayTrack
 import com.ifochka.m14n.rest.trends.domain.DayTrackRepository
 import com.ifochka.m14n.rest.trends.domain.DayTrackService
 import com.ifochka.m14n.rest.trends.domain.TrendTrackRepository
 import com.ifochka.m14n.rest.trends.domain.TrendsService
-import com.ifochka.m14n.rest.trends.rest.dtos.TrendList
-import com.ifochka.m14n.rest.trends.rest.dtos.Trends
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.tags.Tag
@@ -57,22 +58,18 @@ class TrendsController(
             }
         ) ?: throw WeekNotFoundException()
         val theTrendTracks = mTrendTrackRepository.findTrendsOfTheWeek(theWeek) ?: emptyList()
-        val theTrendLists = mutableMapOf<Long, TrendList>()
-        for (theTrendTrack in theTrendTracks) {
-            val trendTypeId = theTrendTrack.type?.id ?: continue
-            val trendType = theTrendTrack.type ?: continue
-            val trendTypeLabel = trendType.description ?: trendType.name
-            val track = theTrendTrack.track ?: continue
-            val theTrendList = theTrendLists.getOrDefault(trendTypeId, TrendList(trendTypeLabel))
-            if (theTrendList.tracks.size < LIST_SIZE_PER_TYPE) {
-                theTrendList.tracks.add(track)
+        val trendLists = theTrendTracks
+            .filter { it.type?.id != null && it.track != null }
+            .groupBy { it.type?.id }
+            .values
+            .map {
+                val type = it.first().type
+                TrendList(
+                    name = type?.description ?: type?.name,
+                    tracks = it.take(LIST_SIZE_PER_TYPE).mapNotNull { trend -> trend.track?.toResponse() },
+                )
             }
-            theTrendLists[trendTypeId] = theTrendList
-        }
-        return Trends(
-            theWeek.date!!,
-            theTrendLists.values.toTypedArray(),
-        )
+        return Trends(week = theWeek.date, trendLists = trendLists)
     }
 
     @Operation(
@@ -89,7 +86,8 @@ class TrendsController(
         } else {
             mDayTrackRepository.findLast(PageRequest.of(0, 1)).content.firstOrNull()
         }
-        return theOne ?: throw TrackNotFoundException()
+        if (theOne == null) throw TrackNotFoundException()
+        return DayTrack(id = theOne.id, track = theOne.track?.toResponse(), day = theOne.day?.toString())
     }
 
     @Transactional

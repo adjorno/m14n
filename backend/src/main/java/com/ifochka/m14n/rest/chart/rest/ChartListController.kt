@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import java.time.LocalDate
+import com.ifochka.m14n.data.model.ChartList as ChartListResponse
 
 @Tag(name = "Charts")
 @RestController
@@ -39,7 +40,7 @@ class ChartListController(
     fun getChartListByDate(
         @PathVariable("id") chartId: Long,
         @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,
-    ): ChartList {
+    ): ChartListResponse {
         val theChart = chartRepository.findByIdOrNull(chartId) ?: throw ChartNotFoundException()
         var theChartList: ChartList? = null
         if (date == null) {
@@ -53,12 +54,6 @@ class ChartListController(
         if (theChartList == null) {
             throw ChartListNotFoundException()
         }
-        return getPrintableChartList(theChartList)
-    }
-
-    private fun getPrintableChartList(chartList: ChartList): ChartList {
-        val theChartTracks = chartTrackRepository.findByChartList(chartList)
-        chartList.chartTracks = theChartTracks
-        return chartList
+        return theChartList.toResponse(chartTrackRepository.findByChartList(theChartList))
     }
 }

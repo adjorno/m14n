@@ -1,11 +1,11 @@
 package com.ifochka.m14n.rest.catalog.rest
 
+import com.ifochka.m14n.data.model.ArtistInfo
 import com.ifochka.m14n.rest.catalog.domain.Artist
 import com.ifochka.m14n.rest.catalog.domain.ArtistDuplicateResolver
 import com.ifochka.m14n.rest.catalog.domain.ArtistRelationRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistUtils
-import com.ifochka.m14n.rest.catalog.rest.dtos.ArtistInfo
 import com.ifochka.m14n.rest.rankings.domain.GlobalRankArtistRepository
 import com.ifochka.m14n.rest.shared.ArtistNotFoundException
 import io.swagger.v3.oas.annotations.Operation
@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import com.ifochka.m14n.data.model.Artist as ArtistResponse
 
 @Tag(name = "Artists")
 @RestController
@@ -44,12 +45,12 @@ open class ArtistController(
         @RequestParam(name = "tracks_size", required = false, defaultValue = "5") tracksSize: Int,
     ): ArtistInfo {
         val theArtist = artistRepository.findByIdOrNull(id) ?: throw ArtistNotFoundException()
-        val theInfo = ArtistInfo()
-        theInfo.artist = theArtist
-        theInfo.globalRank = theArtist.id?.let { globalRankArtistRepository.findByArtistId(it)?.rank } ?: 0
-        theInfo.artistRelations = getRelations(id, relationsSize)
-        theInfo.tracks = trackController.getTracks(theArtist, tracksSize)
-        return theInfo
+        return ArtistInfo(
+            artist = theArtist.toResponse(),
+            globalRank = theArtist.id?.let { globalRankArtistRepository.findByArtistId(it)?.rank } ?: 0,
+            artistRelations = getRelations(id, relationsSize).map { it.toResponse() },
+            tracks = trackController.getTracks(theArtist, tracksSize).map { it.toResponse() },
+        )
     }
 
     @Operation(
@@ -62,7 +63,7 @@ open class ArtistController(
     fun getGlobalArtists(
         @RequestParam from: Long,
         @RequestParam(required = false, defaultValue = "1") size: Long,
-    ): List<Artist> = artistRepository.findGlobalList(from, from + size)
+    ): List<ArtistResponse> = artistRepository.findGlobalList(from, from + size).map { it.toResponse() }
 
     private fun getRelations(
         id: Long,

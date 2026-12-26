@@ -1,11 +1,10 @@
 package com.ifochka.m14n.rest.search.rest
 
-import com.ifochka.m14n.rest.catalog.domain.Artist
-import com.ifochka.m14n.rest.catalog.domain.Track
+import com.ifochka.m14n.data.model.MergedSearchResult
+import com.ifochka.m14n.data.model.SearchResult
+import com.ifochka.m14n.rest.catalog.rest.toResponse
 import com.ifochka.m14n.rest.search.domain.CatalogSearch
 import com.ifochka.m14n.rest.search.domain.CatalogSearch.Page
-import com.ifochka.m14n.rest.search.domain.MergedSearchResult
-import com.ifochka.m14n.rest.search.domain.SearchResult
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.tags.Tag
@@ -64,51 +63,34 @@ class SearchController(
         @RequestParam(name = "tracks_size", required = false, defaultValue = "10") tracksSize: Int,
         @RequestParam(name = "alphabetical", required = false, defaultValue = "false") alphabetical: Boolean,
     ): MergedSearchResult {
-        val theResult = MergedSearchResult()
-        val theKeywords = getKeywords(query)
-        if (theKeywords.isNotEmpty()) {
-            var adjustedArtistsSize = artistsSize
-            if (adjustedArtistsSize != NO_RESULTS) {
-                val theArtistSearchResult = SearchResult<Artist>()
-                if (adjustedArtistsSize > MAX_RESULT_SIZE || adjustedArtistsSize == ALL_RESULTS) {
-                    adjustedArtistsSize = MAX_RESULT_SIZE
-                }
-                val theTotal = catalogSearch.countArtists(theKeywords)
-                var theArtists = emptyList<Artist>()
-                if (artistsOffset < theTotal) {
-                    theArtists =
-                        catalogSearch.findArtists(
-                            theKeywords,
-                            Page(offset = artistsOffset, size = adjustedArtistsSize, alphabetical = alphabetical),
-                        )
-                }
-                theArtistSearchResult.results = theArtists
-                theArtistSearchResult.total = theTotal
-                theArtistSearchResult.offset = artistsOffset
-                theResult.artists = theArtistSearchResult
-            }
+        val keywords = getKeywords(query)
+        if (keywords.isEmpty()) return MergedSearchResult()
+        return MergedSearchResult(
+            artists = results(
+                page = Page(offset = artistsOffset, size = artistsSize, alphabetical = alphabetical),
+                count = { catalogSearch.countArtists(keywords) },
+                find = { page -> catalogSearch.findArtists(keywords, page).map { it.toResponse() } },
+            ),
+            tracks = results(
+                page = Page(offset = tracksOffset, size = tracksSize, alphabetical = alphabetical),
+                count = { catalogSearch.countTracks(keywords) },
+                find = { page -> catalogSearch.findTracks(keywords, page).map { it.toResponse() } },
+            ),
+        )
+    }
 
-            var adjustedTracksSize = tracksSize
-            if (adjustedTracksSize != NO_RESULTS) {
-                val theTrackSearchResult = SearchResult<Track>()
-                if (adjustedTracksSize > MAX_RESULT_SIZE || adjustedTracksSize == ALL_RESULTS) {
-                    adjustedTracksSize = MAX_RESULT_SIZE
-                }
-                val theTotal = catalogSearch.countTracks(theKeywords)
-                var theTracks = emptyList<Track>()
-                if (tracksOffset < theTotal) {
-                    theTracks =
-                        catalogSearch.findTracks(
-                            theKeywords,
-                            Page(offset = tracksOffset, size = adjustedTracksSize, alphabetical = alphabetical),
-                        )
-                }
-                theTrackSearchResult.results = theTracks
-                theTrackSearchResult.total = theTotal
-                theTrackSearchResult.offset = tracksOffset
-                theResult.tracks = theTrackSearchResult
-            }
-        }
-        return theResult
+    private fun <T> results(
+        page: Page,
+        count: () -> Int,
+        find: (Page) -> List<T>,
+    ): SearchResult<T>? {
+        if (page.size == NO_RESULTS) return null
+        val size = if (page.size == ALL_RESULTS) MAX_RESULT_SIZE else minOf(page.size, MAX_RESULT_SIZE)
+        val total = count()
+        return SearchResult(
+            offset = page.offset,
+            results = if (page.offset < total) find(page.copy(size = size)) else emptyList(),
+            total = total,
+        )
     }
 }
