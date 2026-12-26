@@ -12,6 +12,9 @@ import com.ifochka.m14n.rest.trends.domain.TrendTrackRepository
 import com.ifochka.m14n.rest.trends.domain.TrendsService
 import com.ifochka.m14n.rest.trends.rest.dtos.TrendList
 import com.ifochka.m14n.rest.trends.rest.dtos.Trends
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.Parameter
+import io.swagger.v3.oas.annotations.tags.Tag
 import org.springframework.data.domain.PageRequest
 import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.transaction.annotation.Transactional
@@ -22,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import java.time.LocalDate
 
+@Tag(name = "Trends")
 @RestController
 class TrendsController(
     private val mWeekRepository: WeekRepository,
@@ -35,6 +39,12 @@ class TrendsController(
         private const val LIST_SIZE_PER_TYPE = 10
     }
 
+    @Operation(
+        summary = "See the trends of a week",
+        description = "Songs that gained the most, new songs, songs that climb fastest, and all-time favorites " +
+            "that are in the charts. Scope: `charts:read`",
+    )
+    @Parameter(name = "date", description = "Date of a chart week. Without it, the latest one.", example = "2026-12-26")
     @GetMapping("/v1/trends")
     fun getTrendsAPI(
         @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,
@@ -65,6 +75,11 @@ class TrendsController(
         )
     }
 
+    @Operation(
+        summary = "Get the song of the day",
+        description = "One selected song for a day. Scope: `charts:read`",
+    )
+    @Parameter(name = "date", description = "The day. Without it, the latest one.")
     @GetMapping("/v1/track-of-the-day")
     fun dayTrack(
         @RequestParam(required = false) @DateTimeFormat(pattern = M14n.CHART_DATE_FORMAT_STRING) date: LocalDate?,

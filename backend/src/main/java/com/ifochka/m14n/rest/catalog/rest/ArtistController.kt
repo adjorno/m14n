@@ -8,6 +8,9 @@ import com.ifochka.m14n.rest.catalog.domain.ArtistUtils
 import com.ifochka.m14n.rest.catalog.rest.dtos.ArtistInfo
 import com.ifochka.m14n.rest.rankings.domain.GlobalRankArtistRepository
 import com.ifochka.m14n.rest.shared.ArtistNotFoundException
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.Parameter
+import io.swagger.v3.oas.annotations.tags.Tag
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.bind.annotation.GetMapping
@@ -17,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
+@Tag(name = "Artists")
 @RestController
 open class ArtistController(
     private val artistRepository: ArtistRepository,
@@ -25,6 +29,14 @@ open class ArtistController(
     private val globalRankArtistRepository: GlobalRankArtistRepository,
     private val trackController: TrackController,
 ) {
+    @Operation(
+        summary = "Get an artist",
+        description = "The artist, their place in the all-time ranking, related artists and best songs. Scope: " +
+            "`catalog:read`",
+    )
+    @Parameter(name = "id", description = "Number of the artist, for example from the search.", example = "1200")
+    @Parameter(name = "relations_size", description = "How many related artists to return, 0 for all.")
+    @Parameter(name = "tracks_size", description = "How many songs to return, 0 for all.")
     @GetMapping("/v1/artists/{id}")
     fun getInfo(
         @PathVariable id: Long,
@@ -40,6 +52,12 @@ open class ArtistController(
         return theInfo
     }
 
+    @Operation(
+        summary = "Rank artists of all time",
+        description = "Artists in the order of their all-time ranking. Scope: `rankings:read`",
+    )
+    @Parameter(name = "from", description = "First place to return, starting with 1.", example = "1")
+    @Parameter(name = "size", description = "How many to return.", example = "10")
     @GetMapping("/v1/rankings/artists")
     fun getGlobalArtists(
         @RequestParam from: Long,

@@ -5,24 +5,44 @@ import io.swagger.v3.oas.models.OpenAPI
 import io.swagger.v3.oas.models.info.Info
 import io.swagger.v3.oas.models.security.SecurityRequirement
 import io.swagger.v3.oas.models.security.SecurityScheme
+import io.swagger.v3.oas.models.servers.Server
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 
+private val INTRODUCTION =
+    """
+    Music chart history since 1958: search artists and songs, follow a song through the charts,
+    and find the best songs of any period.
+
+    Send your access token with every request: `Authorization: Bearer YOUR_ACCESS_TOKEN`.
+
+    | Status | Meaning |
+    |---|---|
+    | 400 | A value is wrong or missing |
+    | 401 | The access token is missing, wrong or expired |
+    | 403 | The access token does not have the scope for this request |
+    | 404 | The artist, song, chart or week does not exist |
+
+    The API is a beta version and can still change.
+    """.trimIndent()
+
 @Configuration
-class OpenApiConfig {
+class OpenApiConfig(
+    @param:Value("\${m14n.api-url}") private val apiUrl: String,
+) {
     @Bean
     fun openApi(): OpenAPI =
         OpenAPI()
-            .info(Info().title("M14N API").version("1.0"))
+            .info(Info().title("M14N API").version("v1").description(INTRODUCTION))
+            .servers(listOf(Server().url(apiUrl)))
             .components(
                 Components().addSecuritySchemes(
                     "bearerAuth",
                     SecurityScheme()
                         .type(SecurityScheme.Type.HTTP)
                         .scheme("bearer")
-                        .bearerFormat("Firebase JWT")
-                        .description("Paste a Firebase ID token. Get one via POST /dev/token (local only)."),
+                        .description("Your access token. For local development also a token from POST /dev/token."),
                 ),
-            )
-            .addSecurityItem(SecurityRequirement().addList("bearerAuth"))
+            ).addSecurityItem(SecurityRequirement().addList("bearerAuth"))
 }
