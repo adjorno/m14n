@@ -1,6 +1,6 @@
 import { entries } from './load.mjs';
 
-const PLACES = 10;
+const PLACES = 15;
 const MONTHLY_LOSS = 0.01;
 const FADE = (1 - MONTHLY_LOSS) ** (12 / 52);
 const CALM_WEEKS = 8;

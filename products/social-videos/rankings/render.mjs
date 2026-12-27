@@ -22,6 +22,7 @@ if (output.endsWith('.png')) {
         crf: Number(process.env.CRF ?? 18),
         ...(process.env.DRAFT ? { everyNthFrame: 2, scale: 2 / 3 } : {}),
         concurrency: Number(process.env.WORKERS ?? 4),
+        ...(process.env.RANGE ? { frameRange: process.env.RANGE.split('-').map((x) => x * composition.fps) } : {}),
         muted: true,
         outputLocation: output,
         onProgress: ({ progress }) => {

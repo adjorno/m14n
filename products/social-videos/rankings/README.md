@@ -64,7 +64,10 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 **Picture**
 - Only the name of the artist next to a bar. A second line that changes all the time cannot be read.
 - The songs at the bottom always belong to the current number 1. Rotating through the top 3 was confusing.
-- In portrait, the lower 270 px and the right edge stay empty, because the apps show their buttons there.
+- In portrait, the apps cover the bottom and the right edge with their caption and buttons. `COVERED` in `src/Portrait.jsx` keeps 320 px and 180 px free, and a blurred photo fills the bottom. The figures are an estimate. For ads, the usual advice is to keep about 670 px at the bottom free.
+- A photo of the leader is recognized faster than a name. The files are in `public/artists` and stay out of Git. `src/data/photos.json` has the file name on Wikimedia Commons, the author and the license of each one. Name the authors in the description of a published video.
+- 10 bars are better than 15 on a phone. With 15, the text is a third smaller. `places` sets the number.
+- A faint watermark in the middle of the picture cannot be cropped away.
 - The color shows the decade of the first hit and never changes for an artist.
 - When two are equal, whoever was ahead stays ahead. Otherwise the bars jump.
 

@@ -24,7 +24,11 @@ export const artistsOf = (track) => members(tracks.get(track).artist).filter((id
 const GUESTS = /\s+(?:featuring|feat\.?|ft\.?|f\/)\s*/i;
 export const isJoint = (track) => artistsOf(track).length > 1 || GUESTS.test(artists.get(tracks.get(track).artist));
 
-const letters = (name) => name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+const letters = (name) =>
+    name
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[^a-z0-9]/g, '');
 const own = new Map();
 
 // The artists before "Featuring", so nobody gets to the top as a guest
