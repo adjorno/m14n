@@ -8,7 +8,7 @@ import { FPS, INTRO, leaderAt, SECONDS, stretch } from './src/timing.js';
 const RATE = 44100;
 const SHORTEST = 5;
 const FADE = 1;
-const LOUDNESS = 0.14;
+const LOUDNESS = 0.2;
 
 const [id, ...paths] = process.argv.slice(2);
 const [video, folder, output] = paths.map((x) => path.resolve(x));
