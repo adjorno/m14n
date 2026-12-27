@@ -18,10 +18,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ifochka.m14n.data.model.ChartTrack
@@ -29,6 +29,8 @@ import com.ifochka.m14n.ui.chart.components.ChartTrackList
 import com.ifochka.m14n.ui.chart.components.SkeletonChartTrackItem
 import com.ifochka.m14n.ui.search.components.SearchTextField
 import com.ifochka.m14n.ui.shared.ArtistChip
+import com.ifochka.m14n.ui.shared.plainTextClipEntry
+import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -40,7 +42,8 @@ fun SearchScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val query by viewModel.query.collectAsState()
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val coroutineScope = rememberCoroutineScope()
 
     Scaffold(modifier = Modifier.fillMaxSize()) { paddingValues ->
         Column(
@@ -148,7 +151,9 @@ fun SearchScreen(
                                 val track = chartTrack.track ?: return@ChartTrackList
                                 val artist = track.artist?.name ?: track.artistName ?: "Unknown Artist"
                                 val title = track.title ?: "Unknown Title"
-                                clipboardManager.setText(AnnotatedString("$artist \u2014 $title"))
+                                coroutineScope.launch {
+                                    clipboard.setClipEntry(plainTextClipEntry("$artist \u2014 $title"))
+                                }
                             },
                             onTrackShare = null,
                         )

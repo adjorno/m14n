@@ -15,7 +15,7 @@ plugins {
 kotlin {
     jvmToolchain(21) // Match backend JVM version
 
-    androidLibrary {
+    android {
         namespace = "com.ifochka.m14n"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         androidResources.enable = true
@@ -105,9 +105,9 @@ kotlin {
         }
         wasmJsMain.dependencies {
             implementation(libs.sqldelight.web.worker.driver)
-            implementation(npm("sql.js", libs.versions.sqljs.get()))
-            implementation(npm("@cashapp/sqldelight-sqljs-worker", libs.versions.sqldelight.get()))
-            implementation(devNpm("copy-webpack-plugin", libs.versions.webpack.get()))
+            npm("sql.js", libs.versions.sqljs.get())
+            npm("@cashapp/sqldelight-sqljs-worker", libs.versions.sqldelight.get())
+            npmDev("copy-webpack-plugin", libs.versions.webpack.get())
         }
     }
 }
