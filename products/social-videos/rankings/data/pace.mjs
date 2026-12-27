@@ -37,3 +37,50 @@ export const pace = (items, weeks, seconds) => {
 
 export const steady = (weeks, seconds) =>
     Array.from({ length: weeks }, (_, w) => Number(((w * seconds) / (weeks - 1)).toFixed(4)));
+
+const soften = (values, spread) =>
+    values.map((_, week) => {
+        let sum = 0;
+        let total = 0;
+        for (let i = -3 * spread; i <= 3 * spread; i++) {
+            if (values[week + i] === undefined) continue;
+            const weight = Math.exp(-((i / spread) ** 2) / 2);
+            sum += weight * values[week + i];
+            total += weight;
+        }
+        return sum / total;
+    });
+
+// Slow while a future number 1 climbs, faster in between
+export const slowClimbs = (items, weeks, seconds, climb) => {
+    const needed = Array(weeks).fill(0);
+    for (const { r } of items) {
+        let start = null;
+        for (let week = 1; week < weeks; week++) {
+            if (r[week] >= 10) start = null;
+            else if (r[week - 1] >= 10) start = Math.max(1, week - 2);
+            if (r[week] !== 0 || start === null) continue;
+            const end = Math.min(weeks - 1, week + 2);
+            for (let i = start; i <= end; i++) needed[i] = Math.max(needed[i], climb / (end - start + 1));
+            start = null;
+        }
+    }
+    const soft = soften(needed, 3).with(0, 0);
+    const rest = (seconds - soft.reduce((a, b) => a + b)) / (weeks - 1);
+    if (rest <= 0.008) throw new Error('The climbs need more time than the video has');
+    return cumulative(soft.map((duration, week) => (week ? duration + rest : 0)));
+};
+
+// Long leads run faster, so nobody stays at number 1 for too long
+export const shortLeads = (items, weeks, seconds) => {
+    const leaders = Array.from({ length: weeks }, (_, week) => items.findIndex(({ r }) => r[week] === 0));
+    const speeds = [];
+    while (speeds.length < weeks) {
+        const next = leaders.findIndex((leader, week) => week > speeds.length && leader !== leaders[speeds.length]);
+        const length = (next < 0 ? weeks : next) - speeds.length;
+        speeds.push(...Array(length).fill(Math.max(length, 20) ** -0.5));
+    }
+    const soft = soften(speeds, 12).with(0, 0);
+    const total = soft.reduce((a, b) => a + b);
+    return cumulative(soft.map((x) => (x * seconds) / total));
+};

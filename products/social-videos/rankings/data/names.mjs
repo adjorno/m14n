@@ -6,16 +6,6 @@ const idOf = (name) => {
     return ids[0];
 };
 
-// These collaborations are not linked in the database yet
-const LINKS = new Map(
-    Object.entries({
-        'Beyonce Featuring Jay Z': ['Beyonce', 'JAY-Z'],
-        'Drake & 21 Savage': ['Drake', '21 Savage'],
-        'Drake Featuring 21 Savage': ['Drake', '21 Savage'],
-        'DJ Khaled Featuring Drake': ['DJ Khaled', 'Drake'],
-    }).map(([collaboration, names]) => [idOf(collaboration), names.map(idOf)]),
-);
-
 // The backing singers of Elvis Presley would otherwise appear next to him with the same songs
 const BACKING_SINGERS = idOf('The Jordanaires');
 
@@ -29,7 +19,21 @@ const DISPLAY = {
 export const artistName = (id) => DISPLAY[artists.get(id)] ?? artists.get(id);
 export const songTitle = (id) => tracks.get(id).title.replace(/^December 1963.*/, 'December 1963');
 
-export const artistsOf = (track) => {
-    const { artist } = tracks.get(track);
-    return (LINKS.get(artist) ?? members(artist)).filter((id) => id !== BACKING_SINGERS);
+export const artistsOf = (track) => members(tracks.get(track).artist).filter((id) => id !== BACKING_SINGERS);
+
+const GUESTS = /\s+(?:featuring|feat\.?|ft\.?|f\/)\s*/i;
+export const isJoint = (track) => artistsOf(track).length > 1 || GUESTS.test(artists.get(tracks.get(track).artist));
+
+const letters = (name) => name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+const own = new Map();
+
+// The artists before "Featuring", so nobody gets to the top as a guest
+export const mainArtistsOf = (track) => {
+    if (!own.has(track)) {
+        const all = artistsOf(track);
+        const main = letters(artists.get(tracks.get(track).artist).split(GUESTS)[0]);
+        const found = all.filter((id) => main.includes(letters(artistName(id))));
+        own.set(track, found.length ? found : all);
+    }
+    return own.get(track);
 };

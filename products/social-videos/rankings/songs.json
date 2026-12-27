@@ -1,0 +1,13 @@
+[
+    { "name": "Ricky Nelson", "song": "Poor Little Fool", "start": "0:24", "why": "First chorus" },
+    {
+        "name": "The Beatles",
+        "song": "Hey Jude",
+        "start": "3:10",
+        "why": "The part at the end where everyone sings along"
+    },
+    { "name": "Mariah Carey", "song": "We Belong Together", "start": "2:48", "why": "Last chorus" },
+    { "name": "Rihanna", "song": "We Found Love", "start": "0:38", "why": "First chorus" },
+    { "name": "Drake", "song": "God's Plan", "start": "1:28", "why": "The best-known line" },
+    { "name": "The Everly Brothers", "song": "Cathy's Clown", "start": "0:34", "why": "The line with the title" }
+]

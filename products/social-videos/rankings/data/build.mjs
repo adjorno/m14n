@@ -1,10 +1,17 @@
 import fs from 'node:fs';
+import { fading } from './fading.mjs';
 import { entries, tracks } from './load.mjs';
-import { artistName, artistsOf, songTitle } from './names.mjs';
-import { pace, steady } from './pace.mjs';
+import { artistName, artistsOf, isJoint, mainArtistsOf, songTitle } from './names.mjs';
+import { pace, shortLeads, slowClimbs, steady } from './pace.mjs';
 
 const PLACES = 10;
 const SECONDS = 78;
+
+// Fewer weeks at number 1 let in more songs. A ranking of one genre will need a lower number.
+const HITS = { minimum: 5, seconds: 180, climb: 2.5 };
+
+// A week with a joint song counts as `joint` points: 1 is the same as a solo song, 0 leaves joint songs out
+const ERAS = { minimum: 5, seconds: 120, joint: 1 };
 const dates = [...new Set(entries.map((entry) => entry.date))];
 const byDate = Map.groupBy(entries, (entry) => entry.date);
 
@@ -45,11 +52,11 @@ const weekly = (weeks) => {
 };
 
 // The three songs with the most weeks so far, stored whenever they change
-const topSongs = (artist, included) => {
+const topSongs = (artist, included, idsOf = artistsOf) => {
     const weeks = new Map();
     const changes = [];
     dates.forEach((date, week) => {
-        const songs = byDate.get(date).filter((entry) => included(entry) && artistsOf(entry.track).includes(artist));
+        const songs = byDate.get(date).filter((entry) => included(entry) && idsOf(entry.track).includes(artist));
         if (!songs.length) return;
         for (const { track } of songs) weeks.set(track, (weeks.get(track) ?? 0) + 1);
         const top = [...weeks].sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -58,7 +65,8 @@ const topSongs = (artist, included) => {
     return changes.filter(([, top], i) => JSON.stringify(top) !== JSON.stringify(changes[i - 1]?.[1]));
 };
 
-const save = (file, items, at) => fs.writeFileSync(`src/data/${file}.json`, JSON.stringify({ dates, at, items }));
+const save = (file, items, at, extra) =>
+    fs.writeFileSync(`src/data/${file}.json`, JSON.stringify({ ...extra, dates, at, items }));
 
 const inTop10 = (entry) => entry.rank <= 10;
 const artists = count((entry) => artistsOf(entry.track), inTop10).map(({ id, ...item }) => ({
@@ -77,3 +85,35 @@ const songs = count(
     ...item,
 }));
 save('songs', songs, steady(dates.length, SECONDS));
+
+const weeksAtTop = Map.groupBy(
+    entries.filter(({ rank }) => rank === 1),
+    ({ track }) => track,
+);
+const hits = fading({
+    idsOf: ({ track }) => [track],
+    pointsOf: ({ track, rank }) => (weeksAtTop.get(track)?.length >= HITS.minimum && rank <= 100 ? 100 / rank : 0),
+    calm: 2,
+    digits: 0,
+}).map(({ id, ...item }) => ({ name: songTitle(id), artist: artistName(tracks.get(id).artist), ...item }));
+save('hits', hits, slowClimbs(hits, dates.length, HITS.seconds, HITS.climb), {
+    label: `At least ${HITS.minimum} weeks at number 1`,
+    swap: 54,
+});
+
+const ownWeeksAtTop = new Map();
+for (const { track, rank } of entries) {
+    if (rank > 1) continue;
+    for (const id of mainArtistsOf(track)) ownWeeksAtTop.set(id, (ownWeeksAtTop.get(id) ?? 0) + 1);
+}
+const eras = fading({
+    idsOf: ({ track }) => mainArtistsOf(track).filter((id) => ownWeeksAtTop.get(id) >= ERAS.minimum),
+    pointsOf: (entry) => (inTop10(entry) ? (isJoint(entry.track) ? ERAS.joint : 1) : 0),
+    calm: 1,
+    digits: 2,
+}).map(({ id, ...item }) => ({
+    name: artistName(id),
+    ...item,
+    top: item.r.some((place) => place < 5) ? topSongs(id, inTop10, mainArtistsOf) : [],
+}));
+save('eras', eras, shortLeads(eras, dates.length, ERAS.seconds), { swap: 45 });

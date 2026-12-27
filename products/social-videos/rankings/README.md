@@ -6,7 +6,9 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 |---|---|---|---|
 | `artists` | 1920 x 1080 | 2 min | YouTube |
 | `artists-portrait` | 1080 x 1920 | 59 s | TikTok, YouTube Shorts, Instagram |
-| `songs` | 1920 x 1080 | 85 s | First draft, without the improvements below |
+| `hits-portrait` | 1080 x 1920 | 3 min | The greatest number 1 hits |
+| `eras-portrait` | 1080 x 1920 | 2 min | The biggest artist of every era |
+| `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
 
 ## Make a video
 
@@ -20,8 +22,19 @@ npm run render -- artists-portrait out/test.png 40
 ```
 
 - The last line makes one picture at second 40. Always check a few pictures first, because a whole video takes 5 to 12 minutes.
+- For a quick draft, set `DRAFT=1` and `CRF=26`. It has half of the frames, is smaller, and fits the upload limits for phones.
+- `WORKERS` sets how many pictures are drawn at the same time. The default is 4.
 - The first start downloads a browser. To use an installed Chrome instead, set `CHROME_PATH`.
 - Tested on Windows only. macOS should work, but nobody has tried it yet.
+
+## Plan a new ranking
+
+1. **Definition:** say in one sentence who counts, for example "at least 5 weeks at number 1". Show it in the video. If it needs more than one sentence, it is too complicated.
+2. **Data:** check that nobody important is missing. Correct what changes the top 10.
+3. **List:** before making a video, write down all leaders in order and how long each one leads, well-known names that are left out, and names that look odd. The maintainer checks this list.
+4. **Quick draft,** then the final version, then the music.
+
+Three numbers can be changed: the minimum, the points for each place and the loss per month. Change them when the video is dull or the list looks odd, not to help a certain artist or song. "Greatest" is our opinion, but the rule is clear, so people can argue about it.
 
 ## Update the numbers
 
@@ -33,14 +46,17 @@ The API cannot deliver these numbers yet (#332).
 
 ## Listen to the number 1
 
-`npm run music` puts songs into a finished artist video. Each song plays while its artist is number 1 for at least 5 seconds.
+`npm run music` puts songs into a finished video. Each one plays while its artist or song is number 1 for at least 5 seconds. Shorter changes in between share one song, from whoever leads most of that time, so there is always music.
 
 ```
-npm run music -- out/artists-portrait.mp4 music out/with-music.mp4
+npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.mp4
 ```
 
-- Name each file after its artist, for example `music/The Beatles.m4a`. The script prints who is missing.
-- It starts at the loudest part, which is usually the chorus, and makes all songs equally loud.
+- `songs.json` holds the chosen song for each artist, the second where it starts, and why. Change the choice there.
+- Name each file `Artist - Song`, for example `music/The Beatles - Hey Jude.mp3`. The script prints what is missing.
+- Nothing is chosen for the video `songs` yet.
+- Start at a line people know, not at the beginning. The loudest part of a song was not a good choice.
+- Songs overlap for a second, so there is no gap, and are made equally loud. A song that comes back continues where it stopped.
 - **Only for watching it yourself, with songs you own.** Never publish such a video and never commit a song. Files with copy protection do not work.
 
 ## What we learned
@@ -60,7 +76,17 @@ npm run music -- out/artists-portrait.mp4 music out/with-music.mp4
 **Data**
 - An artist gets the weeks of all songs, also of collaborations. This needs the links between artists.
 - The Jordanaires are left out, because they sang on the songs of Elvis Presley and would stand next to him.
-- Four collaborations without a link in the database are corrected in `data/names.mjs`.
+
+**Greatest hits**
+- A sum that only grows makes a dull video for songs, because the bars freeze as soon as a song leaves the chart. So the score loses 1% a month without new points. 5% changed number 1 more than twice a second.
+- The points are 100 divided by the place. With 101 minus the place, and also with its square, songs led that were never number 1 but stayed for a long time.
+- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`. A ranking of one genre will need a lower one.
+- The video runs slower while a future number 1 climbs. Spreading the points over two years was calm too, but songs led a year too late.
+
+**Artist of every era**
+- One point for every week of a song in the top 10, with the same loss of 1% a month. Without it, the Beatles lead for 38 years.
+- Only own songs count, not guest appearances after "Featuring", and only artists with at least 5 weeks at number 1 with them (`ERAS.minimum`). Otherwise Ludacris and T-Pain come in third and second.
+- Joint songs count in full for their main artists. `ERAS.joint` can make them count less. At 0.9 almost nothing changes. At 0.7 and below, Michael Jackson no longer leads in 1984, because two of his hits were duets. At 0, it becomes a ranking of solo songs, which is an idea for a video of its own.
 
 **Topics**
 - A short period such as "The biggest artists of the 90s" probably fits a short video better. Since 1958, the Beatles lead for a quarter of the time.

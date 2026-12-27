@@ -19,8 +19,9 @@ if (output.endsWith('.png')) {
         ...options,
         composition,
         codec: 'h264',
-        crf: 18,
-        concurrency: 4,
+        crf: Number(process.env.CRF ?? 18),
+        ...(process.env.DRAFT ? { everyNthFrame: 2, scale: 2 / 3 } : {}),
+        concurrency: Number(process.env.WORKERS ?? 4),
         muted: true,
         outputLocation: output,
         onProgress: ({ progress }) => {

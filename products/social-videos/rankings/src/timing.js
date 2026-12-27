@@ -1,6 +1,6 @@
 export const FPS = 60;
 export const INTRO = 1.5;
-export const SECONDS = { landscape: 112, portrait: 54 };
+export const SECONDS = { artists: 112, 'artists-portrait': 54, songs: 78, 'hits-portrait': 180, 'eras-portrait': 120 };
 const SWAP = 17;
 
 const clamp = (value, max) => Math.max(0, Math.min(max, value));
@@ -26,25 +26,34 @@ export const weekAt = (at, second) => {
 };
 
 // Spreads every change of places over about half a second
-export const placeAt = (places, at, second) => {
+export const placeAt = (places, at, second, swap = SWAP) => {
     let sum = 0;
     let total = 0;
     for (let i = -SWAP; i <= SWAP; i++) {
         const weight = 1 + Math.cos((Math.PI * i) / (SWAP + 1));
-        sum += weight * valueAt(places, weekAt(at, second + i / FPS));
+        sum += weight * valueAt(places, weekAt(at, second + (i * swap) / SWAP / FPS));
         total += weight;
     }
     return sum / total;
 };
 
-export const rowsAt = (data, second) =>
-    data.items
+export const rowsAt = (data, second) => {
+    const swap = data.swap ?? SWAP;
+    const from = Math.floor(weekAt(data.at, second - (swap + 1) / FPS));
+    const to = Math.ceil(weekAt(data.at, second + (swap + 1) / FPS));
+    const isShown = ({ r }) => {
+        for (let week = from; week <= to; week++) if (r[week] < 10) return true;
+        return false;
+    };
+    return data.items
+        .filter(isShown)
         .map((item) => ({
             item,
             value: valueAt(item.v, weekAt(data.at, second)),
-            place: placeAt(item.r, data.at, second),
+            place: placeAt(item.r, data.at, second, swap),
         }))
         .filter((row) => row.place < 9.98 && row.value > 0);
+};
 
 // The artist in the top row of the picture, so the songs change together with the bars
 export const leaderAt = (data, second) => {
