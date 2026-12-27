@@ -1,5 +1,6 @@
 import React from 'react';
 import { Composition, registerRoot } from 'remotion';
+import alternative from './data/alternative.json';
 import artists from './data/artists.json';
 import eras from './data/eras.json';
 import hits from './data/hits.json';
@@ -9,6 +10,13 @@ import { Portrait } from './Portrait';
 import { FPS, INTRO, SECONDS, stretch } from './timing';
 
 const VIDEOS = [
+    {
+        id: 'alternative-portrait',
+        portrait: true,
+        data: stretch(alternative, SECONDS['alternative-portrait']),
+        title: 'The greatest alternative hits',
+        subtitle: `Since 1988, ${alternative.label.toLowerCase()}`,
+    },
     {
         id: 'eras-portrait',
         portrait: true,

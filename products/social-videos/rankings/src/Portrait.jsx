@@ -1,7 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import photos from './data/photos.json';
-import { Leader } from './Leader';
 import { COLOR, DECADE, fontFamily, numbers, shorten } from './theme';
 import { FPS, INTRO, partAt, rowsAt, weekAt } from './timing';
 
@@ -12,6 +11,12 @@ const PHOTO = 280;
 // The apps show their buttons on the right. Their caption covers about 320 pixels at the bottom, which is not kept free.
 const COVERED = { bottom: 70, right: 180 };
 const CHART = 1920 - TOP - COVERED.bottom - PHOTO - 30;
+
+// Guests are left out when the line would not fit
+const artistNextTo = ({ name, artist }) => {
+    const space = Math.min(26, 46 - Math.min(34, name.length));
+    return shorten(artist.length > space ? artist.split(' Featuring ')[0] : artist, space);
+};
 
 const Row = ({ item, value, place, scale, places }) => {
     const ROW = CHART / places;
@@ -46,7 +51,7 @@ const Row = ({ item, value, place, scale, places }) => {
                 {shorten(item.name, item.artist ? 30 : 34)}
                 {item.artist && (
                     <span style={{ marginLeft: 16, fontSize: ROW * 0.27, fontWeight: 400, color: COLOR.dim }}>
-                        {shorten(item.artist, 26)}
+                        {artistNextTo(item)}
                     </span>
                 )}
             </div>
@@ -148,20 +153,6 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
                 }}
             >
                 M14N
-            </div>
-            <div
-                style={{
-                    position: 'absolute',
-                    left: LEFT,
-                    bottom: COVERED.bottom,
-                    width: 1080 - LEFT - COVERED.right - PHOTO - 40,
-                    height: PHOTO,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'flex-end',
-                }}
-            >
-                {!data.items[0].top && <Leader data={data} second={second} />}
             </div>
             <Photos
                 part={part}

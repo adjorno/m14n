@@ -28,24 +28,9 @@ const Songs = ({ songs, size, line, max }) =>
         </div>
     ));
 
-const Hit = ({ hit }) => (
-    <div style={{ borderLeft: `7px solid ${DECADE[hit.decade]}`, paddingLeft: 22 }}>
-        <div style={{ fontSize: 44, fontWeight: 800, lineHeight: '52px' }}>{shorten(hit.name, 44)}</div>
-        <div style={{ fontSize: 34, lineHeight: '46px' }}>{shorten(hit.artist, 32)}</div>
-        <div style={{ fontSize: 30, lineHeight: '42px', color: COLOR.dim }}>{hit.weeks} weeks at number 1</div>
-    </div>
-);
-
 export const Leader = ({ data, second }) => {
     const { leader, opacity } = textAt(partAt(data, second));
     const week = Math.floor(weekAt(data.at, second));
-    if (!leader.top) {
-        return (
-            <div style={{ opacity }}>
-                <Hit hit={leader} />
-            </div>
-        );
-    }
     const songs = leader.top.findLast(([from]) => from <= week)?.[1] ?? [];
     const color = DECADE[leader.decade];
     return (

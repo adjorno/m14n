@@ -357,5 +357,155 @@
         "song": "Choosin' Texas",
         "start": "1:29",
         "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "R.E.M.",
+        "song": "Orange Crush",
+        "start": "0:22",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "R.E.M.",
+        "song": "Losing My Religion",
+        "start": "0:52",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "U2",
+        "song": "Mysterious Ways",
+        "start": "0:50",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "The Lemonheads",
+        "song": "Into Your Arms",
+        "start": "0:24",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Live",
+        "song": "Lightning Crashes",
+        "start": "0:27",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Oasis",
+        "song": "Wonderwall",
+        "start": "1:37",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Third Eye Blind",
+        "song": "Semi-Charmed Life",
+        "start": "0:54",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Marcy Playground",
+        "song": "Sex And Candy",
+        "start": "0:25",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Red Hot Chili Peppers",
+        "song": "Scar Tissue",
+        "start": "0:11",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Fuel",
+        "song": "Hemorrhage (In My Hands)",
+        "start": "0:46",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Staind",
+        "song": "It's Been Awhile",
+        "start": "0:45",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Red Hot Chili Peppers",
+        "song": "By The Way",
+        "start": "0:17",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Linkin Park",
+        "song": "Numb",
+        "start": "0:52",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Green Day",
+        "song": "Boulevard Of Broken Dreams",
+        "start": "0:32",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Red Hot Chili Peppers",
+        "song": "Dani California",
+        "start": "1:36",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Linkin Park",
+        "song": "What I've Done",
+        "start": "1:05",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Foo Fighters",
+        "song": "The Pretender",
+        "start": "1:30",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Muse",
+        "song": "Uprising",
+        "start": "1:23",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Muse",
+        "song": "Madness",
+        "start": "4:09",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Milky Chance",
+        "song": "Stolen Dance",
+        "start": "3:20",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "X Ambassadors",
+        "song": "Renegades",
+        "start": "0:40",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Imagine Dragons",
+        "song": "Believer",
+        "start": "0:54",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Portugal. The Man",
+        "song": "Feel It Still",
+        "start": "0:25",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Panic! At The Disco",
+        "song": "High Hopes",
+        "start": "0:09",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "All Time Low Featuring blackbear",
+        "song": "Monsters",
+        "start": "1:27",
+        "why": "From the list of the alternative hits"
     }
 ]

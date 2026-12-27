@@ -2,7 +2,7 @@ import fs from 'node:fs';
 
 const rows = (file) =>
     fs
-        .readFileSync(`export/${file}.tsv`, 'utf8')
+        .readFileSync(`${process.env.EXPORT ?? 'export'}/${file}.tsv`, 'utf8')
         .split('\n')
         .map((line) => line.trimEnd())
         .filter(Boolean)
