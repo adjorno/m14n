@@ -38,7 +38,8 @@ fun DateRange.toFromTo(): Pair<String?, String?> {
             if (from == null) {
                 null to null
             } else {
-                fromDate to from.plus(DatePeriod(durationYears, durationMonths)).toString()
+                val firstDayAfter = from.plus(DatePeriod(durationYears, durationMonths))
+                fromDate to firstDayAfter.minus(DatePeriod(days = 1)).toString()
             }
         }
         is DateRange.CustomRange -> from to to

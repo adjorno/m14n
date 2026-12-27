@@ -22,10 +22,10 @@ object TrackUtils {
                 "WHERE CHART_LIST.CHART_ID = :chartId ",
         )
         if (hasFrom) {
-            theQueryBuilder.append("AND WEEK.DATE > :from ")
+            theQueryBuilder.append("AND WEEK.DATE >= :from ")
         }
         if (hasTo) {
-            theQueryBuilder.append("AND WEEK.DATE < :to ")
+            theQueryBuilder.append("AND WEEK.DATE <= :to ")
         }
         theQueryBuilder.append(
             "GROUP BY TRACK._ID, TRACK.TITLE, TRACK.ARTIST_ID, TRACK.ARTIST_NAME, " +
