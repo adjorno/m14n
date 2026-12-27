@@ -32,6 +32,7 @@ export const RANKINGS = {
         title: 'Club hits that conquered pop',
         subtitle: 'Club number 1s in the Hot 100',
         from: '1976-08-28',
+        to: '2020-03-28',
     },
     eighties: { ...DECADE, seconds: 100, source: '', title: 'The greatest hits of the 80s', from: '1980-01-01', to: '1989-12-31' },
     nineties: { ...DECADE, source: '', title: 'The greatest hits of the 90s', from: '1990-01-01', to: '1999-12-31' },
