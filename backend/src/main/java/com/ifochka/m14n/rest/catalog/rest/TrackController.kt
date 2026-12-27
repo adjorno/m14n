@@ -46,8 +46,8 @@ class TrackController(
             "Scope: `charts:read`",
     )
     @Parameter(name = "id", description = "Number of the chart, 1 is the Hot 100.", example = "1")
-    @Parameter(name = "from", description = "Only weeks after this date.", example = "1994-06-01")
-    @Parameter(name = "to", description = "Only weeks before this date.", example = "1994-09-01")
+    @Parameter(name = "from", description = "First day of the period.", example = "1994-06-01")
+    @Parameter(name = "to", description = "Last day of the period.", example = "1994-09-01")
     @Parameter(name = "size", description = "How many to return.", example = "10")
     @GetMapping("/v1/charts/{id}/best-tracks")
     fun bestTracks(
