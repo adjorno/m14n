@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import { fading } from './fading.mjs';
+import { greatestHits } from './hits.mjs';
 import { entries, tracks } from './load.mjs';
 import { artistName, artistsOf, isJoint, mainArtistsOf, songTitle } from './names.mjs';
-import { evenParts, pace, shortLeads, slowClimbs, steady } from './pace.mjs';
+import { evenParts, pace, shortLeads, steady } from './pace.mjs';
 
 const PLACES = 10;
 const SECONDS = 78;
@@ -87,28 +88,7 @@ const songs = count(
 }));
 save('songs', songs, steady(dates.length, SECONDS));
 
-const weeksAtTop = Map.groupBy(
-    entries.filter(({ rank }) => rank === 1),
-    ({ track }) => track,
-);
-const hits = fading({
-    idsOf: ({ track }) => [track],
-    pointsOf: ({ track, rank }) => (weeksAtTop.get(track)?.length >= HITS.minimum && rank <= 100 ? 100 / rank : 0),
-    calm: 2,
-    digits: 0,
-}).map(({ id, ...item }) => ({
-    name: songTitle(id),
-    artist: artistName(tracks.get(id).artist),
-    weeks: weeksAtTop.get(id).length,
-    ...item,
-}));
-const hitPace = slowClimbs(hits, dates.length, HITS.seconds, HITS.climb);
-const calmHits = evenParts({ items: hits, at: hitPace, shortest: HITS.lead }, HITS.shortest, HITS.longest);
-save('hits', hits, calmHits.at, {
-    label: `At least ${HITS.minimum} weeks at number 1`,
-    swap: 54,
-    parts: calmHits.parts,
-});
+fs.writeFileSync('src/data/hits.json', JSON.stringify(greatestHits(HITS)));
 
 const ownWeeksAtTop = new Map();
 for (const { track, rank } of entries) {

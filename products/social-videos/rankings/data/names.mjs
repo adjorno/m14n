@@ -1,13 +1,7 @@
 import { artists, members, tracks } from './load.mjs';
 
-const idOf = (name) => {
-    const ids = [...artists].filter(([, x]) => x === name).map(([id]) => id);
-    if (ids.length !== 1) throw new Error(`${name}: found ${ids.length} times`);
-    return ids[0];
-};
-
 // The backing singers of Elvis Presley would otherwise appear next to him with the same songs
-const BACKING_SINGERS = idOf('The Jordanaires');
+const BACKING_SINGERS = [...artists].find(([, name]) => name === 'The Jordanaires')?.[0];
 
 const DISPLAY = {
     Beyonce: 'Beyoncé',

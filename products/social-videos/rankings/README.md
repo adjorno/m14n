@@ -6,7 +6,8 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 |---|---|---|---|
 | `artists` | 1920 x 1080 | 2 min | YouTube |
 | `artists-portrait` | 1080 x 1920 | 59 s | TikTok, YouTube Shorts, Instagram |
-| `hits-portrait` | 1080 x 1920 | 3 min | The greatest number 1 hits |
+| `hits-portrait` | 1080 x 1920 | 4 min | The greatest number 1 hits |
+| `alternative-portrait` | 1080 x 1920 | 2.5 min | The greatest alternative hits |
 | `eras-portrait` | 1080 x 1920 | 2 min | The biggest artist of every era |
 | `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
 
@@ -44,6 +45,15 @@ Three numbers can be changed: the minimum, the points for each place and the los
 
 The API cannot deliver these numbers yet (#332).
 
+### Other charts
+
+The videos about one genre need no database. They read the JSON files of a chart in `adjorno/billibdata`:
+
+1. `node data/chart.mjs <billibdata>/data/alternative-airplay export/alternative`
+2. Set `EXPORT=export/alternative` and run `node data/alternative.mjs`.
+
+For a new genre, copy `data/alternative.mjs`, add the video to `src/index.jsx` and its length to `src/timing.js`. Then add songs and photos.
+
 ## Listen to the number 1
 
 `npm run music` puts songs into a finished video. Every artist or song that is number 1 for long enough gets one. Shorter changes in between share one song, from whoever leads most of that time, so there is always music.
@@ -64,9 +74,10 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 
 **Picture**
 - Only the name of the artist next to a bar. A second line that changes all the time cannot be read.
-- In portrait, only a photo of the leader is at the bottom of the artist videos. A list of three songs next to it, changing all the time, was too much. The song video shows the song, the artist and the weeks at number 1.
+- In portrait, only a photo of the leader is at the bottom. Text next to it that changes all the time was too much, and the top bar already has the name.
 - In portrait, the layout uses the whole height and keeps 180 px free on the right for the buttons of the apps (`COVERED` in `src/Portrait.jsx`). Their caption covers about 320 px at the bottom, which is an estimate. Check with a private upload before publishing.
 - A photo of the leader is recognized faster than a name. The files are in `public/artists` and stay out of Git. `src/data/photos.json` has the file name on Wikimedia Commons, the author and the license of each one. Name the authors in the description of a published video.
+- For a band, the singer alone is easier to recognize than a picture of the whole stage. Check that the photo shows the right person, because names are not unique.
 - The background is the same everywhere. A blurred photo behind the bottom part left a visible line.
 - A photo and a song need time: 7 to 9 seconds for an artist and 5 to 6 for a song (`shortest` and `longest` in `data/build.mjs`). The years pass more slowly when the lead changes often. Very short leads get no part of their own, so the photo can differ from the top bar for a moment.
 - The photo fades over 1.5 seconds. Faster changes at the bottom draw the eyes away from the bars.
@@ -87,7 +98,7 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 **Greatest hits**
 - A sum that only grows makes a dull video for songs, because the bars freeze as soon as a song leaves the chart. So the score loses 1% a month without new points. 5% changed number 1 more than twice a second.
 - The points are 100 divided by the place. With 101 minus the place, and also with its square, songs led that were never number 1 but stayed for a long time.
-- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`. A ranking of one genre will need a lower one.
+- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`. The alternative chart needs 8, because songs stay at number 1 much longer there. With 5 weeks, 32 songs lead instead of 25.
 - The video runs slower while a future number 1 climbs. Spreading the points over two years was calm too, but songs led a year too late.
 
 **Artist of every era**

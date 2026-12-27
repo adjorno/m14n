@@ -1,0 +1,58 @@
+// Turns the JSON files of one chart into the tables that load.mjs reads. See README.md.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [source, target] = process.argv.slice(2);
+if (!target) throw new Error('Usage: node data/chart.mjs <folder with the JSON files of a chart> <export folder>');
+
+const letters = (text) => text.toLowerCase().replace(/[^\p{L}\d]/gu, '');
+const artists = new Map();
+const tracks = new Map();
+const entries = [];
+
+// The same name is sometimes written with other capitals or punctuation
+const artistId = (name) => {
+    const key = letters(name);
+    if (!artists.has(key)) artists.set(key, { id: artists.size + 1, name });
+    return artists.get(key).id;
+};
+const trackId = (title, artist) => {
+    const key = `${letters(title)}|${artist}`;
+    if (!tracks.has(key)) tracks.set(key, { id: tracks.size + 1, title, artist });
+    return tracks.get(key).id;
+};
+const isSaturday = (date) => new Date(date).getUTCDay() === 6;
+
+for (const file of fs.readdirSync(source).sort()) {
+    const chart = JSON.parse(fs.readFileSync(path.join(source, file)));
+    // Every chart has an extra one dated Wednesday, 3 January 2018
+    if (!isSaturday(chart.chart_date)) {
+        console.log(`Skipped ${file}: not a Saturday`);
+        continue;
+    }
+    for (const { rank, title, artist } of chart.tracks) {
+        entries.push([chart.chart_date, rank, trackId(title.trim(), artistId(artist.trim()))]);
+    }
+}
+
+const GUESTS = /\s+(?:featuring|feat\.?|ft\.?|f\/|with|x)\s+/i;
+const members = [...artists.values()].flatMap(({ id, name }) => {
+    const main = name.split(GUESTS)[0].trim();
+    return main && main !== name ? [[id, artistId(main)]] : [];
+});
+
+const save = (name, rows) =>
+    fs.writeFileSync(path.join(target, `${name}.tsv`), rows.map((row) => row.join('\t')).join('\n'));
+
+fs.mkdirSync(target, { recursive: true });
+save(
+    'artists',
+    [...artists.values()].map(({ id, name }) => [id, name]),
+);
+save(
+    'tracks',
+    [...tracks.values()].map(({ id, title, artist }) => [id, title, artist]),
+);
+save('entries', entries);
+save('members', members);
+console.log(`${entries.length} entries, ${tracks.size} songs, ${artists.size} artists`);

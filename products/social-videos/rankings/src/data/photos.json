@@ -61,7 +61,26 @@
         "Usher": "usher",
         "Usher Featuring Lil Jon & Ludacris": "usher",
         "Whitney Houston": "whitney-houston",
-        "Wings": "wings"
+        "Wings": "wings",
+        "X Ambassadors": "x-ambassadors",
+        "Milky Chance": "milky-chance",
+        "Portugal. The Man": "portugal-the-man",
+        "R.E.M.": "r-e-m",
+        "U2": "u2",
+        "The Lemonheads": "the-lemonheads",
+        "Live": "live",
+        "Oasis": "oasis",
+        "Third Eye Blind": "third-eye-blind",
+        "Red Hot Chili Peppers": "red-hot-chili-peppers",
+        "Fuel": "fuel",
+        "Staind": "staind",
+        "Linkin Park": "linkin-park",
+        "Green Day": "green-day",
+        "Foo Fighters": "foo-fighters",
+        "Muse": "muse",
+        "Imagine Dragons": "imagine-dragons",
+        "Panic! At The Disco": "panic-at-the-disco",
+        "All Time Low Featuring blackbear": "all-time-low"
     },
     "available": [
         "all-4-one",
@@ -121,7 +140,26 @@
         "usher",
         "whitney-houston",
         "johnny-horton",
-        "wings"
+        "wings",
+        "x-ambassadors",
+        "milky-chance",
+        "portugal-the-man",
+        "r-e-m",
+        "u2",
+        "the-lemonheads",
+        "live",
+        "oasis",
+        "third-eye-blind",
+        "red-hot-chili-peppers",
+        "fuel",
+        "staind",
+        "linkin-park",
+        "green-day",
+        "foo-fighters",
+        "muse",
+        "imagine-dragons",
+        "panic-at-the-disco",
+        "all-time-low"
     ],
     "credits": {
         "kim-carnes": {
@@ -412,6 +450,101 @@
         "wings": {
             "file": "Paul_McCartney_during_a_Wings_concert,_1976_(34_cropped).jpg",
             "author": "Jim Summaria",
+            "license": "CC BY-SA 3.0"
+        },
+        "x-ambassadors": {
+            "file": "X_Ambassadors-3064_(23412673993).jpg",
+            "author": "Abby Gillardi",
+            "license": "CC BY 2.0"
+        },
+        "milky-chance": {
+            "file": "1LIVE_Krone_2016_-_1700_-_Roter_Teppich_-_Milky_Chance-5896.jpg",
+            "author": "Raimond Spekking",
+            "license": "CC BY-SA 4.0"
+        },
+        "portugal-the-man": {
+            "file": "Portugal_The_Man_Atlantic_Maclay_Heriot_(cropped).jpg",
+            "author": "Maclay Heriot",
+            "license": "CC BY-SA 4.0"
+        },
+        "r-e-m": {
+            "file": "Michael_Stipe_of_REM_photographed_by_Kris_Krug.jpg",
+            "author": "Kris Krug @ https://www.flickr.com/photos/kk",
+            "license": "CC BY-SA 2.0"
+        },
+        "u2": {
+            "file": "Bono_singing_in_Indianapolis_on_Joshua_Tree_Tour_2017_9-10-17.jpg",
+            "author": "Daniel Hazard",
+            "license": "CC BY-SA 4.0"
+        },
+        "the-lemonheads": {
+            "file": "EvanDandoRoughTrade130825.jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 4.0"
+        },
+        "live": {
+            "file": "Ed_Kowalczyk_at_Bluesfest_2009.jpg",
+            "author": "flickr user ceedub13",
+            "license": "CC BY 2.0"
+        },
+        "oasis": {
+            "file": "OasisCardiff040725-88_-_54640244776_(landscape_crop)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 4.0"
+        },
+        "third-eye-blind": {
+            "file": "Stephan_Jenkins_2012.jpg",
+            "author": "Nan Palmero",
+            "license": "CC BY 2.0"
+        },
+        "red-hot-chili-peppers": {
+            "file": "Anthony_Kiedis_2022.jpg",
+            "author": "Hel Davies from United Kingdom",
+            "license": "CC BY-SA 2.0"
+        },
+        "fuel": {
+            "file": "Brett_Scallions_(Riders_on_the_storm)_-_4935194800.jpg",
+            "author": "Alberto Cabello",
+            "license": "CC BY 2.0"
+        },
+        "staind": {
+            "file": "Aaron_Lewis_with_Staind_in_2021.jpg",
+            "author": "Quintin Soloviev",
+            "license": "CC BY 4.0"
+        },
+        "linkin-park": {
+            "file": "Linkin_Park-Rock_im_Park_2014-_by_2eight_3SC0327.jpg",
+            "author": "Stefan Brending (2eight)",
+            "license": "CC BY-SA 3.0"
+        },
+        "green-day": {
+            "file": "GreenDayIOW230624_(307_of_367)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "foo-fighters": {
+            "file": "FoosDublin210819-6_(48620330261)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "muse": {
+            "file": "20180603_Nürnberg_Rock_im_Park_Muse_0382.jpg",
+            "author": "© Markus Felix | PushingPixels",
+            "license": "CC BY-SA 4.0"
+        },
+        "imagine-dragons": {
+            "file": "DanReynolds_2017-10-03_(cropped).jpg",
+            "author": "Davidwbaker",
+            "license": "CC BY-SA 4.0"
+        },
+        "panic-at-the-disco": {
+            "file": "Brendon_Urie_WWWY_2025_L_(cropped).jpg",
+            "author": "Popturtle",
+            "license": "CC BY 4.0"
+        },
+        "all-time-low": {
+            "file": "Alex_Gaskarth_2.jpg",
+            "author": "Monicasykes",
             "license": "CC BY-SA 3.0"
         }
     }
