@@ -31,7 +31,8 @@ class HotHundredPost(
         channel.post { locale ->
             listOfNotNull(
                 texts.text(locale, "hot-100", texts.date(locale, date)),
-                texts.text(locale, "number-one", describeLastWeek(locale, numberOne)) + "\n${numberOne.track?.toHtml()}",
+                texts.text(locale, "number-one", describeLastWeek(locale, numberOne)) +
+                    "\n${numberOne.track?.toHtml()}",
                 highestDebut?.let { texts.text(locale, "highest-debut", it.rank) + "\n${it.track?.toHtml()}" },
                 biggestJump?.let {
                     texts.text(locale, "biggest-jump", it.lastWeekRank, it.rank) + "\n${it.track?.toHtml()}"
