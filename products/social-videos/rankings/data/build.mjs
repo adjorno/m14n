@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { fading } from './fading.mjs';
 import { entries, tracks } from './load.mjs';
-import { artistName, artistsOf, mainArtistsOf, songTitle } from './names.mjs';
+import { artistName, artistsOf, isJoint, mainArtistsOf, songTitle } from './names.mjs';
 import { pace, shortLeads, slowClimbs, steady } from './pace.mjs';
 
 const PLACES = 10;
@@ -9,7 +9,9 @@ const SECONDS = 78;
 
 // Fewer weeks at number 1 let in more songs. A ranking of one genre will need a lower number.
 const HITS = { minimum: 5, seconds: 180, climb: 2.5 };
-const ERAS = { minimum: 5, seconds: 120 };
+
+// A week with a joint song counts as `joint` points: 1 is the same as a solo song, 0 leaves joint songs out
+const ERAS = { minimum: 5, seconds: 120, joint: 1 };
 const dates = [...new Set(entries.map((entry) => entry.date))];
 const byDate = Map.groupBy(entries, (entry) => entry.date);
 
@@ -106,7 +108,7 @@ for (const { track, rank } of entries) {
 }
 const eras = fading({
     idsOf: ({ track }) => mainArtistsOf(track).filter((id) => ownWeeksAtTop.get(id) >= ERAS.minimum),
-    pointsOf: (entry) => (inTop10(entry) ? 1 : 0),
+    pointsOf: (entry) => (inTop10(entry) ? (isJoint(entry.track) ? ERAS.joint : 1) : 0),
     calm: 1,
     digits: 2,
 }).map(({ id, ...item }) => ({
