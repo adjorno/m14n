@@ -1,0 +1,49 @@
+import React from 'react';
+import { Composition, registerRoot } from 'remotion';
+import artists from './data/artists.json';
+import songs from './data/songs.json';
+import { Landscape } from './Landscape';
+import { Portrait } from './Portrait';
+import { FPS, INTRO, SECONDS, stretch } from './timing';
+
+const VIDEOS = [
+    {
+        id: 'artists',
+        data: stretch(artists, SECONDS.landscape),
+        title: 'The biggest artists since 1958',
+        subtitle: 'Weeks in the top 10 of the Hot 100, all songs added up',
+        legend: 'Color: decade of the first top 10 hit',
+    },
+    {
+        id: 'artists-portrait',
+        portrait: true,
+        data: stretch(artists, SECONDS.portrait),
+        title: 'The biggest artists since 1958',
+        subtitle: 'Weeks in the top 10 of the Hot 100',
+    },
+    {
+        id: 'songs',
+        data: stretch(songs, 78),
+        title: 'The longest-running hits since 1958',
+        subtitle: 'Total weeks in the Hot 100',
+        legend: 'Color: decade the song first charted',
+    },
+];
+
+registerRoot(() =>
+    VIDEOS.map(({ id, portrait, ...props }) => {
+        const Video = portrait ? Portrait : Landscape;
+        const hold = portrait ? 3.33 : 5.5;
+        return (
+            <Composition
+                key={id}
+                id={id}
+                component={() => <Video {...props} />}
+                fps={FPS}
+                width={portrait ? 1080 : 1920}
+                height={portrait ? 1920 : 1080}
+                durationInFrames={Math.round((INTRO + props.data.at.at(-1) + hold) * FPS)}
+            />
+        );
+    }),
+);
