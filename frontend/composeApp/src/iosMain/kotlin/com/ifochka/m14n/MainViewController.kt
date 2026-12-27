@@ -5,6 +5,7 @@ import com.ifochka.auth.FirebaseAuthConfig
 import com.ifochka.auth.initFirebase
 import com.ifochka.m14n.di.appModule
 import org.koin.core.context.startKoin
+import org.koin.mp.KoinPlatformTools
 import platform.UIKit.UIViewController
 
 @Suppress("FunctionName")
@@ -19,6 +20,9 @@ fun MainViewController(): UIViewController {
             useEmulator = BuildKonfig.USE_FIREBASE_EMULATOR,
         ),
     )
-    runCatching { startKoin { modules(appModule) } }
+    // iOS can create the view controller again, but Koin may only be started once.
+    if (KoinPlatformTools.defaultContext().getOrNull() == null) {
+        startKoin { modules(appModule) }
+    }
     return ComposeUIViewController { App() }
 }

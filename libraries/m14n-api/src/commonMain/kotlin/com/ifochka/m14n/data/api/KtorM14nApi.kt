@@ -97,6 +97,5 @@ class KtorM14nApi(
     override suspend fun syncUser(): Result<Unit> =
         runCatching {
             httpClient.post("/v1/user/sync")
-            Unit
         }
 }

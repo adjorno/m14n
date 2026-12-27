@@ -25,8 +25,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ifochka.auth.AuthState
@@ -39,6 +38,7 @@ import com.ifochka.m14n.ui.chart.components.ChartTopBar
 import com.ifochka.m14n.ui.chart.components.ChartTrackList
 import com.ifochka.m14n.ui.chart.components.SkeletonChartTrackItem
 import com.ifochka.m14n.ui.shared.SkeletonBox
+import com.ifochka.m14n.ui.shared.plainTextClipEntry
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.minus
@@ -59,7 +59,7 @@ fun ChartScreen(
         DateUtils.getToday().minus(21, DateTimeUnit.DAY).toString()
     }
     val shareManager: ShareManager = koinInject()
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
 
@@ -140,8 +140,8 @@ fun ChartScreen(
                                 onTrackClick = onTrackClick,
                                 onTrackLongPress = { chartTrack ->
                                     buildShareText(chartTrack)?.let { text ->
-                                        clipboardManager.setText(AnnotatedString(text))
                                         coroutineScope.launch {
+                                            clipboard.setClipEntry(plainTextClipEntry(text))
                                             snackbarHostState.showSnackbar("Copied to clipboard")
                                         }
                                     }

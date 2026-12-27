@@ -24,6 +24,7 @@ class FirebaseAuthRepository(
     override fun start() {
         if (AuthConfig.current.useEmulator) {
             runCatching { Firebase.auth.useEmulator("localhost", 9099) }
+                .onFailure { if (LogFlags.AUTH) println("[Auth] Connecting to the emulator failed: $it") }
         }
         scope.launch {
             val currentUser = runCatching { Firebase.auth.currentUser }.getOrNull()

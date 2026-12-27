@@ -10,7 +10,7 @@ plugins {
 kotlin {
     jvmToolchain(21)
 
-    androidLibrary {
+    android {
         namespace = "com.ifochka.auth"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
     }
