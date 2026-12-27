@@ -1,3 +1,5 @@
+import { partsOf, weekAt } from '../src/timing.js';
+
 const SPREAD = 26;
 const FINALE_WEEKS = 1190;
 const BELL = Array.from({ length: 4 * SPREAD + 1 }, (_, i) => Math.exp(-(((i - 2 * SPREAD) / SPREAD) ** 2) / 2));
@@ -83,4 +85,22 @@ export const shortLeads = (items, weeks, seconds) => {
     const soft = soften(speeds, 12).with(0, 0);
     const total = soft.reduce((a, b) => a + b);
     return cumulative(soft.map((x) => (x * seconds) / total));
+};
+
+// Every part of the video lasts between `shortest` and `longest` seconds
+export const evenParts = (data, shortest, longest) => {
+    const weeks = data.at.length;
+    const found = partsOf(data);
+    const starts = found.map(({ from }) => Math.floor(weekAt(data.at, from)));
+    const parts = starts.map((from, i) => ({ from, to: starts[i + 1] ?? weeks - 1 }));
+    const secondsOf = (at, { from, to }) => at[to] - at[from];
+    const wanted = parts.map((part) => Math.min(longest, Math.max(shortest, secondsOf(data.at, part))));
+    let { at } = data;
+    for (let round = 0; round < 40; round++) {
+        const factors = Array(weeks).fill(1);
+        parts.forEach((part, i) => factors.fill(wanted[i] / secondsOf(at, part), part.from + 1, part.to + 1));
+        const soft = soften(factors, 10);
+        at = cumulative(at.map((second, week) => (week ? (second - at[week - 1]) * soft[week] : 0)));
+    }
+    return { at, parts: found.map(({ leader }, i) => [starts[i], data.items.indexOf(leader)]) };
 };

@@ -3,14 +3,14 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'rem
 import photos from './data/photos.json';
 import { Leader } from './Leader';
 import { COLOR, DECADE, fontFamily, numbers, shorten } from './theme';
-import { FPS, INTRO, leaderAt, rowsAt, weekAt } from './timing';
+import { FPS, INTRO, partAt, rowsAt, weekAt } from './timing';
 
 const LEFT = 60;
 const WIDTH = 760;
 const TOP = 340;
 const PHOTO = 280;
-// The apps show their caption and buttons here
-const COVERED = { bottom: 320, right: 180 };
+// The apps show their buttons on the right. Their caption covers about 320 pixels at the bottom, which is not kept free.
+const COVERED = { bottom: 70, right: 180 };
 const CHART = 1920 - TOP - COVERED.bottom - PHOTO - 30;
 
 const Row = ({ item, value, place, scale, places }) => {
@@ -77,41 +77,33 @@ const Row = ({ item, value, place, scale, places }) => {
     );
 };
 
-const Hit = ({ hit }) => (
-    <div style={{ borderLeft: `7px solid ${DECADE[hit.decade]}`, paddingLeft: 22 }}>
-        <div style={{ fontSize: 44, fontWeight: 800, lineHeight: '52px' }}>{shorten(hit.name, 44)}</div>
-        <div style={{ fontSize: 34, lineHeight: '46px' }}>{shorten(hit.artist, 32)}</div>
-        <div style={{ fontSize: 30, lineHeight: '42px', color: COLOR.dim }}>{hit.weeks} weeks at number 1</div>
-    </div>
-);
+const photoOf = (leader) => {
+    const file = leader && photos.artists[leader.artist ?? leader.name];
+    return photos.available.includes(file) && file;
+};
+
+const FADE = 1.5;
+
+// The new photo appears slowly on top of the old one
+const Photos = ({ part: { leader, before, since }, style }) => {
+    const progress = before ? Math.min(1, since / FADE) : 1;
+    const [photo, old] = [photoOf(leader), progress < 1 && photoOf(before)];
+    return (
+        <>
+            {old && <Img src={staticFile(`artists/${old}.jpg`)} style={{ ...style, opacity: photo ? 1 : 1 - progress }} />}
+            {photo && <Img src={staticFile(`artists/${photo}.jpg`)} style={{ ...style, opacity: progress }} />}
+        </>
+    );
+};
 
 export const Portrait = ({ data, title, subtitle, places = 10 }) => {
     const second = Math.max(0, useCurrentFrame() / FPS - INTRO);
     const rows = rowsAt(data, second, places);
-    const leader = leaderAt(data, second);
-    const file = photos.artists[leader.artist ?? leader.name];
-    const photo = photos.available.includes(file) && file;
+    const part = partAt(data, second);
     const scale = WIDTH / Math.max(10, ...rows.map((row) => row.value));
     const year = data.dates[Math.floor(weekAt(data.at, second))].slice(0, 4);
     return (
         <AbsoluteFill style={{ background: COLOR.background, fontFamily, color: COLOR.text }}>
-            {photo && (
-                <div style={{ position: 'absolute', bottom: 0, width: 1080, height: 700, overflow: 'hidden' }}>
-                    <Img
-                        src={staticFile(`artists/${photo}.jpg`)}
-                        style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            objectPosition: '50% 20%',
-                            filter: 'blur(40px)',
-                            opacity: 0.45,
-                            transform: 'scale(1.15)',
-                        }}
-                    />
-                    <AbsoluteFill style={{ background: `linear-gradient(${COLOR.background} 25%, transparent)` }} />
-                </div>
-            )}
             <div style={{ position: 'absolute', left: LEFT, top: 90, width: 620 }}>
                 <div
                     style={{
@@ -169,23 +161,21 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
                     justifyContent: 'flex-end',
                 }}
             >
-                {leader.top ? <Leader data={data} second={second} portrait /> : <Hit hit={leader} />}
+                {!data.items[0].top && <Leader data={data} second={second} />}
             </div>
-            {photo && (
-                <Img
-                    src={staticFile(`artists/${photo}.jpg`)}
-                    style={{
-                        position: 'absolute',
-                        right: COVERED.right,
-                        bottom: COVERED.bottom,
-                        width: PHOTO,
-                        height: PHOTO,
-                        borderRadius: 24,
-                        objectFit: 'cover',
-                        objectPosition: '50% 20%',
-                    }}
-                />
-            )}
+            <Photos
+                part={part}
+                style={{
+                    position: 'absolute',
+                    right: COVERED.right,
+                    bottom: COVERED.bottom,
+                    width: PHOTO,
+                    height: PHOTO,
+                    borderRadius: 24,
+                    objectFit: 'cover',
+                    objectPosition: '50% 20%',
+                }}
+            />
         </AbsoluteFill>
     );
 };

@@ -72,6 +72,7 @@
         "bryan-adams",
         "debby-boone",
         "diana-ross",
+        "domenico-modugno",
         "donna-summer",
         "drake",
         "ella-langley",
@@ -90,6 +91,7 @@
         "los-del-rio",
         "luis-fonsi",
         "madonna",
+        "mariah-carey",
         "mark-ronson",
         "meghan-trainor",
         "michael-jackson",
@@ -117,7 +119,9 @@
         "the-police",
         "tommy-edwards",
         "usher",
-        "whitney-houston"
+        "whitney-houston",
+        "johnny-horton",
+        "wings"
     ],
     "credits": {
         "kim-carnes": {
@@ -376,8 +380,8 @@
             "license": "CC BY-SA 4.0"
         },
         "domenico-modugno": {
-            "file": "Partitissima_modugno67.jpg",
-            "author": "Unknown authorUnknown author",
+            "file": "Domenico_Modugno_1958_newsreel_capture.jpg",
+            "author": "Universal Newsreel",
             "license": "Public domain"
         },
         "tommy-edwards": {
@@ -394,6 +398,21 @@
             "file": "The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg",
             "author": "Dezo Hoffmann, Distributed by Capitol Records",
             "license": "Public domain"
+        },
+        "mariah-carey": {
+            "file": "Mariah_Carey_1999.jpg",
+            "author": "John Mathew Smith & www.celebrity-photos.com",
+            "license": "CC BY-SA 2.0"
+        },
+        "johnny-horton": {
+            "file": "Johnny_Horton_-_Take_Me_Like_I_Am,_1959_ad.jpg",
+            "author": "Columbia Records",
+            "license": "Public domain"
+        },
+        "wings": {
+            "file": "Paul_McCartney_during_a_Wings_concert,_1976_(34_cropped).jpg",
+            "author": "Jim Summaria",
+            "license": "CC BY-SA 3.0"
         }
     }
 }

@@ -1,6 +1,6 @@
 export const FPS = 60;
 export const INTRO = 1.5;
-export const SECONDS = { artists: 112, 'artists-portrait': 54, songs: 78, 'hits-portrait': 180, 'eras-portrait': 120 };
+export const SECONDS = { artists: 112, 'artists-portrait': 54, songs: 78, 'hits-portrait': 240, 'eras-portrait': 132 };
 const SWAP = 17;
 
 const clamp = (value, max) => Math.max(0, Math.min(max, value));
@@ -64,3 +64,39 @@ export const leaderAt = (data, second) => {
 };
 
 export const stretch = (data, seconds) => ({ ...data, at: data.at.map((x) => (x * seconds) / data.at.at(-1)) });
+
+const partsByData = new WeakMap();
+
+// Everyone who leads long enough gets a part with an own photo and song. Short changes in between share one.
+export const partsOf = (data) => {
+    if (partsByData.has(data)) return partsByData.get(data);
+    if (data.parts) return data.parts.map(([week, item]) => ({ from: data.at[week], leader: data.items[item] }));
+    const shortest = data.shortest ?? 5;
+    const end = data.at.at(-1) + 3;
+    const leads = [];
+    for (let frame = 0; frame <= data.at.at(-1) * FPS; frame++) {
+        const leader = leaderAt(data, frame / FPS);
+        if (leads.at(-1)?.leader !== leader) leads.push({ leader, from: frame ? frame / FPS : -INTRO });
+    }
+    const groups = [];
+    leads.forEach(({ leader, from }, i) => {
+        const seconds = (leads[i + 1]?.from ?? end) - from;
+        const short = seconds < shortest;
+        if (!short || !groups.at(-1)?.short) groups.push({ short, from, seconds: 0, times: new Map() });
+        const group = groups.at(-1);
+        group.seconds += seconds;
+        group.times.set(leader, (group.times.get(leader) ?? 0) + seconds);
+    });
+    const parts = groups
+        .filter(({ seconds }, i) => !i || seconds >= shortest)
+        .map(({ from, times }) => ({ from, leader: [...times].reduce((a, b) => (b[1] > a[1] ? b : a))[0] }))
+        .filter(({ leader }, i, all) => leader !== all[i - 1]?.leader);
+    partsByData.set(data, parts);
+    return parts;
+};
+
+export const partAt = (data, second) => {
+    const parts = partsOf(data);
+    const index = parts.findLastIndex(({ from }) => from <= second);
+    return { leader: parts[index].leader, before: parts[index - 1]?.leader, since: second - parts[index].from };
+};
