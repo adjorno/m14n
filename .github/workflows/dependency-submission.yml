@@ -2,10 +2,15 @@ name: Send dependencies to GitHub
 
 on:
   push:
-    branches: [ "ci/dependency-submission" ]
+    branches: [ "main" ]
+    paths:
+      - "**/*.gradle.kts"
+      - "gradle/**"
+      - "gradle.properties"
+      - ".github/workflows/dependency-submission.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   dependency-submission:
@@ -23,4 +28,4 @@ jobs:
         uses: gradle/actions/dependency-submission@v6
         with:
           cache-provider: basic
-          dependency-graph: generate-and-upload
+          dependency-graph: generate-and-submit
