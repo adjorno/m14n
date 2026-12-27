@@ -1,0 +1,79 @@
+import fs from 'node:fs';
+import { entries, tracks } from './load.mjs';
+import { artistName, artistsOf, songTitle } from './names.mjs';
+import { pace, steady } from './pace.mjs';
+
+const PLACES = 10;
+const SECONDS = 78;
+const dates = [...new Set(entries.map((entry) => entry.date))];
+const byDate = Map.groupBy(entries, (entry) => entry.date);
+
+// Adds up the weeks of every artist or song. Whoever is ahead stays ahead on a tie.
+const count = (idsOf, included) => {
+    const totals = new Map();
+    const first = new Map();
+    const history = new Map();
+    const places = new Map();
+    let ranking = [];
+    dates.forEach((date, week) => {
+        const ids = byDate.get(date).filter(included).flatMap(idsOf);
+        for (const id of ids) {
+            if (!first.has(id)) first.set(id, date);
+            totals.set(id, (totals.get(id) ?? 0) + 1);
+            history.set(id, (history.get(id) ?? []).concat(week));
+        }
+        // Only artists and songs of this week can move up
+        ranking = [...new Set([...ranking, ...ids])].sort((a, b) => totals.get(b) - totals.get(a)).slice(0, PLACES + 1);
+        ranking.slice(0, PLACES).forEach((id, place) => {
+            if (!places.has(id)) places.set(id, Array(dates.length).fill(PLACES));
+            places.get(id)[week] = place;
+        });
+    });
+    return [...places].map(([id, r]) => ({
+        id,
+        r,
+        v: weekly(history.get(id)),
+        decade: Math.floor(first.get(id).slice(0, 4) / 10) * 10,
+    }));
+};
+
+const weekly = (weeks) => {
+    const values = Array(dates.length).fill(0);
+    for (const week of weeks) values[week] += 1;
+    let sum = 0;
+    return values.map((value) => (sum += value));
+};
+
+// The three songs with the most weeks so far, stored whenever they change
+const topSongs = (artist, included) => {
+    const weeks = new Map();
+    const changes = [];
+    dates.forEach((date, week) => {
+        const songs = byDate.get(date).filter((entry) => included(entry) && artistsOf(entry.track).includes(artist));
+        if (!songs.length) return;
+        for (const { track } of songs) weeks.set(track, (weeks.get(track) ?? 0) + 1);
+        const top = [...weeks].sort((a, b) => b[1] - a[1]).slice(0, 3);
+        changes.push([week, top.map(([track, total]) => [songTitle(track), total])]);
+    });
+    return changes.filter(([, top], i) => JSON.stringify(top) !== JSON.stringify(changes[i - 1]?.[1]));
+};
+
+const save = (file, items, at) => fs.writeFileSync(`src/data/${file}.json`, JSON.stringify({ dates, at, items }));
+
+const inTop10 = (entry) => entry.rank <= 10;
+const artists = count((entry) => artistsOf(entry.track), inTop10).map(({ id, ...item }) => ({
+    name: artistName(id),
+    ...item,
+    top: item.r.some((place) => place < 5) ? topSongs(id, inTop10) : [],
+}));
+save('artists', artists, pace(artists, dates.length, SECONDS));
+
+const songs = count(
+    (entry) => [entry.track],
+    () => true,
+).map(({ id, ...item }) => ({
+    name: songTitle(id),
+    artist: artistName(tracks.get(id).artist),
+    ...item,
+}));
+save('songs', songs, steady(dates.length, SECONDS));

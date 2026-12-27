@@ -1,0 +1,57 @@
+export const FPS = 60;
+export const INTRO = 1.5;
+export const SECONDS = { landscape: 112, portrait: 54 };
+const SWAP = 17;
+
+const clamp = (value, max) => Math.max(0, Math.min(max, value));
+
+export const valueAt = (list, week) => {
+    const before = clamp(Math.floor(week), list.length - 1);
+    const after = clamp(before + 1, list.length - 1);
+    return list[before] + (list[after] - list[before]) * (week - before);
+};
+
+// `at` holds the second at which each week is reached
+export const weekAt = (at, second) => {
+    if (second <= 0) return 0;
+    if (second >= at.at(-1)) return at.length - 1;
+    let low = 0;
+    let high = at.length - 1;
+    while (high - low > 1) {
+        const middle = (low + high) >> 1;
+        if (at[middle] <= second) low = middle;
+        else high = middle;
+    }
+    return low + (second - at[low]) / (at[high] - at[low]);
+};
+
+// Spreads every change of places over about half a second
+export const placeAt = (places, at, second) => {
+    let sum = 0;
+    let total = 0;
+    for (let i = -SWAP; i <= SWAP; i++) {
+        const weight = 1 + Math.cos((Math.PI * i) / (SWAP + 1));
+        sum += weight * valueAt(places, weekAt(at, second + i / FPS));
+        total += weight;
+    }
+    return sum / total;
+};
+
+export const rowsAt = (data, second) =>
+    data.items
+        .map((item) => ({
+            item,
+            value: valueAt(item.v, weekAt(data.at, second)),
+            place: placeAt(item.r, data.at, second),
+        }))
+        .filter((row) => row.place < 9.98 && row.value > 0);
+
+// The artist in the top row of the picture, so the songs change together with the bars
+export const leaderAt = (data, second) => {
+    const week = Math.floor(weekAt(data.at, second));
+    const candidates = data.items.filter((item) => item.r[week] <= 4);
+    const places = candidates.map((item) => placeAt(item.r, data.at, second));
+    return candidates[places.indexOf(Math.min(...places))];
+};
+
+export const stretch = (data, seconds) => ({ ...data, at: data.at.map((x) => (x * seconds) / data.at.at(-1)) });
