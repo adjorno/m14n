@@ -21,5 +21,6 @@ export const greatestHits = ({ minimum, seconds, climb, lead, shortest, longest 
     const shown = dates.slice(start);
     const pace = slowClimbs(items, shown.length, seconds, climb);
     const { at, parts } = evenParts({ items, at: pace, shortest: lead }, shortest, longest);
-    return { label: `At least ${minimum} weeks at number 1`, swap: 54, parts, dates: shown, at, items };
+    const label = minimum > 1 ? `At least ${minimum} weeks at number 1` : 'Only number 1 hits';
+    return { label, swap: 54, parts, dates: shown, at, items };
 };

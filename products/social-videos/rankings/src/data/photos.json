@@ -80,7 +80,13 @@
         "Muse": "muse",
         "Imagine Dragons": "imagine-dragons",
         "Panic! At The Disco": "panic-at-the-disco",
-        "All Time Low Featuring blackbear": "all-time-low"
+        "All Time Low Featuring blackbear": "all-time-low",
+        "Siouxsie & The Banshees": "siouxsie-the-banshees",
+        "The Cure": "the-cure",
+        "Peter Murphy": "peter-murphy",
+        "New Order": "new-order",
+        "Sugar Ray": "sugar-ray",
+        "Cold War Kids": "cold-war-kids"
     },
     "available": [
         "all-4-one",
@@ -159,7 +165,13 @@
         "muse",
         "imagine-dragons",
         "panic-at-the-disco",
-        "all-time-low"
+        "all-time-low",
+        "siouxsie-the-banshees",
+        "the-cure",
+        "peter-murphy",
+        "new-order",
+        "sugar-ray",
+        "cold-war-kids"
     ],
     "credits": {
         "kim-carnes": {
@@ -546,6 +558,36 @@
             "file": "Alex_Gaskarth_2.jpg",
             "author": "Monicasykes",
             "license": "CC BY-SA 3.0"
+        },
+        "siouxsie-the-banshees": {
+            "file": "Sioux-edinburgh80.jpg",
+            "author": "Original uploader was Mantaray100 at en.wikipedia",
+            "license": "Public domain"
+        },
+        "the-cure": {
+            "file": "Robert_Smith_(musician)_crop.jpg",
+            "author": "Bill Ebbesen",
+            "license": "CC BY-SA 3.0"
+        },
+        "peter-murphy": {
+            "file": "Peter_Murphy_(9296569711)_crop.jpg",
+            "author": "saul torres",
+            "license": "CC BY-SA 2.0"
+        },
+        "new-order": {
+            "file": "New_Order_-_Fête_de_l'Humanité_2012_-_013.jpg",
+            "author": "Thesupermat",
+            "license": "CC BY-SA 3.0"
+        },
+        "sugar-ray": {
+            "file": "Sugar_Ray_at_W.P.T._Hill_Field_-_2024_-_001.jpg",
+            "author": "Sgt. Andrew Skiver",
+            "license": "Public domain"
+        },
+        "cold-war-kids": {
+            "file": "Cold_War_Kids_(March,_2016).jpg",
+            "author": "Bruce Baker",
+            "license": "CC BY 2.0"
         }
     }
 }

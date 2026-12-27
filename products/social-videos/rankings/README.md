@@ -7,7 +7,7 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 | `artists` | 1920 x 1080 | 2 min | YouTube |
 | `artists-portrait` | 1080 x 1920 | 59 s | TikTok, YouTube Shorts, Instagram |
 | `hits-portrait` | 1080 x 1920 | 4 min | The greatest number 1 hits |
-| `alternative-portrait` | 1080 x 1920 | 2.5 min | The greatest alternative hits |
+| `alternative-portrait` | 1080 x 1920 | 3 min | The greatest alternative hits |
 | `eras-portrait` | 1080 x 1920 | 2 min | The biggest artist of every era |
 | `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
 
@@ -98,7 +98,7 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 **Greatest hits**
 - A sum that only grows makes a dull video for songs, because the bars freeze as soon as a song leaves the chart. So the score loses 1% a month without new points. 5% changed number 1 more than twice a second.
 - The points are 100 divided by the place. With 101 minus the place, and also with its square, songs led that were never number 1 but stayed for a long time.
-- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`. The alternative chart needs 8, because songs stay at number 1 much longer there. With 5 weeks, 32 songs lead instead of 25.
+- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`. In the alternative video, every number 1 takes part. With at least 8 weeks, the first 2 years had no contenders.
 - The video runs slower while a future number 1 climbs. Spreading the points over two years was calm too, but songs led a year too late.
 
 **Artist of every era**
