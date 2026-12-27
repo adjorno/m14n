@@ -122,11 +122,12 @@ Only names, never values.
 ## iOS and the Updates of December 2026
 Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gradle 9.5.1, Android Gradle plugin 9.3.3.
 
-- iOS was considered only by reading the release notes. **The iOS app has not been built or started since these updates**, because all of them were made on Windows. CI does not build it either. (C)
+- The iOS app builds with Xcode 27.3. It was started on a simulator with iOS 27.3: Home, Best, History, Search and copying a song work. Signing in was not tested. (C)
+- The checks of a pull request do not build the iOS app. `ios-weekly.yml` does it on `main` every Monday, or by hand. (C)
+- The plan for TestFlight is in #342. App icon, privacy manifest, the setup at Apple and the secrets are still missing. (C)
 - Kotlin now needs iOS 15 or later. The app already needs 16. (C)
 - Compose no longer supports simulators on Intel Macs. The project has no target for them. (C)
-- The CocoaPods plugin of Kotlin is deprecated but still works. The project uses it. (C)
-- Whether the app still builds with the installed Xcode and pods is open. (U)
+- The CocoaPods plugin of Kotlin is deprecated but still works. The project uses it. Firebase and Google Sign-In get no new versions there, so it will be replaced (#341). (C)
 - The Android app was built, but not tested on a device. Signing in was tested only on the web, up to the Google and Apple windows. (C)
 
 ## Machines
@@ -143,6 +144,7 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 ## Known Problems
 - The API answers with errors for a few seconds during every deployment (#270). Not important before there are users. (C)
 - After a deployment, browsers can show the old web app for a while (#252). Not important before there are users. (C)
+- On iOS, History crashes if the app has a local database from before #285, because `journal_id` was removed without a migration. (C)
 - Grafana has no alert yet. Nobody is told when the backend fails or charts stop arriving (#202, #268). (C)
 - The song "Levitating" is shown with the artists of a remix (#337). (C)
 - The API cannot answer who the biggest artists of a period were (#332). (C)
