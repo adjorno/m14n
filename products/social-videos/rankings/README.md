@@ -39,8 +39,11 @@ The API cannot deliver these numbers yet (#332).
 npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.mp4
 ```
 
-- Name each file after the artist, for example `music/The Beatles.m4a`, or after the song for the video `songs`, for example `music/The Twist.m4a`. The script prints who is missing.
-- It starts at the loudest part, which is usually the chorus, and makes all songs equally loud.
+- `songs.json` holds the chosen song for each artist, the second where it starts, and why. Change the choice there.
+- Name each file `Artist - Song`, for example `music/The Beatles - Hey Jude.mp3`. The script prints what is missing.
+- Nothing is chosen for the video `songs` yet.
+- Start at a line people know, not at the beginning. The loudest part of a song was not a good choice.
+- Songs overlap for a second, so there is no gap, and are made equally loud. A song that comes back continues where it stopped.
 - **Only for watching it yourself, with songs you own.** Never publish such a video and never commit a song. Files with copy protection do not work.
 
 ## What we learned
