@@ -37,12 +37,12 @@ export const placeAt = (places, at, second, swap = SWAP) => {
     return sum / total;
 };
 
-export const rowsAt = (data, second) => {
+export const rowsAt = (data, second, places = 10) => {
     const swap = data.swap ?? SWAP;
     const from = Math.floor(weekAt(data.at, second - (swap + 1) / FPS));
     const to = Math.ceil(weekAt(data.at, second + (swap + 1) / FPS));
     const isShown = ({ r }) => {
-        for (let week = from; week <= to; week++) if (r[week] < 10) return true;
+        for (let week = from; week <= to; week++) if (r[week] < places) return true;
         return false;
     };
     return data.items
@@ -52,7 +52,7 @@ export const rowsAt = (data, second) => {
             value: valueAt(item.v, weekAt(data.at, second)),
             place: placeAt(item.r, data.at, second, swap),
         }))
-        .filter((row) => row.place < 9.98 && row.value > 0);
+        .filter((row) => row.place < places - 0.02 && row.value > 0);
 };
 
 // The artist in the top row of the picture, so the songs change together with the bars

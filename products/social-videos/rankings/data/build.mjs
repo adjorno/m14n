@@ -95,7 +95,12 @@ const hits = fading({
     pointsOf: ({ track, rank }) => (weeksAtTop.get(track)?.length >= HITS.minimum && rank <= 100 ? 100 / rank : 0),
     calm: 2,
     digits: 0,
-}).map(({ id, ...item }) => ({ name: songTitle(id), artist: artistName(tracks.get(id).artist), ...item }));
+}).map(({ id, ...item }) => ({
+    name: songTitle(id),
+    artist: artistName(tracks.get(id).artist),
+    weeks: weeksAtTop.get(id).length,
+    ...item,
+}));
 save('hits', hits, slowClimbs(hits, dates.length, HITS.seconds, HITS.climb), {
     label: `At least ${HITS.minimum} weeks at number 1`,
     swap: 54,

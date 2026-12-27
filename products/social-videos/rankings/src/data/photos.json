@@ -1,0 +1,399 @@
+{
+    "artists": {
+        "All-4-One": "all-4-one",
+        "Bee Gees": "bee-gees",
+        "Bobby Darin": "bobby-darin",
+        "Boyz II Men": "boyz-ii-men",
+        "Bryan Adams": "bryan-adams",
+        "Daryl Hall & John Oates": "hall-oates",
+        "Debby Boone": "debby-boone",
+        "Diana Ross & Lionel Richie": "diana-ross",
+        "Domenico Modugno": "domenico-modugno",
+        "Donna Summer": "donna-summer",
+        "Drake": "drake",
+        "Ella Langley": "ella-langley",
+        "Elton John": "elton-john",
+        "Elvis Presley": "elvis-presley",
+        "Flo Rida Featuring T-Pain": "flo-rida",
+        "Gilbert O'Sullivan": "gilbert-o-sullivan",
+        "Gotye Featuring Kimbra": "gotye",
+        "Harry Styles": "harry-styles",
+        "Janet Jackson": "janet-jackson",
+        "Johnny Horton": "johnny-horton",
+        "Justin Bieber": "justin-bieber",
+        "Kim Carnes": "kim-carnes",
+        "Kris Kross": "kris-kross",
+        "Lil Nas X Featuring Billy Ray Cyrus": "lil-nas-x",
+        "Lionel Richie": "lionel-richie",
+        "Los Del Rio": "los-del-rio",
+        "Luis Fonsi & Daddy Yankee Featuring Justin Bieber": "luis-fonsi",
+        "Madonna": "madonna",
+        "Mariah Carey": "mariah-carey",
+        "Mariah Carey & Boyz II Men": "mariah-carey",
+        "Mark Ronson Featuring Bruno Mars": "mark-ronson",
+        "Meghan Trainor": "meghan-trainor",
+        "Michael Jackson": "michael-jackson",
+        "Morgan Wallen": "morgan-wallen",
+        "Nelly Featuring Kelly Rowland": "nelly",
+        "Olivia Newton-John": "olivia-newton-john",
+        "OutKast": "outkast",
+        "Paula Abdul": "paula-abdul",
+        "Pharrell Williams": "pharrell-williams",
+        "Post Malone": "post-malone",
+        "Ricky Nelson": "ricky-nelson",
+        "Rihanna": "rihanna",
+        "Rihanna Featuring Calvin Harris": "rihanna",
+        "Roberta Flack": "roberta-flack",
+        "Robin Thicke Featuring T.I. + Pharrell": "robin-thicke",
+        "Rod Stewart": "rod-stewart",
+        "Santana Featuring Rob Thomas": "santana",
+        "Shaboozey": "shaboozey",
+        "Stevie Wonder": "stevie-wonder",
+        "Taylor Swift": "taylor-swift",
+        "The Beatles": "the-beatles",
+        "The Black Eyed Peas": "black-eyed-peas",
+        "The Chainsmokers Featuring Halsey": "the-chainsmokers",
+        "The Everly Brothers": "the-everly-brothers",
+        "The Kid LAROI & Justin Bieber": "the-kid-laroi",
+        "The Monkees": "the-monkees",
+        "The Police": "the-police",
+        "Tommy Edwards": "tommy-edwards",
+        "Usher": "usher",
+        "Usher Featuring Lil Jon & Ludacris": "usher",
+        "Whitney Houston": "whitney-houston",
+        "Wings": "wings"
+    },
+    "available": [
+        "all-4-one",
+        "bee-gees",
+        "black-eyed-peas",
+        "bobby-darin",
+        "boyz-ii-men",
+        "bryan-adams",
+        "debby-boone",
+        "diana-ross",
+        "donna-summer",
+        "drake",
+        "ella-langley",
+        "elton-john",
+        "elvis-presley",
+        "flo-rida",
+        "gilbert-o-sullivan",
+        "gotye",
+        "hall-oates",
+        "harry-styles",
+        "janet-jackson",
+        "justin-bieber",
+        "kim-carnes",
+        "lil-nas-x",
+        "lionel-richie",
+        "los-del-rio",
+        "luis-fonsi",
+        "madonna",
+        "mark-ronson",
+        "meghan-trainor",
+        "michael-jackson",
+        "morgan-wallen",
+        "nelly",
+        "olivia-newton-john",
+        "outkast",
+        "paula-abdul",
+        "pharrell-williams",
+        "post-malone",
+        "ricky-nelson",
+        "rihanna",
+        "roberta-flack",
+        "robin-thicke",
+        "rod-stewart",
+        "santana",
+        "shaboozey",
+        "stevie-wonder",
+        "taylor-swift",
+        "the-beatles",
+        "the-chainsmokers",
+        "the-everly-brothers",
+        "the-kid-laroi",
+        "the-monkees",
+        "the-police",
+        "tommy-edwards",
+        "usher",
+        "whitney-houston"
+    ],
+    "credits": {
+        "kim-carnes": {
+            "file": "Kim_Carnes_1981_press_photo.jpg",
+            "author": "EMI",
+            "license": "Public domain"
+        },
+        "diana-ross": {
+            "file": "DRossLongleat010722_(9_of_43)_(52189231585)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "olivia-newton-john": {
+            "file": "Olivia_Newton_John_(6707495311)_(cropped_to_look_large).jpg",
+            "author": "Eva Rinaldi",
+            "license": "CC BY-SA 2.0"
+        },
+        "the-police": {
+            "file": "The_Police_\"Reggatta_de_Blanc\"_(1979_A&M_publicity_photo).jpg",
+            "author": "A&M Records",
+            "license": "Public domain"
+        },
+        "elvis-presley": {
+            "file": "Elvis_Presley_promoting_Jailhouse_Rock.jpg",
+            "author": "Metro-Goldwyn-Mayer",
+            "license": "Public domain"
+        },
+        "the-monkees": {
+            "file": "The_Monkees_1966.JPG",
+            "author": "NBC Television. The photo was also used to answer fan mail during the height of their popu",
+            "license": "Public domain"
+        },
+        "roberta-flack": {
+            "file": "Roberta_Flack_1976.jpg",
+            "author": "Atlantic Records",
+            "license": "Public domain"
+        },
+        "gilbert-o-sullivan": {
+            "file": "Gilbert_O'Sullivan_-_TopPop_1974_1.png",
+            "author": "AVRO",
+            "license": "CC BY-SA 3.0 nl"
+        },
+        "rod-stewart": {
+            "file": "Rod_Stewart_at_Coca-Cola_Amphitheater,_Birmingham,_Alabama_2025.jpg",
+            "author": "Michael Cohn Photo",
+            "license": "CC BY-SA 4.0"
+        },
+        "debby-boone": {
+            "file": "Debby_Boone_1997.jpg",
+            "author": "John Mathew Smith &amp; www.celebrity-photos.com",
+            "license": "CC BY-SA 2.0"
+        },
+        "paula-abdul": {
+            "file": "Paula_Abdul_Photo_Op_GalaxyCon_Raleigh_2023.jpg",
+            "author": "Super Festivals from Ft. Lauderdale, USA",
+            "license": "CC BY 2.0"
+        },
+        "bryan-adams": {
+            "file": "BryAdamsMargate130624_(39_of_43)_(53789411882)_Cropped.jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "michael-jackson": {
+            "file": "Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg",
+            "author": "Matthew Rolston; Distributed by Epic Records",
+            "license": "Public domain"
+        },
+        "boyz-ii-men": {
+            "file": "Boyz_II_Men_-_Walmart_(1).jpg",
+            "author": "Lunchbox LP from Culver City, CA, USA",
+            "license": "CC BY 2.0"
+        },
+        "whitney-houston": {
+            "file": "Whitney_Houston_(cropped3).JPEG",
+            "author": "PH2 Mark Kettenhofen",
+            "license": "Public domain"
+        },
+        "all-4-one": {
+            "file": "All-4-One_in_Bangkok.jpg",
+            "author": "Sry85",
+            "license": "CC BY-SA 4.0"
+        },
+        "los-del-rio": {
+            "file": "Los_del_Río.jpg",
+            "author": "Paconi",
+            "license": "CC BY 3.0"
+        },
+        "elton-john": {
+            "file": "EltonDocBFILFF101024_(4_of_17)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "santana": {
+            "file": "Santana_(1971).png",
+            "author": "Columbia Records",
+            "license": "Public domain"
+        },
+        "nelly": {
+            "file": "Iverson_Nelly_2_(cropped)_(2)_(3x4).jpg",
+            "author": "reeb0k2008",
+            "license": "CC BY 2.0"
+        },
+        "usher": {
+            "file": "Usher_Milan_2026.jpg",
+            "author": "US Embassy Italy",
+            "license": "Public domain"
+        },
+        "flo-rida": {
+            "file": "Flo_Rida_(55415823772)_(cropped).jpg",
+            "author": "Gage Skidmore from Peoria, AZ, United States of America",
+            "license": "CC BY-SA 4.0"
+        },
+        "black-eyed-peas": {
+            "file": "Les_Black_Eyed_Peas_en_concert_au_VIP_Room_Paris_3_(cropped).jpg",
+            "author": "nicolas genin from Paris, France",
+            "license": "CC BY-SA 2.0"
+        },
+        "rihanna": {
+            "file": "Rihanna_Fenty_2018.png",
+            "author": "SIGMA",
+            "license": "CC BY 3.0"
+        },
+        "gotye": {
+            "file": "Gotye_(7751177112)_(cropped).jpg",
+            "author": "Eva Rinaldi",
+            "license": "CC BY-SA 2.0"
+        },
+        "robin-thicke": {
+            "file": "Robin_Thicke_September_2024.png",
+            "author": "HOTSPOTATL",
+            "license": "CC BY 3.0"
+        },
+        "pharrell-williams": {
+            "file": "Pharrell_Williams_2024_(54133384149).jpg",
+            "author": "Web Summit/Ramsey Cardy/Sportsfile",
+            "license": "CC BY 2.0"
+        },
+        "mark-ronson": {
+            "file": "TaylorHawkTributeWemb030922_(117_of_281)_(52333465977)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "the-chainsmokers": {
+            "file": "The_Chainsmokers_2024_(cropped)_3.jpg",
+            "author": "TechCrunch",
+            "license": "CC BY 2.0"
+        },
+        "luis-fonsi": {
+            "file": "Luis_Fonsi_2015_(cropped).JPG",
+            "author": "Nicolas Lacoste. Daniela Girón. Luis Fonsi. 💍💋👩‍❤️‍💋‍👨🥰",
+            "license": "CC BY-SA 4.0"
+        },
+        "lil-nas-x": {
+            "file": "Lil_Nas_X_Talks_About_Gaining_His_Father's_Acceptance,_Growing_Up_in_Atlanta,_&_FINDING_HIMSELF_7-32_screenshot_(headshot).jpg",
+            "author": "HOTSPOTATL",
+            "license": "CC BY 3.0"
+        },
+        "the-kid-laroi": {
+            "file": "LEAD_PRESS_PC_ADAMKARGENIAN_(cropped).tif",
+            "author": "Sony Music Entertainment",
+            "license": "CC BY 4.0"
+        },
+        "harry-styles": {
+            "file": "HarryStylesWembley170623_(65_of_93)_(52982678051)_(cropped_2).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "morgan-wallen": {
+            "file": "Morgan_Wallen_performing_at_Bank_of_America_Stadium.png",
+            "author": "the CwE",
+            "license": "CC BY 3.0"
+        },
+        "shaboozey": {
+            "file": "Shaboozey_at_San_Diego_Comic_Con_2026.jpg",
+            "author": "Kevin Paul",
+            "license": "CC BY 4.0"
+        },
+        "ella-langley": {
+            "file": "Ella_Langley_2026_(cropped).jpg",
+            "author": "Rick Munroe",
+            "license": "CC BY-SA 4.0"
+        },
+        "the-everly-brothers": {
+            "file": "The_Everly_Brothers_Publicity_Photo,_1965.jpg",
+            "author": "Edward Roth",
+            "license": "Public domain"
+        },
+        "bee-gees": {
+            "file": "Bee_Gees_1977.JPG",
+            "author": "NBC Television",
+            "license": "Public domain"
+        },
+        "stevie-wonder": {
+            "file": "SWonderBSTHyde060719-72_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "hall-oates": {
+            "file": "Daryl_Hall_and_John_Oates_\"Voices\"_(1980_RCA_press_photo).jpg",
+            "author": "Distributed by RCA Records",
+            "license": "Public domain"
+        },
+        "donna-summer": {
+            "file": "Donna_Summer_in_1982.jpg",
+            "author": "Harry Langdon.",
+            "license": "Public domain"
+        },
+        "lionel-richie": {
+            "file": "Lionel_Richie_2022_(51930307118)_(cropped).jpg",
+            "author": "Shawn Miller/Library of Congress",
+            "license": "CC0"
+        },
+        "madonna": {
+            "file": "MadonnaO2171023_(97_of_133)_(53269593787)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "janet-jackson": {
+            "file": "JanetJacksonUnbreakableTourSanFran2015_(cropped).jpg",
+            "author": "Rich Esteban",
+            "license": "CC BY-SA 4.0"
+        },
+        "post-malone": {
+            "file": "Post_Malone_July_2021_(cropped).jpg",
+            "author": "Chrisallmeid",
+            "license": "CC BY-SA 4.0"
+        },
+        "justin-bieber": {
+            "file": "P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_(cropped_2).jpg",
+            "author": "Daniel Torok",
+            "license": "Public domain"
+        },
+        "taylor-swift": {
+            "file": "Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png",
+            "author": "iHeartRadioCA",
+            "license": "CC BY 3.0"
+        },
+        "ricky-nelson": {
+            "file": "Decca_Records_Rick_Nelson_1966.jpg",
+            "author": "Decca Records",
+            "license": "Public domain"
+        },
+        "drake": {
+            "file": "Drake_at_The_Carter_Effect_2017_(36818935200)_(cropped).jpg",
+            "author": "GabboT",
+            "license": "CC BY-SA 2.0"
+        },
+        "outkast": {
+            "file": "2014227235242_2014-08-15_Rock'n'Heim_-_Sven_-_5D_MK_II_-_250_-_IMG_0063_mod.jpg",
+            "author": "Sven Mandel",
+            "license": "CC BY-SA 3.0"
+        },
+        "meghan-trainor": {
+            "file": "Meghan_Trainor_in_2024_(cropped).jpg",
+            "author": "Macy",
+            "license": "CC BY-SA 4.0"
+        },
+        "domenico-modugno": {
+            "file": "Partitissima_modugno67.jpg",
+            "author": "Unknown authorUnknown author",
+            "license": "Public domain"
+        },
+        "tommy-edwards": {
+            "file": "Tommy_Edwards.jpg",
+            "author": "MGM Records",
+            "license": "Public domain"
+        },
+        "bobby-darin": {
+            "file": "Bobby_Darin_1959.JPG",
+            "author": "General Artists Corporation (management)/photographer: \"Bruno of Hollywood\"",
+            "license": "Public domain"
+        },
+        "the-beatles": {
+            "file": "The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg",
+            "author": "Dezo Hoffmann, Distributed by Capitol Records",
+            "license": "Public domain"
+        }
+    }
+}
