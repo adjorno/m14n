@@ -6,7 +6,9 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 |---|---|---|---|
 | `artists` | 1920 x 1080 | 2 min | YouTube |
 | `artists-portrait` | 1080 x 1920 | 59 s | TikTok, YouTube Shorts, Instagram |
-| `songs` | 1920 x 1080 | 85 s | First draft, without the improvements below |
+| `hits-portrait` | 1080 x 1920 | 3 min | The greatest number 1 hits |
+| `eras-portrait` | 1080 x 1920 | 2 min | The biggest artist of every era |
+| `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
 
 ## Make a video
 
@@ -20,6 +22,8 @@ npm run render -- artists-portrait out/test.png 40
 ```
 
 - The last line makes one picture at second 40. Always check a few pictures first, because a whole video takes 5 to 12 minutes.
+- For a quick draft, set `DRAFT=1` and `CRF=26`. It has half of the frames, is smaller, and fits the upload limits for phones.
+- `WORKERS` sets how many pictures are drawn at the same time. The default is 4.
 - The first start downloads a browser. To use an installed Chrome instead, set `CHROME_PATH`.
 - Tested on Windows only. macOS should work, but nobody has tried it yet.
 
@@ -64,6 +68,16 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 - An artist gets the weeks of all songs, also of collaborations. This needs the links between artists.
 - The Jordanaires are left out, because they sang on the songs of Elvis Presley and would stand next to him.
 - Four collaborations without a link in the database are corrected in `data/names.mjs`.
+
+**Greatest hits**
+- A sum that only grows makes a dull video for songs, because the bars freeze as soon as a song leaves the chart. So the score loses 1% a month without new points. 5% changed number 1 more than twice a second.
+- The points are 100 divided by the place. With 101 minus the place, and also with its square, songs led that were never number 1 but stayed for a long time.
+- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`. A ranking of one genre will need a lower one.
+- The video runs slower while a future number 1 climbs. Spreading the points over two years was calm too, but songs led a year too late.
+
+**Artist of every era**
+- One point for every week of a song in the top 10, with the same loss of 1% a month. Without it, the Beatles lead for 38 years.
+- Collaborations count in full for everyone. That is why Taylor Swift, who mostly sings alone, only leads in 2026. This stays, because it is a good topic for comments.
 
 **Topics**
 - A short period such as "The biggest artists of the 90s" probably fits a short video better. Since 1958, the Beatles lead for a quarter of the time.

@@ -1,12 +1,28 @@
 import React from 'react';
 import { Composition, registerRoot } from 'remotion';
 import artists from './data/artists.json';
+import eras from './data/eras.json';
+import hits from './data/hits.json';
 import songs from './data/songs.json';
 import { Landscape } from './Landscape';
 import { Portrait } from './Portrait';
 import { FPS, INTRO, SECONDS, stretch } from './timing';
 
 const VIDEOS = [
+    {
+        id: 'eras-portrait',
+        portrait: true,
+        data: stretch(eras, SECONDS['eras-portrait']),
+        title: 'The biggest artist of every era',
+        subtitle: 'Weeks in the top 10, fading over time',
+    },
+    {
+        id: 'hits-portrait',
+        portrait: true,
+        data: stretch(hits, SECONDS['hits-portrait']),
+        title: 'The greatest number 1 hits since 1958',
+        subtitle: hits.label,
+    },
     {
         id: 'artists',
         data: stretch(artists, SECONDS.artists),

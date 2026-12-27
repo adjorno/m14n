@@ -1,10 +1,14 @@
 import fs from 'node:fs';
+import { fading } from './fading.mjs';
 import { entries, tracks } from './load.mjs';
 import { artistName, artistsOf, songTitle } from './names.mjs';
-import { pace, steady } from './pace.mjs';
+import { pace, shortLeads, slowClimbs, steady } from './pace.mjs';
 
 const PLACES = 10;
 const SECONDS = 78;
+
+// Fewer weeks at number 1 let in more songs. A ranking of one genre will need a lower number.
+const HITS = { minimum: 5, seconds: 180, climb: 2.5 };
 const dates = [...new Set(entries.map((entry) => entry.date))];
 const byDate = Map.groupBy(entries, (entry) => entry.date);
 
@@ -58,7 +62,8 @@ const topSongs = (artist, included) => {
     return changes.filter(([, top], i) => JSON.stringify(top) !== JSON.stringify(changes[i - 1]?.[1]));
 };
 
-const save = (file, items, at) => fs.writeFileSync(`src/data/${file}.json`, JSON.stringify({ dates, at, items }));
+const save = (file, items, at, extra) =>
+    fs.writeFileSync(`src/data/${file}.json`, JSON.stringify({ ...extra, dates, at, items }));
 
 const inTop10 = (entry) => entry.rank <= 10;
 const artists = count((entry) => artistsOf(entry.track), inTop10).map(({ id, ...item }) => ({
@@ -77,3 +82,30 @@ const songs = count(
     ...item,
 }));
 save('songs', songs, steady(dates.length, SECONDS));
+
+const weeksAtTop = Map.groupBy(
+    entries.filter(({ rank }) => rank === 1),
+    ({ track }) => track,
+);
+const hits = fading({
+    idsOf: ({ track }) => [track],
+    pointsOf: ({ track, rank }) => (weeksAtTop.get(track)?.length >= HITS.minimum && rank <= 100 ? 100 / rank : 0),
+    calm: 2,
+    digits: 0,
+}).map(({ id, ...item }) => ({ name: songTitle(id), artist: artistName(tracks.get(id).artist), ...item }));
+save('hits', hits, slowClimbs(hits, dates.length, HITS.seconds, HITS.climb), {
+    label: `At least ${HITS.minimum} weeks at number 1`,
+    swap: 54,
+});
+
+const eras = fading({
+    idsOf: ({ track }) => artistsOf(track),
+    pointsOf: (entry) => (inTop10(entry) ? 1 : 0),
+    calm: 1,
+    digits: 2,
+}).map(({ id, ...item }) => ({
+    name: artistName(id),
+    ...item,
+    top: item.r.some((place) => place < 5) ? topSongs(id, inTop10) : [],
+}));
+save('eras', eras, shortLeads(eras, dates.length, 120), { swap: 45 });

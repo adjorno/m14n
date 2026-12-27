@@ -35,7 +35,12 @@ const Row = ({ item, value, place, scale }) => {
                     whiteSpace: 'nowrap',
                 }}
             >
-                {shorten(item.name, 34)}
+                {shorten(item.name, item.artist ? 30 : 34)}
+                {item.artist && (
+                    <span style={{ marginLeft: 16, fontSize: 27, fontWeight: 400, color: COLOR.dim }}>
+                        {shorten(item.artist, 26)}
+                    </span>
+                )}
             </div>
             <div
                 style={{
@@ -58,7 +63,7 @@ const Row = ({ item, value, place, scale }) => {
                     lineHeight: `${BAR}px`,
                 }}
             >
-                {Math.floor(value + 1e-6)}
+                {Math.floor(value + 1e-6).toLocaleString('en-US')}
             </div>
         </div>
     );
@@ -82,11 +87,11 @@ export const Portrait = ({ data, title, subtitle }) => {
             </div>
             <div style={{ position: 'absolute', top: TOP, width: 1080, height: ROW * 10, overflow: 'hidden' }}>
                 {rows.map((row) => (
-                    <Row key={row.item.name} {...row} scale={scale} />
+                    <Row key={row.item.name + row.item.artist} {...row} scale={scale} />
                 ))}
             </div>
             <div style={{ position: 'absolute', left: LEFT, top: TOP + ROW * 10 + 30, width: WIDTH }}>
-                <Leader data={data} second={second} portrait />
+                {data.items[0].top && <Leader data={data} second={second} portrait />}
             </div>
         </AbsoluteFill>
     );
