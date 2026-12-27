@@ -10,7 +10,10 @@ const rows = (file) =>
 
 export const artists = new Map(rows('artists'));
 export const tracks = new Map(rows('tracks').map(([id, title, artist]) => [id, { title, artist }]));
-export const entries = rows('entries').map(([date, rank, track]) => ({ date, rank: Number(rank), track }));
+const { FROM = '', TO } = process.env;
+export const entries = rows('entries')
+    .map(([date, rank, track]) => ({ date, rank: Number(rank), track }))
+    .filter(({ date }) => date >= FROM && (!TO || date <= TO));
 
 const membersOf = new Map();
 for (const [collaboration, member] of rows('members')) {

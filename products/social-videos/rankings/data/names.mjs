@@ -10,8 +10,12 @@ const DISPLAY = {
     'Duane Eddy His Twangy Guitar And The Rebels': 'Duane Eddy',
 };
 
-export const artistName = (id) => DISPLAY[artists.get(id)] ?? artists.get(id);
-export const songTitle = (id) => tracks.get(id).title.replace(/^December 1963.*/, 'December 1963');
+// The club chart lists whole albums and names the remixers
+const VERSIONS = /\s*\((?:all cuts|[^)]* Mixes)\)/gi;
+
+export const artistName = (id) => (DISPLAY[artists.get(id)] ?? artists.get(id)).replace(VERSIONS, '');
+export const songTitle = (id) =>
+    tracks.get(id).title.replace(/^December 1963.*/, 'December 1963').replace(VERSIONS, '');
 
 export const artistsOf = (track) => members(tracks.get(track).artist).filter((id) => id !== BACKING_SINGERS);
 

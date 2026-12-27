@@ -82,8 +82,12 @@ const Row = ({ item, value, place, scale, places }) => {
     );
 };
 
+// Without an own photo, a collaboration shows its first artist
+const PARTNERS = /\s*(?:,|\s\(?(?:featuring|&|and|x|with|\+)\s).*/i;
+
 const photoOf = (leader) => {
-    const file = leader && photos.artists[leader.artist ?? leader.name];
+    const name = leader && (leader.artist ?? leader.name);
+    const file = name && (photos.artists[name] ?? photos.artists[name.replace(PARTNERS, '')]);
     return photos.available.includes(file) && file;
 };
 

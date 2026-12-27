@@ -507,5 +507,41 @@
         "song": "Monsters",
         "start": "1:27",
         "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Siouxsie & The Banshees",
+        "song": "Peek-A-Boo",
+        "start": "1:35",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "The Cure",
+        "song": "Fascination Street",
+        "start": "2:22",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Peter Murphy",
+        "song": "Cuts You Up",
+        "start": "2:20",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "New Order",
+        "song": "Regret",
+        "start": "1:06",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Sugar Ray",
+        "song": "Fly",
+        "start": "0:38",
+        "why": "From the list of the alternative hits"
+    },
+    {
+        "name": "Cold War Kids",
+        "song": "First",
+        "start": "0:48",
+        "why": "From the list of the alternative hits"
     }
 ]

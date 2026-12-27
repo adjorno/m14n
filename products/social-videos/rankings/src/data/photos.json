@@ -81,12 +81,106 @@
         "Imagine Dragons": "imagine-dragons",
         "Panic! At The Disco": "panic-at-the-disco",
         "All Time Low Featuring blackbear": "all-time-low",
+        "Puff Daddy": "puff-daddy",
+        "Missy \"Misdemeanor\" Elliott": "missy-misdemeanor-elliott",
+        "Terror Squad": "terror-squad",
+        "T.I.": "t-i",
+        "DJ Khaled": "dj-khaled",
+        "Macklemore": "macklemore",
+        "Pitbull": "pitbull",
+        "Desiigner": "desiigner",
+        "24kGoldn": "24kgoldn",
+        "Jack Harlow": "jack-harlow",
+        "Kendrick Lamar": "kendrick-lamar",
+        "will.i.am": "will-i-am",
+        "Daft Punk": "daft-punk",
+        "Avicii": "avicii",
+        "Major Lazer": "major-lazer",
+        "The Chainsmokers": "the-chainsmokers",
+        "Marshmello": "marshmello",
+        "David Guetta": "david-guetta",
+        "Three Days Grace": "three-days-grace",
+        "The Lumineers": "the-lumineers",
+        "WALK THE MOON": "walk-the-moon",
+        "Twenty One Pilots": "twenty-one-pilots",
+        "Billie Eilish": "billie-eilish",
+        "Thelma Houston": "thelma-houston",
+        "Chic": "chic",
+        "Toni Braxton": "toni-braxton",
+        "Cher": "cher",
+        "The Pussycat Dolls": "the-pussycat-dolls",
+        "Blondie": "blondie",
+        "Kenny Rogers": "kenny-rogers",
+        "Survivor": "survivor",
+        "Paul McCartney": "paul-mccartney",
+        "Prince": "prince",
+        "The Bangles": "the-bangles",
+        "Bon Jovi": "bon-jovi",
+        "George Michael": "george-michael",
+        "Steve Winwood": "steve-winwood",
+        "Sinead O'Connor": "sinead-o-connor",
+        "Stevie B": "stevie-b",
+        "Ace Of Base": "ace-of-base",
+        "Brandy": "brandy",
+        "Savage Garden": "savage-garden",
+        "Santana": "santana",
+        "Destiny's Child": "destiny-s-child",
+        "Alicia Keys": "alicia-keys",
+        "Nickelback": "nickelback",
+        "Ashanti": "ashanti",
+        "Eminem": "eminem",
+        "50 Cent": "50-cent",
+        "Beyoncé": "beyonce",
+        "Soulja Boy Tell'em": "soulja-boy-tell-em",
+        "Beyonce": "beyonce",
+        "Lil Nas X & Jack Harlow": "lil-nas-x",
         "Siouxsie & The Banshees": "siouxsie-the-banshees",
         "The Cure": "the-cure",
         "Peter Murphy": "peter-murphy",
         "New Order": "new-order",
         "Sugar Ray": "sugar-ray",
-        "Cold War Kids": "cold-war-kids"
+        "Cold War Kids": "cold-war-kids",
+        "Da Brat": "da-brat",
+        "69 Boyz": "69-boyz",
+        "2Pac": "2pac",
+        "The Black Keys": "the-black-keys",
+        "Gwen Stefani": "gwen-stefani",
+        "Dire Straits": "dire-straits",
+        "Patti LaBelle": "patti-labelle",
+        "Huey Lewis": "huey-lewis",
+        "Heart": "heart",
+        "Los Lobos": "los-lobos",
+        "Poison": "poison",
+        "Richard Marx": "richard-marx",
+        "Phil Collins": "phil-collins",
+        "Michael Bolton": "michael-bolton",
+        "KC And The Sunshine Band": "kc-and-the-sunshine-band",
+        "Love And Rockets": "love-and-rockets",
+        "The B-52s": "the-b-52s",
+        "Alanis Morissette": "alanis-morissette",
+        "3 Doors Down": "3-doors-down",
+        "Lifehouse": "lifehouse",
+        "Coldplay": "coldplay",
+        "Foster The People": "foster-the-people",
+        "fun.": "fun",
+        "Lorde": "lorde",
+        "Glass Animals": "glass-animals",
+        "Barenaked Ladies": "barenaked-ladies",
+        "De La Soul": "de-la-soul",
+        "LL Cool J": "ll-cool-j",
+        "The 2 Live Crew": "the-2-live-crew",
+        "Snap!": "snap",
+        "Vanilla Ice": "vanilla-ice",
+        "Snow": "snow",
+        "Coolio": "coolio",
+        "Nelly": "nelly",
+        "Kanye West": "kanye-west",
+        "Iggy Azalea": "iggy-azalea",
+        "Wiz Khalifa": "wiz-khalifa",
+        "Marvin Gaye": "marvin-gaye",
+        "Irene Cara": "irene-cara",
+        "Katy Perry": "katy-perry",
+        "Ed Sheeran": "ed-sheeran"
     },
     "available": [
         "all-4-one",
@@ -166,12 +260,101 @@
         "imagine-dragons",
         "panic-at-the-disco",
         "all-time-low",
+        "puff-daddy",
+        "missy-misdemeanor-elliott",
+        "terror-squad",
+        "t-i",
+        "dj-khaled",
+        "macklemore",
+        "pitbull",
+        "desiigner",
+        "24kgoldn",
+        "jack-harlow",
+        "kendrick-lamar",
+        "will-i-am",
+        "daft-punk",
+        "avicii",
+        "major-lazer",
+        "marshmello",
+        "david-guetta",
+        "three-days-grace",
+        "the-lumineers",
+        "walk-the-moon",
+        "twenty-one-pilots",
+        "billie-eilish",
+        "thelma-houston",
+        "chic",
+        "toni-braxton",
+        "cher",
+        "the-pussycat-dolls",
+        "blondie",
+        "kenny-rogers",
+        "survivor",
+        "paul-mccartney",
+        "prince",
+        "the-bangles",
+        "bon-jovi",
+        "george-michael",
+        "steve-winwood",
+        "sinead-o-connor",
+        "stevie-b",
+        "ace-of-base",
+        "brandy",
+        "savage-garden",
+        "destiny-s-child",
+        "alicia-keys",
+        "nickelback",
+        "ashanti",
+        "eminem",
+        "50-cent",
+        "beyonce",
+        "soulja-boy-tell-em",
         "siouxsie-the-banshees",
         "the-cure",
         "peter-murphy",
         "new-order",
         "sugar-ray",
-        "cold-war-kids"
+        "cold-war-kids",
+        "da-brat",
+        "69-boyz",
+        "2pac",
+        "the-black-keys",
+        "gwen-stefani",
+        "dire-straits",
+        "patti-labelle",
+        "huey-lewis",
+        "heart",
+        "los-lobos",
+        "poison",
+        "richard-marx",
+        "phil-collins",
+        "michael-bolton",
+        "kc-and-the-sunshine-band",
+        "love-and-rockets",
+        "the-b-52s",
+        "alanis-morissette",
+        "3-doors-down",
+        "lifehouse",
+        "coldplay",
+        "foster-the-people",
+        "fun",
+        "lorde",
+        "glass-animals",
+        "barenaked-ladies",
+        "de-la-soul",
+        "ll-cool-j",
+        "the-2-live-crew",
+        "snap",
+        "vanilla-ice",
+        "snow",
+        "coolio",
+        "kanye-west",
+        "iggy-azalea",
+        "wiz-khalifa",
+        "marvin-gaye",
+        "irene-cara",
+        "katy-perry",
+        "ed-sheeran"
     ],
     "credits": {
         "kim-carnes": {
@@ -265,9 +448,9 @@
             "license": "CC BY 2.0"
         },
         "santana": {
-            "file": "Santana_(1971).png",
-            "author": "Columbia Records",
-            "license": "Public domain"
+            "file": "Santana_Acer_Arena_(5558151833)_(cropped).jpg",
+            "author": "Eva Rinaldi",
+            "license": "CC BY-SA 2.0"
         },
         "nelly": {
             "file": "Iverson_Nelly_2_(cropped)_(2)_(3x4).jpg",
@@ -559,6 +742,251 @@
             "author": "Monicasykes",
             "license": "CC BY-SA 3.0"
         },
+        "puff-daddy": {
+            "file": "Sean_Combs_Cannes_2012_(3x4_cropped_3).jpg",
+            "author": "Nicolas Richoffer",
+            "license": "CC BY-SA 4.0"
+        },
+        "missy-misdemeanor-elliott": {
+            "file": "Missy_Elliot.jpg",
+            "author": "Atlantic Records",
+            "license": "CC BY-SA 4.0"
+        },
+        "terror-squad": {
+            "file": "FatJoeApr2011.jpg",
+            "author": "Eva Rinaldi",
+            "license": "CC BY-SA 2.0"
+        },
+        "t-i": {
+            "file": "T.I._February_2026.png",
+            "author": "=MILLION DOLLAZ WORTH OF GAME",
+            "license": "CC BY 4.0"
+        },
+        "dj-khaled": {
+            "file": "DJ_KHALED_Press_exclusive_(3x4_cropped).jpg",
+            "author": "Dapper Lou / Sony Music Entertainment",
+            "license": "CC BY 4.0"
+        },
+        "macklemore": {
+            "file": "P2N2022Macklemore_1.jpg",
+            "author": "Selbymay",
+            "license": "CC BY-SA 4.0"
+        },
+        "pitbull": {
+            "file": "Pitbull_(52703405994)_(cropped).jpg",
+            "author": "Zach Catanzareti Photo",
+            "license": "CC BY 2.0"
+        },
+        "desiigner": {
+            "file": "Desiigner_in_November_2019_(cropped).jpg",
+            "author": "USAG- Humphreys",
+            "license": "Public domain"
+        },
+        "24kgoldn": {
+            "file": "24kgoldn_51701.png",
+            "author": "Jorvent",
+            "license": "CC BY-SA 4.0"
+        },
+        "jack-harlow": {
+            "file": "Glasto2023_(365_of_468)_(53008938551)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "kendrick-lamar": {
+            "file": "KendrickSZASPurs230725-144_(cropped)_desaturated.jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 4.0"
+        },
+        "will-i-am": {
+            "file": "Will.i.am_at_the_2023_World_Economic_Forum_(52693349529)_(cropped).jpg",
+            "author": "Foundations World Economic Forum",
+            "license": "CC BY 2.0"
+        },
+        "daft-punk": {
+            "file": "Daft_Punk_in_2013_2-_centered.jpg",
+            "author": "Sony Music Entertainment, additional editing by W.carter",
+            "license": "CC BY 4.0"
+        },
+        "avicii": {
+            "file": "Avicii_2014_003cr.jpg",
+            "author": "The Perfect World Foundation",
+            "license": "CC BY 3.0"
+        },
+        "major-lazer": {
+            "file": "Diplo_2014_Press_Photo_(cropped).jpg",
+            "author": "mtheory LLC",
+            "license": "CC BY-SA 3.0"
+        },
+        "marshmello": {
+            "file": "2016_Open_Beatz_-_Marshmello_-_by_2eight_-DSC_4448.jpg",
+            "author": "Stefan Brending (2eight)",
+            "license": "CC BY-SA 3.0"
+        },
+        "david-guetta": {
+            "file": "2023-11-16_Gala_de_los_Latin_Grammy,_22_(David_Guetta).jpg",
+            "author": "Junta de Andalucía",
+            "license": "CC BY-SA 2.0"
+        },
+        "three-days-grace": {
+            "file": "Saint_Asonia_Rotr_2015_(109533697)_(cropped).jpeg",
+            "author": "Craig Noce",
+            "license": "CC BY 3.0"
+        },
+        "the-lumineers": {
+            "file": "Wesley_Schultz_in_2022_(cropped).jpg",
+            "author": "DiegoVigueras",
+            "license": "CC BY-SA 4.0"
+        },
+        "walk-the-moon": {
+            "file": "Walk_the_Moon_-_2019_Houston_Love_Street_Music_Fest.jpg",
+            "author": "Danazar",
+            "license": "CC BY-SA 4.0"
+        },
+        "twenty-one-pilots": {
+            "file": "Twenty_One_Pilots_-_Southside_Festival_2026_-_DSC4863.jpg",
+            "author": "Moiyeah",
+            "license": "CC BY 4.0"
+        },
+        "billie-eilish": {
+            "file": "BillieEilishO2140725-39_-_54665577407_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 4.0"
+        },
+        "thelma-houston": {
+            "file": "Thelma_Houston_by_Gage_Skidmore.jpg",
+            "author": "Gage Skidmore",
+            "license": "CC BY-SA 3.0"
+        },
+        "chic": {
+            "file": "NileRodgers-byPhilipRomano.jpg",
+            "author": "PhilipRomanoPhoto",
+            "license": "CC BY-SA 4.0"
+        },
+        "toni-braxton": {
+            "file": "Toni_Braxton_press_photo_2015.png",
+            "author": "Umusic",
+            "license": "CC BY-SA 4.0"
+        },
+        "cher": {
+            "file": "Cher_in_2019_cropped.jpg",
+            "author": "Raph_PH",
+            "license": "CC BY-SA 4.0"
+        },
+        "the-pussycat-dolls": {
+            "file": "Nicole_Scherzinger_2012.jpg",
+            "author": "Toglenn",
+            "license": "CC BY-SA 3.0"
+        },
+        "blondie": {
+            "file": "Debbie_Harry.jpg",
+            "author": "The Heart Truth",
+            "license": "Public domain"
+        },
+        "kenny-rogers": {
+            "file": "KennyRogers.jpg",
+            "author": "John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA",
+            "license": "CC BY-SA 2.0"
+        },
+        "survivor": {
+            "file": "Survivor_sweden.jpg",
+            "author": "Staffan Vilcans",
+            "license": "CC BY-SA 2.0"
+        },
+        "paul-mccartney": {
+            "file": "MaccaLyricsRFH051121_(15_of_18)_(updated)_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "prince": {
+            "file": "Prince_promo_picture_(1988;_cropped_and_retouched).png",
+            "author": "Unknown author, based on File:Prince promo picture (1988; cropped).png",
+            "license": "Public domain"
+        },
+        "the-bangles": {
+            "file": "SusannaHoffsAustralia2008.jpg",
+            "author": "BeckyWilsonPhotographer",
+            "license": "Public domain"
+        },
+        "bon-jovi": {
+            "file": "Jon_Bon_Jovi_at_Health_Datapalooza_Event.jpg",
+            "author": "Laurent Fox--HUD",
+            "license": "Public domain"
+        },
+        "george-michael": {
+            "file": "George_Michael.jpeg",
+            "author": "University of Houston Digital Library",
+            "license": "Public domain"
+        },
+        "steve-winwood": {
+            "file": "Steve-Winwood2_(cropped).jpg",
+            "author": "Brian Marks",
+            "license": "CC BY 2.0"
+        },
+        "sinead-o-connor": {
+            "file": "Sinead_O'Connor_(14828633401)_(cropped).jpg",
+            "author": "Bryan Ledgard",
+            "license": "CC BY 2.0"
+        },
+        "stevie-b": {
+            "file": "Stevie_b_(American_singer_known_for_the_freestyle_genre)_signing_autographs._ca_2008.jpg",
+            "author": "Bunkeyfoofoo",
+            "license": "CC BY-SA 4.0"
+        },
+        "ace-of-base": {
+            "file": "Ace_of_Base_Members_1992-2007.jpg",
+            "author": "Fryta 73 Codorado CrushNush",
+            "license": "CC BY-SA 3.0"
+        },
+        "brandy": {
+            "file": "BrandyNorwood3(cropped).jpg",
+            "author": "Mike D. Photography",
+            "license": "CC BY 4.0"
+        },
+        "savage-garden": {
+            "file": "DarrenHayes2012.jpg",
+            "author": "Vwpolonia75 (Jens K. Müller)",
+            "license": "CC BY 3.0"
+        },
+        "destiny-s-child": {
+            "file": "Destiny_Child_at_Super_Bowl_XLVII_halftime_show.jpg",
+            "author": "Pete Sekesan",
+            "license": "CC BY 2.0"
+        },
+        "alicia-keys": {
+            "file": "Alicia_Keys_(2025).jpg",
+            "author": "PhilipRomanoPhoto",
+            "license": "CC BY 4.0"
+        },
+        "nickelback": {
+            "file": "Чад.jpg",
+            "author": "Frost Harver",
+            "license": "CC0"
+        },
+        "ashanti": {
+            "file": "Ashanti_VMA_2018.png",
+            "author": "Mike Coppola",
+            "license": "CC BY 3.0"
+        },
+        "eminem": {
+            "file": "Eminem_2021_Color_Corrected.jpg",
+            "author": "Brendan_linden",
+            "license": "CC0"
+        },
+        "50-cent": {
+            "file": "Curtis_\"50_Cent\"_Jackson_visits_Barksdale_AFB_(5)_(cropped).jpg",
+            "author": "Senior Airman Nia Jacobs",
+            "license": "Public domain"
+        },
+        "beyonce": {
+            "file": "Beyoncé_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_(10_of_118)_(52946364598)_(best_crop).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "soulja-boy-tell-em": {
+            "file": "Soulja.jpg",
+            "author": "Bandai Namco Entertainment America",
+            "license": "CC BY 3.0"
+        },
         "siouxsie-the-banshees": {
             "file": "Sioux-edinburgh80.jpg",
             "author": "Original uploader was Mantaray100 at en.wikipedia",
@@ -587,6 +1015,206 @@
         "cold-war-kids": {
             "file": "Cold_War_Kids_(March,_2016).jpg",
             "author": "Bruce Baker",
+            "license": "CC BY 2.0"
+        },
+        "da-brat": {
+            "file": "Da_Brat_Aug_2018.png",
+            "author": "Sister Circle TV",
+            "license": "CC BY 3.0"
+        },
+        "69-boyz": {
+            "file": "6925_Signature_Tee.jpg",
+            "author": "KendallTolbert",
+            "license": "CC BY-SA 4.0"
+        },
+        "2pac": {
+            "file": "Tupac_Shakur_in_1995.jpg",
+            "author": "Unknown author",
+            "license": "Public domain"
+        },
+        "the-black-keys": {
+            "file": "Dan_Auerbach_performing_with_the_Black_Keys.jpg",
+            "author": "Sxanthony",
+            "license": "CC BY-SA 3.0"
+        },
+        "gwen-stefani": {
+            "file": "Barack_Obama_and_Gwen_Stefani_State_Dinner_performance_(cropped)_(cropped).jpg",
+            "author": "Pete Souza",
+            "license": "Public domain"
+        },
+        "dire-straits": {
+            "file": "Mar-Knopfler-Pensa-Blue.jpg",
+            "author": "Sebastien.gross",
+            "license": "CC BY-SA 4.0"
+        },
+        "patti-labelle": {
+            "file": "Patti_Labelle_at_Black_Excellence_Brunch_New_Orleans_2026_(cropped).jpg",
+            "author": "Danielle G. Campbell",
+            "license": "CC BY-SA 4.0"
+        },
+        "huey-lewis": {
+            "file": "Huey_Lewis_and_the_News_2013_(9138277688).jpg",
+            "author": "Tankboy from Chicago",
+            "license": "CC BY-SA 2.0"
+        },
+        "heart": {
+            "file": "Ann_Wilson_-_Wacken_Open_Air_2022_03.jpg",
+            "author": "Frank Schwichtenberg",
+            "license": "CC BY-SA 4.0"
+        },
+        "los-lobos": {
+            "file": "Los_Lobos_at_the_White_House.jpg",
+            "author": "The Official White House Photostream",
+            "license": "Public domain"
+        },
+        "poison": {
+            "file": "Bret_Michaels_2019_(cropped).jpg",
+            "author": "Senior Master Sgt. Vincent De Groot",
+            "license": "Public domain"
+        },
+        "richard-marx": {
+            "file": "Richard_Marx,_Birmingham,_AL_2025_(cropped).jpg",
+            "author": "Michael Cohn Photo",
+            "license": "CC BY-SA 4.0"
+        },
+        "phil-collins": {
+            "file": "Phil_Collins,_2025_for_\"Eras\"_(cropped).jpg",
+            "author": "Will Ireland, Courtesy of Concord",
+            "license": "CC BY-SA 4.0"
+        },
+        "michael-bolton": {
+            "file": "Michael_Bolton_by_Gage_Skidmore_2.jpg",
+            "author": "Gage Skidmore",
+            "license": "CC BY-SA 3.0"
+        },
+        "kc-and-the-sunshine-band": {
+            "file": "KC_and_the_Sunshine_Band_performing_at_Caesars_Windsor,_2025-01-23_24.jpg",
+            "author": "Crisco 1492",
+            "license": "CC BY-SA 4.0"
+        },
+        "love-and-rockets": {
+            "file": "Daniel-ash-of-love-and-rockets-rich-fuscia.jpg",
+            "author": "Rich Fuscia",
+            "license": "CC BY-SA 4.0"
+        },
+        "the-b-52s": {
+            "file": "Kate.2026.jpg",
+            "author": "Katepierson52",
+            "license": "CC0"
+        },
+        "alanis-morissette": {
+            "file": "Glasto_2025_(46)_-_Alanis_Morissette_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 4.0"
+        },
+        "3-doors-down": {
+            "file": "3_Doors_Down_performing_at_29_Palms_(cropped_to_Arnold).jpg",
+            "author": "Richard PerezGarcia",
+            "license": "Public domain"
+        },
+        "lifehouse": {
+            "file": "Jason_Wade_with_Lifehouse_performing_at_the_2019_Alameda_County_Fair_(Quintin_Soloviev).png",
+            "author": "Quintin Soloviev",
+            "license": "CC BY-SA 4.0"
+        },
+        "coldplay": {
+            "file": "ChrisMartinManch030623_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 2.0"
+        },
+        "foster-the-people": {
+            "file": "Mark_Foster_at_Bilbao_BBK_Live_2014_(cropped).jpg",
+            "author": "Begoña from Errenteria, España",
+            "license": "CC BY-SA 2.0"
+        },
+        "fun": {
+            "file": "Nate_Ruess,_Wilton's_Music_Hall,_London_(18076750294)_(cropped).jpg",
+            "author": "Drew de F Fawkes",
+            "license": "CC BY 2.0"
+        },
+        "lorde": {
+            "file": "Lorde_Glasto2025-9_(cropped).jpg",
+            "author": "Raph_PH",
+            "license": "CC BY 4.0"
+        },
+        "glass-animals": {
+            "file": "Glass_Animals_-_Brooklyn_Mirage_2022_07_(cropped).jpg",
+            "author": "Legoktm",
+            "license": "CC BY-SA 4.0"
+        },
+        "barenaked-ladies": {
+            "file": "EdRob1.jpg",
+            "author": "TheHYPO",
+            "license": "Public domain"
+        },
+        "de-la-soul": {
+            "file": "De_La_Soul_by_foto_di_matti.jpg",
+            "author": "Matti Hillig",
+            "license": "CC BY-SA 3.0"
+        },
+        "ll-cool-j": {
+            "file": "LL_COOL_J_(cropped_1).jpg",
+            "author": "Colleen Sturtevant",
+            "license": "CC BY-SA 4.0"
+        },
+        "the-2-live-crew": {
+            "file": "Luther_Campbell_by_David_Cabrera.jpg",
+            "author": "David Cabrera",
+            "license": "CC BY-SA 4.0"
+        },
+        "snap": {
+            "file": "Turbo_B_-_2018328224014_2018-11-24_Sunshine_Live_-_Die_90er_Live_on_Stage_-_Sven_-_1D_X_MK_II_-_1313_-_B70I1613.jpg",
+            "author": "Sven Mandel",
+            "license": "CC BY-SA 4.0"
+        },
+        "vanilla-ice": {
+            "file": "Vanilla_Ice_2010_(cropped).jpg",
+            "author": "Rick Marshall",
+            "license": "CC BY 2.0"
+        },
+        "snow": {
+            "file": "Snow_(singer).jpg",
+            "author": "ShowBizz The Adult",
+            "license": "CC BY 3.0"
+        },
+        "coolio": {
+            "file": "Coolio.jpg",
+            "author": "",
+            "license": "Public domain"
+        },
+        "kanye-west": {
+            "file": "Kanye_West_at_the_2009_Tribeca_Film_Festival_(crop_2).jpg",
+            "author": "David Shankbone",
+            "license": "Public domain"
+        },
+        "iggy-azalea": {
+            "file": "Iggy_Azalea,_Main_Stage_EXIT_Festival_2022_1_(cropped2).jpg",
+            "author": "Matija Borbelj / EXIT photo team",
+            "license": "CC BY-SA 3.0"
+        },
+        "wiz-khalifa": {
+            "file": "Wiz_Khalifa_2023.jpg",
+            "author": "Rickmunroe01",
+            "license": "CC BY-SA 4.0"
+        },
+        "marvin-gaye": {
+            "file": "Marvin_Gaye_in_1973.jpg",
+            "author": "Unknown author",
+            "license": "Public domain"
+        },
+        "irene-cara": {
+            "file": "Irene_Cara_(1987_Elektra_publicity_photo)_(cropped).jpg",
+            "author": "Aaron Rapoport. Published and Distributed by Elektra Records",
+            "license": "Public domain"
+        },
+        "katy-perry": {
+            "file": "Katy_Perry_2026_Tribeca_Film_Festival_(cropped).jpg",
+            "author": "Colleen Sturtevant",
+            "license": "CC BY-SA 4.0"
+        },
+        "ed-sheeran": {
+            "file": "Ed_Sheeran_2022_(3x4_crop).jpg",
+            "author": "Number 10",
             "license": "CC BY 2.0"
         }
     }
