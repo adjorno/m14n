@@ -3,10 +3,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { getVideoMetadata, RenderInternals } from '@remotion/renderer';
-import { FPS, INTRO, leaderAt, SECONDS, stretch } from './src/timing.js';
+import { INTRO, partsOf, SECONDS, stretch } from './src/timing.js';
 
 const RATE = 44100;
-const SHORTEST = 5;
 const FADE = 1;
 const LOUDNESS = 0.2;
 
@@ -62,31 +61,6 @@ const volume = (song, start, seconds) => {
     return Math.min(4, LOUDNESS / Math.sqrt(average || 1));
 };
 
-const duration = ({ from, to }) => to - from;
-
-// The one who leads for most of the time
-const longest = (parts) => {
-    const total = (name) => parts.filter((part) => part.name === name).reduce((sum, part) => sum + duration(part), 0);
-    return parts.map((part) => part.name).reduce((best, name) => (total(name) > total(best) ? name : best));
-};
-
-// Everyone who leads long enough gets a song. Short changes in between share one, so that there is always music.
-const slots = (data, length) => {
-    const starts = [];
-    for (let frame = 0; frame <= data.at.at(-1) * FPS; frame++) {
-        const { name } = leaderAt(data, frame / FPS);
-        if (starts.at(-1)?.name !== name) starts.push({ name, from: frame ? INTRO + frame / FPS : 0 });
-    }
-    const groups = [];
-    for (const [i, start] of starts.entries()) {
-        const part = { ...start, to: starts[i + 1]?.from ?? length };
-        const short = duration(part) < SHORTEST;
-        if (short && groups.at(-1)?.short) groups.at(-1).parts.push(part);
-        else groups.push({ short, parts: [part] });
-    }
-    return groups.map(({ parts }) => ({ name: longest(parts), from: parts[0].from, to: parts.at(-1).to }));
-};
-
 const add = (mix, song, start, { from, to }, length) => {
     const seconds = Math.min(to + FADE, length) - from;
     const gain = volume(song, start, seconds);
@@ -110,10 +84,12 @@ const files = fs.readdirSync(folder);
 const songs = JSON.parse(fs.readFileSync(new URL('songs.json', import.meta.url)));
 
 const played = new Map();
-for (const part of slots(data, length)) {
+const parts = partsOf(data);
+for (const [i, { leader, from }] of parts.entries()) {
+    const part = { name: leader.name, from: i && INTRO + from, to: i + 1 < parts.length ? INTRO + parts[i + 1].from : length };
     const time = `${part.name}: ${part.from.toFixed(1)} to ${part.to.toFixed(1)} s`;
-    const choice = songs.find(({ name }) => name === part.name);
-    const file = choice && files.find((x) => path.parse(x).name === `${choice.name} - ${choice.song}`);
+    const choice = songs.find(({ name, song }) => (leader.artist ? song : name) === part.name);
+    const file = choice && files.find((x) => path.parse(x).name === (choice.file ?? `${choice.name} - ${choice.song}`));
     if (!file) {
         console.log(`${time}, ${choice ? `no file "${choice.name} - ${choice.song}"` : 'not in songs.json'}`);
         continue;
@@ -121,7 +97,7 @@ for (const part of slots(data, length)) {
     // A song that comes back continues where it stopped
     const start = played.get(part.name) ?? inSeconds(choice.start);
     add(mix, await readSong(path.join(folder, file)), start, part, length);
-    played.set(part.name, start + duration(part));
+    played.set(part.name, start + part.to - part.from);
     console.log(`${time}, ${choice.song} from second ${start.toFixed(1)}`);
 }
 

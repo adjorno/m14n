@@ -46,13 +46,14 @@ The API cannot deliver these numbers yet (#332).
 
 ## Listen to the number 1
 
-`npm run music` puts songs into a finished video. Each one plays while its artist or song is number 1 for at least 5 seconds. Shorter changes in between share one song, from whoever leads most of that time, so there is always music.
+`npm run music` puts songs into a finished video. Every artist or song that is number 1 for long enough gets one. Shorter changes in between share one song, from whoever leads most of that time, so there is always music.
 
 ```
 npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.mp4
 ```
 
-- `songs.json` holds the chosen song for each artist, the second where it starts, and why. Change the choice there.
+- `songs.json` holds the chosen song for each artist and the greatest hits, the second where it starts, and why. Change the choice there.
+- A good start is the most replayed moment of the song on YouTube, if it has a clear peak. The first seconds always look popular, so ignore them. Without a peak, take the line with the title.
 - Name each file `Artist - Song`, for example `music/The Beatles - Hey Jude.mp3`. The script prints what is missing.
 - Nothing is chosen for the video `songs` yet.
 - Start at a line people know, not at the beginning. The loudest part of a song was not a good choice.
@@ -63,9 +64,12 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 
 **Picture**
 - Only the name of the artist next to a bar. A second line that changes all the time cannot be read.
-- The songs at the bottom always belong to the current number 1. Rotating through the top 3 was confusing.
-- In portrait, the apps cover the bottom and the right edge with their caption and buttons. `COVERED` in `src/Portrait.jsx` keeps 320 px and 180 px free, and a blurred photo fills the bottom. The figures are an estimate. For ads, the usual advice is to keep about 670 px at the bottom free.
+- In portrait, only a photo of the leader is at the bottom of the artist videos. A list of three songs next to it, changing all the time, was too much. The song video shows the song, the artist and the weeks at number 1.
+- In portrait, the layout uses the whole height and keeps 180 px free on the right for the buttons of the apps (`COVERED` in `src/Portrait.jsx`). Their caption covers about 320 px at the bottom, which is an estimate. Check with a private upload before publishing.
 - A photo of the leader is recognized faster than a name. The files are in `public/artists` and stay out of Git. `src/data/photos.json` has the file name on Wikimedia Commons, the author and the license of each one. Name the authors in the description of a published video.
+- The background is the same everywhere. A blurred photo behind the bottom part left a visible line.
+- A photo and a song need time: 7 to 9 seconds for an artist and 5 to 6 for a song (`shortest` and `longest` in `data/build.mjs`). The years pass more slowly when the lead changes often. Very short leads get no part of their own, so the photo can differ from the top bar for a moment.
+- The photo fades over 1.5 seconds. Faster changes at the bottom draw the eyes away from the bars.
 - 10 bars are better than 15 on a phone. With 15, the text is a third smaller. `places` sets the number.
 - A faint watermark in the middle of the picture cannot be cropped away.
 - The color shows the decade of the first hit and never changes for an artist.

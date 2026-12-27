@@ -1,13 +1,15 @@
 import React from 'react';
 import { COLOR, DECADE, numbers, shorten } from './theme';
-import { FPS, leaderAt, weekAt } from './timing';
+import { partAt, weekAt } from './timing';
 
-const fadeIn = (data, second, leader) => {
-    for (let i = 1; i <= 9; i++) {
-        if (second - i / FPS >= 0 && leaderAt(data, second - i / FPS) !== leader) return i / 10;
-    }
-    return 1;
-};
+const HIDE = 0.5;
+const SHOW = 1;
+
+// The old text goes away before the new one appears
+const textAt = ({ leader, before, since }) =>
+    before && since < HIDE
+        ? { leader: before, opacity: 1 - since / HIDE }
+        : { leader, opacity: before ? Math.min(1, (since - HIDE) / SHOW) : 1 };
 
 const Songs = ({ songs, size, line, max }) =>
     songs.map(([title, weeks]) => (
@@ -26,31 +28,26 @@ const Songs = ({ songs, size, line, max }) =>
         </div>
     ));
 
-export const Leader = ({ data, second, portrait }) => {
-    const leader = leaderAt(data, second);
+const Hit = ({ hit }) => (
+    <div style={{ borderLeft: `7px solid ${DECADE[hit.decade]}`, paddingLeft: 22 }}>
+        <div style={{ fontSize: 44, fontWeight: 800, lineHeight: '52px' }}>{shorten(hit.name, 44)}</div>
+        <div style={{ fontSize: 34, lineHeight: '46px' }}>{shorten(hit.artist, 32)}</div>
+        <div style={{ fontSize: 30, lineHeight: '42px', color: COLOR.dim }}>{hit.weeks} weeks at number 1</div>
+    </div>
+);
+
+export const Leader = ({ data, second }) => {
+    const { leader, opacity } = textAt(partAt(data, second));
     const week = Math.floor(weekAt(data.at, second));
-    const songs = leader.top.findLast(([from]) => from <= week)?.[1] ?? [];
-    const color = DECADE[leader.decade];
-    const opacity = fadeIn(data, second, leader);
-    if (portrait) {
+    if (!leader.top) {
         return (
-            <div style={{ height: 170, opacity, borderLeft: `7px solid ${color}`, paddingLeft: 22 }}>
-                <div
-                    style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'baseline',
-                        lineHeight: '50px',
-                        whiteSpace: 'nowrap',
-                    }}
-                >
-                    <span style={{ fontSize: 38, fontWeight: 800 }}>{leader.name}</span>
-                    <span style={{ fontSize: 24, color: COLOR.dim }}>Weeks in the top 10</span>
-                </div>
-                <Songs songs={songs} size={30} line="39px" max={34} />
+            <div style={{ opacity }}>
+                <Hit hit={leader} />
             </div>
         );
     }
+    const songs = leader.top.findLast(([from]) => from <= week)?.[1] ?? [];
+    const color = DECADE[leader.decade];
     return (
         <div style={{ display: 'flex', gap: 26, alignItems: 'center', opacity }}>
             <div style={{ textAlign: 'right' }}>

@@ -1,13 +1,361 @@
 [
-    { "name": "Ricky Nelson", "song": "Poor Little Fool", "start": "0:24", "why": "First chorus" },
+    {
+        "name": "Ricky Nelson",
+        "song": "Poor Little Fool",
+        "start": "0:24",
+        "why": "First chorus"
+    },
     {
         "name": "The Beatles",
         "song": "Hey Jude",
         "start": "3:10",
         "why": "The part at the end where everyone sings along"
     },
-    { "name": "Mariah Carey", "song": "We Belong Together", "start": "2:48", "why": "Last chorus" },
-    { "name": "Rihanna", "song": "We Found Love", "start": "0:38", "why": "First chorus" },
-    { "name": "Drake", "song": "God's Plan", "start": "1:28", "why": "The best-known line" },
-    { "name": "The Everly Brothers", "song": "Cathy's Clown", "start": "0:34", "why": "The line with the title" }
+    {
+        "name": "Mariah Carey",
+        "song": "We Belong Together",
+        "start": "2:48",
+        "why": "Last chorus"
+    },
+    {
+        "name": "Rihanna",
+        "song": "We Found Love",
+        "start": "0:38",
+        "why": "First chorus"
+    },
+    {
+        "name": "Drake",
+        "song": "God's Plan",
+        "start": "1:28",
+        "why": "The best-known line"
+    },
+    {
+        "name": "The Everly Brothers",
+        "song": "Cathy's Clown",
+        "start": "0:34",
+        "why": "The line with the title"
+    },
+    {
+        "name": "Elvis Presley",
+        "song": "It's Now Or Never",
+        "start": "0:09",
+        "why": "The title line at the start"
+    },
+    {
+        "name": "Bobby Darin",
+        "song": "Mack The Knife",
+        "start": "1:49",
+        "why": "Most replayed part"
+    },
+    {
+        "name": "Bee Gees",
+        "song": "How Deep Is Your Love",
+        "start": "0:48",
+        "why": "Chorus with the title line"
+    },
+    {
+        "name": "Stevie Wonder",
+        "song": "I Just Called To Say I Love You",
+        "start": "1:14",
+        "why": "Chorus with the title line"
+    },
+    {
+        "name": "Daryl Hall & John Oates",
+        "song": "Maneater",
+        "start": "1:26",
+        "why": "Chorus, also the most replayed part"
+    },
+    {
+        "name": "Michael Jackson",
+        "song": "Billie Jean",
+        "start": "1:26",
+        "why": "Chorus, also the most replayed part"
+    },
+    {
+        "name": "Lionel Richie",
+        "song": "Endless Love",
+        "start": "0:35",
+        "why": "Most replayed part",
+        "file": "Diana Ross & Lionel Richie - Endless Love"
+    },
+    {
+        "name": "Madonna",
+        "song": "Like A Virgin",
+        "start": "0:51",
+        "why": "Chorus with the title line"
+    },
+    {
+        "name": "Janet Jackson",
+        "song": "That's The Way Love Goes",
+        "start": "2:48",
+        "why": "Chorus, also the most replayed part"
+    },
+    {
+        "name": "Usher",
+        "song": "Yeah!",
+        "start": "0:55",
+        "why": "First chorus",
+        "file": "Usher Featuring Lil Jon & Ludacris - Yeah!"
+    },
+    {
+        "name": "Post Malone",
+        "song": "Circles",
+        "start": "1:12",
+        "why": "Chorus with the title line"
+    },
+    {
+        "name": "Justin Bieber",
+        "song": "Stay",
+        "start": "1:00",
+        "why": "Most replayed part",
+        "file": "The Kid LAROI & Justin Bieber - Stay"
+    },
+    {
+        "name": "Taylor Swift",
+        "song": "Cruel Summer",
+        "start": "2:11",
+        "why": "Chorus with the title line"
+    },
+    {
+        "name": "Domenico Modugno",
+        "song": "Nel Blu Dipinto Di Blu (Volare)",
+        "start": "0:53",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Tommy Edwards",
+        "song": "It's All In The Game",
+        "start": "1:00",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Johnny Horton",
+        "song": "The Battle Of New Orleans",
+        "start": "0:07",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "The Beatles",
+        "song": "I Want To Hold Your Hand",
+        "start": "0:07",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "The Monkees",
+        "song": "I'm A Believer",
+        "start": "0:26",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Roberta Flack",
+        "song": "The First Time Ever I Saw Your Face",
+        "start": "0:17",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Gilbert O'Sullivan",
+        "song": "Alone Again (Naturally)",
+        "start": "0:50",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Wings",
+        "song": "Silly Love Songs",
+        "start": "0:22",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Rod Stewart",
+        "song": "Tonight's The Night (Gonna Be Alright)",
+        "start": "1:06",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Debby Boone",
+        "song": "You Light Up My Life",
+        "start": "0:39",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Kim Carnes",
+        "song": "Bette Davis Eyes",
+        "start": "1:05",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Olivia Newton-John",
+        "song": "Physical",
+        "start": "0:44",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "The Police",
+        "song": "Every Breath You Take",
+        "start": "0:14",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Paula Abdul",
+        "song": "Rush Rush",
+        "start": "0:58",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Bryan Adams",
+        "song": "(Everything I Do) I Do It For You",
+        "start": "1:30",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Michael Jackson",
+        "song": "Black Or White",
+        "start": "5:21",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Kris Kross",
+        "song": "Jump",
+        "start": "0:09",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Boyz II Men",
+        "song": "End Of The Road (From \"Boomerang\")",
+        "start": "1:00",
+        "why": "From the list of the greatest hits",
+        "file": "Boyz II Men - End Of The Road (From Boomerang)"
+    },
+    {
+        "name": "Whitney Houston",
+        "song": "I Will Always Love You",
+        "start": "3:06",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "All-4-One",
+        "song": "I Swear",
+        "start": "1:02",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Boyz II Men",
+        "song": "I'll Make Love To You",
+        "start": "1:28",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Mariah Carey & Boyz II Men",
+        "song": "One Sweet Day",
+        "start": "0:52",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Los Del Rio",
+        "song": "Macarena (Bayside Boys Mix)",
+        "start": "0:40",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Elton John",
+        "song": "Candle In The Wind 1997/Something About The Way You Look Tonight",
+        "start": "0:50",
+        "why": "From the list of the greatest hits",
+        "file": "Elton John - Candle In The Wind 1997 - Something About The Way You Look Tonight"
+    },
+    {
+        "name": "Santana Featuring Rob Thomas",
+        "song": "Smooth",
+        "start": "1:04",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Nelly Featuring Kelly Rowland",
+        "song": "Dilemma",
+        "start": "0:23",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Flo Rida Featuring T-Pain",
+        "song": "Low",
+        "start": "0:27",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "The Black Eyed Peas",
+        "song": "Boom Boom Pow",
+        "start": "0:45",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "The Black Eyed Peas",
+        "song": "I Gotta Feeling",
+        "start": "0:54",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Gotye Featuring Kimbra",
+        "song": "Somebody That I Used To Know",
+        "start": "3:00",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Robin Thicke Featuring T.I. + Pharrell",
+        "song": "Blurred Lines",
+        "start": "1:27",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Pharrell Williams",
+        "song": "Happy",
+        "start": "0:34",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Mark Ronson Featuring Bruno Mars",
+        "song": "Uptown Funk!",
+        "start": "0:55",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "The Chainsmokers Featuring Halsey",
+        "song": "Closer",
+        "start": "1:11",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Luis Fonsi & Daddy Yankee Featuring Justin Bieber",
+        "song": "Despacito",
+        "start": "1:01",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Lil Nas X Featuring Billy Ray Cyrus",
+        "song": "Old Town Road",
+        "start": "0:27",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Harry Styles",
+        "song": "As It Was",
+        "start": "0:43",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Morgan Wallen",
+        "song": "Last Night",
+        "start": "0:44",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Shaboozey",
+        "song": "A Bar Song (Tipsy)",
+        "start": "0:47",
+        "why": "From the list of the greatest hits"
+    },
+    {
+        "name": "Ella Langley",
+        "song": "Choosin' Texas",
+        "start": "1:29",
+        "why": "From the list of the greatest hits"
+    }
 ]

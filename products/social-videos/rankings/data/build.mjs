@@ -2,16 +2,17 @@ import fs from 'node:fs';
 import { fading } from './fading.mjs';
 import { entries, tracks } from './load.mjs';
 import { artistName, artistsOf, isJoint, mainArtistsOf, songTitle } from './names.mjs';
-import { pace, shortLeads, slowClimbs, steady } from './pace.mjs';
+import { evenParts, pace, shortLeads, slowClimbs, steady } from './pace.mjs';
 
 const PLACES = 10;
 const SECONDS = 78;
 
 // Fewer weeks at number 1 let in more songs. A ranking of one genre will need a lower number.
-const HITS = { minimum: 5, seconds: 180, climb: 2.5 };
+const HITS = { minimum: 5, seconds: 180, climb: 2.5, lead: 2, shortest: 5, longest: 6 };
 
 // A week with a joint song counts as `joint` points: 1 is the same as a solo song, 0 leaves joint songs out
-const ERAS = { minimum: 5, seconds: 120, joint: 1 };
+// Everyone who leads for `lead` seconds gets a part of the video, and each part lasts `shortest` to `longest` seconds
+const ERAS = { minimum: 5, seconds: 120, joint: 1, lead: 3, shortest: 7, longest: 9 };
 const dates = [...new Set(entries.map((entry) => entry.date))];
 const byDate = Map.groupBy(entries, (entry) => entry.date);
 
@@ -101,9 +102,12 @@ const hits = fading({
     weeks: weeksAtTop.get(id).length,
     ...item,
 }));
-save('hits', hits, slowClimbs(hits, dates.length, HITS.seconds, HITS.climb), {
+const hitPace = slowClimbs(hits, dates.length, HITS.seconds, HITS.climb);
+const calmHits = evenParts({ items: hits, at: hitPace, shortest: HITS.lead }, HITS.shortest, HITS.longest);
+save('hits', hits, calmHits.at, {
     label: `At least ${HITS.minimum} weeks at number 1`,
     swap: 54,
+    parts: calmHits.parts,
 });
 
 const ownWeeksAtTop = new Map();
@@ -121,4 +125,6 @@ const eras = fading({
     ...item,
     top: item.r.some((place) => place < 5) ? topSongs(id, inTop10, mainArtistsOf) : [],
 }));
-save('eras', eras, shortLeads(eras, dates.length, ERAS.seconds), { swap: 45 });
+const eraPace = shortLeads(eras, dates.length, ERAS.seconds);
+const calm = evenParts({ items: eras, at: eraPace, shortest: ERAS.lead }, ERAS.shortest, ERAS.longest);
+save('eras', eras, calm.at, { swap: 45, parts: calm.parts });
