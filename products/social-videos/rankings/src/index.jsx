@@ -9,7 +9,7 @@ import { FPS, INTRO, SECONDS, stretch } from './timing';
 const VIDEOS = [
     {
         id: 'artists',
-        data: stretch(artists, SECONDS.landscape),
+        data: stretch(artists, SECONDS.artists),
         title: 'The biggest artists since 1958',
         subtitle: 'Weeks in the top 10 of the Hot 100, all songs added up',
         legend: 'Color: decade of the first top 10 hit',
@@ -17,13 +17,13 @@ const VIDEOS = [
     {
         id: 'artists-portrait',
         portrait: true,
-        data: stretch(artists, SECONDS.portrait),
+        data: stretch(artists, SECONDS['artists-portrait']),
         title: 'The biggest artists since 1958',
         subtitle: 'Weeks in the top 10 of the Hot 100',
     },
     {
         id: 'songs',
-        data: stretch(songs, 78),
+        data: stretch(songs, SECONDS.songs),
         title: 'The longest-running hits since 1958',
         subtitle: 'Total weeks in the Hot 100',
         legend: 'Color: decade the song first charted',

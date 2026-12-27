@@ -1,6 +1,6 @@
 export const FPS = 60;
 export const INTRO = 1.5;
-export const SECONDS = { landscape: 112, portrait: 54 };
+export const SECONDS = { artists: 112, 'artists-portrait': 54, songs: 78 };
 const SWAP = 17;
 
 const clamp = (value, max) => Math.max(0, Math.min(max, value));

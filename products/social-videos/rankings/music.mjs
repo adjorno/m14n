@@ -10,8 +10,11 @@ const SHORTEST = 5;
 const FADE = 0.6;
 const LOUDNESS = 0.14;
 
-const [video, folder, output] = process.argv.slice(2).map((x) => path.resolve(x));
-if (!output) throw new Error('Usage: npm run music -- <video.mp4> <folder with songs> <new video.mp4>');
+const [id, ...paths] = process.argv.slice(2);
+const [video, folder, output] = paths.map((x) => path.resolve(x));
+if (!output || !SECONDS[id]) {
+    throw new Error('Usage: npm run music -- <video> <video.mp4> <folder with songs> <new video.mp4>');
+}
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'm14n-music-'));
 
 const ffmpeg = (...args) =>
@@ -68,15 +71,29 @@ const loudest = (song, seconds) => {
     return { start: averages.indexOf(best), volume: Math.min(4, LOUDNESS / Math.sqrt(best || 1)) };
 };
 
-const leaders = (data, length) => {
-    const parts = [];
+const duration = ({ from, to }) => to - from;
+
+// The one who leads for most of the time
+const longest = (parts) => {
+    const total = (name) => parts.filter((part) => part.name === name).reduce((sum, part) => sum + duration(part), 0);
+    return parts.map((part) => part.name).reduce((best, name) => (total(name) > total(best) ? name : best));
+};
+
+// Everyone who leads long enough gets a song. Short changes in between share one, so that there is always music.
+const slots = (data, length) => {
+    const starts = [];
     for (let frame = 0; frame <= data.at.at(-1) * FPS; frame++) {
         const { name } = leaderAt(data, frame / FPS);
-        if (parts.at(-1)?.name !== name) parts.push({ name, from: INTRO + frame / FPS });
+        if (starts.at(-1)?.name !== name) starts.push({ name, from: frame ? INTRO + frame / FPS : 0 });
     }
-    return parts
-        .map((part, i) => ({ ...part, to: parts[i + 1]?.from ?? length }))
-        .filter((part) => part.to - part.from >= SHORTEST);
+    const groups = [];
+    for (const [i, start] of starts.entries()) {
+        const part = { ...start, to: starts[i + 1]?.from ?? length };
+        const short = duration(part) < SHORTEST;
+        if (short && groups.at(-1)?.short) groups.at(-1).parts.push(part);
+        else groups.push({ short, parts: [part] });
+    }
+    return groups.map(({ parts }) => ({ name: longest(parts), from: parts[0].from, to: parts.at(-1).to }));
 };
 
 const add = (mix, song, { from, to }, length) => {
@@ -93,13 +110,13 @@ const add = (mix, song, { from, to }, length) => {
     return start;
 };
 
-const { width, height, durationInSeconds: length } = await getVideoMetadata(video);
-const artists = JSON.parse(fs.readFileSync(new URL('src/data/artists.json', import.meta.url)));
-const data = stretch(artists, width > height ? SECONDS.landscape : SECONDS.portrait);
+const { durationInSeconds: length } = await getVideoMetadata(video);
+const source = new URL(`src/data/${id.split('-')[0]}.json`, import.meta.url);
+const data = stretch(JSON.parse(fs.readFileSync(source)), SECONDS[id]);
 const mix = new Float32Array(Math.ceil(length * RATE) * 2);
 const files = fs.readdirSync(folder);
 
-for (const part of leaders(data, length)) {
+for (const part of slots(data, length)) {
     const file = files.find((x) => path.parse(x).name.toLowerCase() === part.name.toLowerCase());
     const time = `${part.from.toFixed(1)} to ${part.to.toFixed(1)} s`;
     if (!file) {

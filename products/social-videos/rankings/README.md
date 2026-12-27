@@ -33,13 +33,13 @@ The API cannot deliver these numbers yet (#332).
 
 ## Listen to the number 1
 
-`npm run music` puts songs into a finished artist video. Each song plays while its artist is number 1 for at least 5 seconds.
+`npm run music` puts songs into a finished video. Each one plays while its artist or song is number 1 for at least 5 seconds. Shorter changes in between share one song, from whoever leads most of that time, so there is always music.
 
 ```
-npm run music -- out/artists-portrait.mp4 music out/with-music.mp4
+npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.mp4
 ```
 
-- Name each file after its artist, for example `music/The Beatles.m4a`. The script prints who is missing.
+- Name each file after the artist, for example `music/The Beatles.m4a`, or after the song for the video `songs`, for example `music/The Twist.m4a`. The script prints who is missing.
 - It starts at the loudest part, which is usually the chorus, and makes all songs equally loud.
 - **Only for watching it yourself, with songs you own.** Never publish such a video and never commit a song. Files with copy protection do not work.
 
