@@ -27,6 +27,15 @@ npm run render -- artists-portrait out/test.png 40
 - The first start downloads a browser. To use an installed Chrome instead, set `CHROME_PATH`.
 - Tested on Windows only. macOS should work, but nobody has tried it yet.
 
+## Plan a new ranking
+
+1. **Definition:** say in one sentence who counts, for example "at least 5 weeks at number 1". Show it in the video. If it needs more than one sentence, it is too complicated.
+2. **Data:** check that nobody important is missing. Correct what changes the top 10.
+3. **List:** before making a video, write down all leaders in order and how long each one leads, well-known names that are left out, and names that look odd. The maintainer checks this list.
+4. **Quick draft,** then the final version, then the music.
+
+Three numbers can be changed: the minimum, the points for each place and the loss per month. Change them when the video is dull or the list looks odd, not to help a certain artist or song. "Greatest" is our opinion, but the rule is clear, so people can argue about it.
+
 ## Update the numbers
 
 1. Restore a backup into a local database. `scripts/test-backup-restore.ps1` shows how.
