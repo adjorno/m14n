@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { fading } from './fading.mjs';
 import { entries, tracks } from './load.mjs';
-import { artistName, artistsOf, songTitle } from './names.mjs';
+import { artistName, artistsOf, mainArtistsOf, songTitle } from './names.mjs';
 import { pace, shortLeads, slowClimbs, steady } from './pace.mjs';
 
 const PLACES = 10;
@@ -9,6 +9,7 @@ const SECONDS = 78;
 
 // Fewer weeks at number 1 let in more songs. A ranking of one genre will need a lower number.
 const HITS = { minimum: 5, seconds: 180, climb: 2.5 };
+const ERAS = { minimum: 5, seconds: 120 };
 const dates = [...new Set(entries.map((entry) => entry.date))];
 const byDate = Map.groupBy(entries, (entry) => entry.date);
 
@@ -49,11 +50,11 @@ const weekly = (weeks) => {
 };
 
 // The three songs with the most weeks so far, stored whenever they change
-const topSongs = (artist, included) => {
+const topSongs = (artist, included, idsOf = artistsOf) => {
     const weeks = new Map();
     const changes = [];
     dates.forEach((date, week) => {
-        const songs = byDate.get(date).filter((entry) => included(entry) && artistsOf(entry.track).includes(artist));
+        const songs = byDate.get(date).filter((entry) => included(entry) && idsOf(entry.track).includes(artist));
         if (!songs.length) return;
         for (const { track } of songs) weeks.set(track, (weeks.get(track) ?? 0) + 1);
         const top = [...weeks].sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -98,14 +99,19 @@ save('hits', hits, slowClimbs(hits, dates.length, HITS.seconds, HITS.climb), {
     swap: 54,
 });
 
+const ownWeeksAtTop = new Map();
+for (const { track, rank } of entries) {
+    if (rank > 1) continue;
+    for (const id of mainArtistsOf(track)) ownWeeksAtTop.set(id, (ownWeeksAtTop.get(id) ?? 0) + 1);
+}
 const eras = fading({
-    idsOf: ({ track }) => artistsOf(track),
+    idsOf: ({ track }) => mainArtistsOf(track).filter((id) => ownWeeksAtTop.get(id) >= ERAS.minimum),
     pointsOf: (entry) => (inTop10(entry) ? 1 : 0),
     calm: 1,
     digits: 2,
 }).map(({ id, ...item }) => ({
     name: artistName(id),
     ...item,
-    top: item.r.some((place) => place < 5) ? topSongs(id, inTop10) : [],
+    top: item.r.some((place) => place < 5) ? topSongs(id, inTop10, mainArtistsOf) : [],
 }));
-save('eras', eras, shortLeads(eras, dates.length, 120), { swap: 45 });
+save('eras', eras, shortLeads(eras, dates.length, ERAS.seconds), { swap: 45 });

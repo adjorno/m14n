@@ -14,7 +14,7 @@ const VIDEOS = [
         portrait: true,
         data: stretch(eras, SECONDS['eras-portrait']),
         title: 'The biggest artist of every era',
-        subtitle: 'Weeks in the top 10, fading over time',
+        subtitle: 'Weeks in the top 10 with own songs, fading over time',
     },
     {
         id: 'hits-portrait',

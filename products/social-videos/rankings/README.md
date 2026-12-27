@@ -66,8 +66,8 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 
 **Data**
 - An artist gets the weeks of all songs, also of collaborations. This needs the links between artists.
-- The Jordanaires are left out, because they sang on the songs of Elvis Presley and would stand next to him.
-- Four collaborations without a link in the database are corrected in `data/names.mjs`.
+- The Jordanaires are left out, because they sang on the songs of Elvis Presley and would stand next to him. The database links those songs only to them, so `data/names.mjs` gives them back to Elvis Presley.
+- Five collaborations with a missing or wrong link in the database are corrected in `data/names.mjs`.
 
 **Greatest hits**
 - A sum that only grows makes a dull video for songs, because the bars freeze as soon as a song leaves the chart. So the score loses 1% a month without new points. 5% changed number 1 more than twice a second.
@@ -77,7 +77,7 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 
 **Artist of every era**
 - One point for every week of a song in the top 10, with the same loss of 1% a month. Without it, the Beatles lead for 38 years.
-- Collaborations count in full for everyone. That is why Taylor Swift, who mostly sings alone, only leads in 2026. This stays, because it is a good topic for comments.
+- Only own songs count, not guest appearances after "Featuring", and only artists with at least 5 weeks at number 1 with them (`ERAS.minimum`). Otherwise Ludacris and T-Pain come in third and second.
 
 **Topics**
 - A short period such as "The biggest artists of the 90s" probably fits a short video better. Since 1958, the Beatles lead for a quarter of the time.
