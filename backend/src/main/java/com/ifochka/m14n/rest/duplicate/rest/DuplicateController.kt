@@ -421,8 +421,9 @@ class DuplicateController(
             mDuplicateTrackRepository.updateTracks(duplicateTrack, originalTrack)
             mDuplicateTrackRepository.save(
                 DuplicateTrack(
-                    originalTrack.artist!!.generateDuplicateTitle(duplicateTrack.title!!),
-                    originalTrack,
+                    duplicateTitle = duplicateTrack.title,
+                    duplicateArtistName = duplicateTrack.artist?.name,
+                    track = originalTrack,
                 ),
             )
 

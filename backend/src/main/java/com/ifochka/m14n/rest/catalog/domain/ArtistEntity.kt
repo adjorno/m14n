@@ -20,7 +20,5 @@ data class ArtistEntity(
     @Column(name = "NAME_NORMALIZED", insertable = false, updatable = false)
     var nameNormalized: String? = null,
 ) {
-    fun generateDuplicateTitle(title: String): String = "$name - $title"
-
     override fun toString(): String = name.toString()
 }

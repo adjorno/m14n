@@ -1,9 +1,5 @@
 package com.ifochka.m14n.rest.notification
 
-import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
-import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
-import com.ifochka.m14n.rest.catalog.domain.TrackEntity
-import com.ifochka.m14n.rest.catalog.domain.TrackRepository
 import com.ifochka.m14n.rest.chart.domain.ChartListEntity
 import com.ifochka.m14n.rest.chart.domain.ChartListRepository
 import com.ifochka.m14n.rest.chart.domain.ChartRepository
@@ -30,8 +26,7 @@ import org.springframework.transaction.support.TransactionTemplate
 class ChartUpdateService(
     transactionManager: PlatformTransactionManager,
     private val entityManager: EntityManager,
-    private val artistRepository: ArtistRepository,
-    private val trackRepository: TrackRepository,
+    private val songMatcher: ChartSongMatcher,
     private val chartRepository: ChartRepository,
     private val weekRepository: WeekRepository,
     private val chartListRepository: ChartListRepository,
@@ -112,17 +107,8 @@ class ChartUpdateService(
         val chartList = chartListRepository.save(ChartListEntity(chart = chart, week = week))
         val tracks = tracksParser.parse(document)
         logger.info("'${chartMeta.name}' — new week $dateStr, importing ${tracks.size} tracks")
-        tracks.forEach { bbTrack ->
-            val artist = artistRepository.findByName(bbTrack.artist.trim())
-                ?: artistRepository.save(ArtistEntity(name = bbTrack.artist.trim()))
-            val track = trackRepository.findByTitleAndArtist(bbTrack.title.trim(), artist)
-                ?: trackRepository.save(
-                    TrackEntity(
-                        title = bbTrack.title.trim(),
-                        artist = artist,
-                        artistName = artist.name,
-                    ),
-                )
+        val songs = songMatcher.match(tracks.map { ChartSongName(it.title.trim(), it.artist.trim()) })
+        tracks.zip(songs).forEach { (bbTrack, track) ->
             chartTrackRepository.save(
                 ChartTrackEntity(
                     track = track,
