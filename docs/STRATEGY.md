@@ -147,9 +147,33 @@ Anyone can pick one. Create an issue first, if there is none.
 - The Telegram bot: a song you have probably forgotten (A, #327)
 - New songs of one genre, once a week (B)
 - Scenes from everyday life with forgotten songs. Not now (C, #381)
-- A quiz: "How many of these do you know?" or "Which was the bigger hit?" (D)
+- Quizzes made from our data, see below (D)
 - A card game or a postcard with 5 songs and a QR code (D)
 - How this was made, for developers (E, #330)
+
+### Quizzes Made From Our Data
+The maintainer wants quizzes and a playful side, similar to Kahoot. (C, 2026-12-28) How we do it is still a proposal. (P)
+
+**The core is one generator:** it makes questions with the right answer and a surprising fact, and every channel uses the same questions.
+
+| Kind of question | Example |
+|---|---|
+| Which was bigger? | Who had more weeks in the top 10 of the Hot 100, Madonna or The Beatles? Madonna, 225 to 213 |
+| Which stayed longer? | "Radioactive" or "Blinding Lights"? "Blinding Lights", 90 weeks to 87 |
+| Which came first? | Put three songs in the right order |
+| Do you know it? | 10 songs of one time and genre. The ones you missed become your list (A) |
+
+| Where | Why | Effort |
+|---|---|---|
+| Telegram channels | Telegram has a quiz with a right answer and an explanation built in | Small |
+| Kahoot | For a party or a team. It [imports questions from a spreadsheet](https://support.kahoot.com/hc/articles/115002812547). Player limits of the free plan and public sharing were not checked | Small |
+| Video | "How many do you know?" See the tests above | Medium |
+| `m14n.com` | A short quiz every day, with a result to send to friends. Needs no account | Medium |
+
+- **What makes it a game:** a score, a daily series, and a challenge for the people who were there.
+- **Start without sound.** Questions about numbers and years need no music license.
+- **For developers:** the generator is an example of what the API can do.
+- **Others:** Heardle, a daily game about guessing songs, was bought by Spotify in 2022 and [closed in 2023](https://en.wikipedia.org/wiki/Heardle).
 
 ## Open Questions
 - Which years and genres come first? Proposal: 1995 to 2010, rock, alternative and dance.
