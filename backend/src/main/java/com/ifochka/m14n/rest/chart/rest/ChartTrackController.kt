@@ -51,7 +51,7 @@ class ChartTrackController(
         @RequestParam(name = "chartListId") chartListId: Long,
     ) {
         val theChartListTracks =
-            mChartTrackRepository.findByChartList(mChartListRepository.findById(chartListId).orElse(null))
+            mChartTrackRepository.findByChartListOrderByRank(mChartListRepository.findById(chartListId).orElse(null))
         for (ct in theChartListTracks) {
             val chartTrackId = ct.id ?: continue
             val thePreviousWeekRanks = mChartTrackRepository.findPreviousWeekRank(chartTrackId)

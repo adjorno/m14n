@@ -23,7 +23,7 @@ class HotHundredPost(
         val chart = chartRepository.findByName(CHART_NAME)
         val week = weekRepository.findByDate(date)
         val chartList = if (chart != null && week != null) chartListRepository.findByChartAndWeek(chart, week) else null
-        val entries = chartList?.let { chartTrackRepository.findByChartList(it) }.orEmpty().sortedBy { it.rank }
+        val entries = chartList?.let { chartTrackRepository.findByChartListOrderByRank(it) }.orEmpty()
         val numberOne = entries.firstOrNull { it.rank == 1 } ?: return
         val highestDebut = entries.firstOrNull { it.lastWeekRank == 0 && isDebut(it, date) }
         val biggestJump = entries.filter { it.lastWeekRank > it.rank }.maxByOrNull { it.lastWeekRank - it.rank }

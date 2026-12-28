@@ -7,7 +7,7 @@ import org.springframework.data.repository.CrudRepository
 import org.springframework.data.repository.query.Param
 
 interface ChartTrackRepository : CrudRepository<ChartTrackEntity, Long> {
-    fun findByChartList(chartList: ChartListEntity): List<ChartTrackEntity>
+    fun findByChartListOrderByRank(chartList: ChartListEntity): List<ChartTrackEntity>
 
     fun findByTrackAndChartList(
         track: TrackEntity,

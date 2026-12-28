@@ -54,6 +54,6 @@ class ChartListController(
         if (theChartList == null) {
             throw ChartListNotFoundException()
         }
-        return theChartList.toResponse(chartTrackRepository.findByChartList(theChartList))
+        return theChartList.toResponse(chartTrackRepository.findByChartListOrderByRank(theChartList))
     }
 }
