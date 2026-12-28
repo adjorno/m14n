@@ -175,6 +175,22 @@ The maintainer wants quizzes and a playful side, similar to Kahoot. (C, 2026-12-
 - **For developers:** the generator is an example of what the API can do.
 - **Others:** Heardle, a daily game about guessing songs, was bought by Spotify in 2022 and [closed in 2023](https://en.wikipedia.org/wiki/Heardle).
 
+### Trends We Could Reflect
+The maintainer wants to look at trends of any kind and ask what our data can add. (C, 2026-12-28) All ideas here are proposals and none is chosen. (P) Trends were checked on 2026-12-28 and get old quickly.
+
+| Trend | What our data can add | Tried on our data? |
+|---|---|---|
+| **Old hits as viral sounds.** This week people use ["I'm With You", "Mambo No. 5" and "Kung Fu Fighting"](https://newengen.com/insights/tiktok-trends/) | "Your feed is singing a song from 2002": the first life of a viral song, posted while it is viral | Yes. "I'm With You" was number 4 in February 2003 and stayed 27 weeks |
+| **Audio Twin** in [Spotify Wrapped 2026](https://www.nbcnews.com/pop-culture/music/spotify-wrapped-2026-new-features-top-artists-rcna612100): a stranger with your taste | **Chart twins:** two songs that moved through the charts in almost the same way | Yes. "In The End" by Linkin Park and "You're Beautiful" by James Blunt |
+| **Photos of two people over the years,** with the year on each photo | The song of each of these years, for couples, friends or a team | Possible with the API |
+| **AI assistants with apps.** [Spotify works inside Claude and ChatGPT](https://www.musicbusinessworldwide.com/sunos-new-mcp-tool-lets-users-make-songs-inside-chatgpt-claude-and-gemini-as-its-developer-api-gets-a-sign-in-portal-but-remains-in-beta/), and so does Suno | A connector for our API: "Rock songs from 2003 that I have probably forgotten". Ours picks the songs, the one of Spotify makes the playlist | Not tried |
+| **Doubts about AI music.** In one study [88% preferred the idea of music made by people](https://fortune.com/2026/12/24/tidal-ai-music-ban-study-listeners-human-made-songs/) | Lists from the decades before AI music existed | Possible with the API |
+| **Offline and physical things.** CD sales in the USA rose in the first half of 2026 | A printed "mix CD": a cover, 12 songs of one summer and a QR code | Not tried |
+| **Music at the table.** The maker of Hitster reports [more than 10 million games sold](https://globaltoynews.com/2026/09/16/64814/) | A printable game in which people guess the place or the number of weeks, not the year | Not tried |
+| **Daily games in the browser,** for example with [rare answers](https://manilatimes.net/2026/12/28/tmt-newswire/plentisoft/one-in-a-krillion-introduces-a-fresh-take-on-online-trivia-with-rare-answer-challenges/2498159) | "Name a top 10 hit of 2004 that nobody else names." The rarest answer wins, so knowing a hidden gem pays off | Possible with the API |
+
+**How to use it:** look at the trends once a week and ask three questions. Do we have data about it? Can we add something nobody else shows? Can it be ready in a day or two, before the trend is over?
+
 ## Open Questions
 - Which years and genres come first? Proposal: 1995 to 2010, rock, alternative and dance.
 - How much time does the maintainer have each week? One topic a week is a guess.
