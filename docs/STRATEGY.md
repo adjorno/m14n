@@ -1,0 +1,130 @@
+# Launch Strategy
+
+First version, 2026-12-28, for the first 6 weeks after `m14n.com` opens. It says how we reach people. Who the product is for and what it promises is in [`Goals.md`](../.claude/rules/Goals.md).
+
+**C** means decided by the maintainer. **P** means proposed and not decided yet. Change this file when we learn something.
+
+## How We Work
+- We are small, open and flexible. New ideas go on the list below, and no idea is closed too early. (C)
+- We try many small things, and each one takes days, not weeks. (C)
+- **Every experiment counts twice:** music fans get something to enjoy, developers get an example of what the API can do. (C)
+- Income is not a goal. We want an audience and a developer community. (C)
+- Free solutions first. Money is fine if the result justifies it. (C)
+- Accounts must never be at risk. A blocked or muted post is acceptable, a blocked account is not. (C)
+
+## What People Need
+The person is a millennial with a job, a family and little time. Music was always part of life, but there is no time left to look for it. (C)
+
+| | Case | Starts from | We give | Can the data do it? |
+|---|---|---|---|---|
+| **A** | Old, but new to me | Songs I love | Songs of the same time and style that I missed | Yes |
+| **B** | Up to date | A genre and 5 minutes | What is new right now | Yes |
+| **C** | Fits the moment | A situation or a mood | Songs that match it | Partly. The data does not know moods, so a person chooses |
+| **D** | Pass the time | Nothing | Something to watch and to argue about | Yes |
+| **E** | Understand | A question | An answer from the charts since 1958 | Yes |
+
+D and E bring people in, A to C are the reason to come back. (P)
+
+**Two ideas behind it**
+- **A few songs you know, a few you don't.** Someone who likes 3 of 5 songs trusts the list and looks for the other 2. The known songs are the proof, the unknown ones are the gift. (C)
+- **Situations, not favorites.** People remember where they were and who was there. The song brings it back, and it can be rock, dance or lounge. The feeling is only implied. (C)
+
+**A hidden gem** is a song that people kept listening to although it never got to the top, often in the chart of a single genre. It may be famous today. The best example is MGMT – Kids: place 9 in the alternative chart, but 39 weeks. (C) A first formula is in #381.
+
+## What Makes Us Different
+We do not compete with Spotify or YouTube Music. They have the music, we have the reason to listen, and we link to them. (C)
+
+| They | We |
+|---|---|
+| Start from what you clicked | Start from what you lived |
+| Play more of the same | Show what you missed next to what you loved |
+| Do not explain why a song is there | Explain it, for example "39 weeks in the charts, never at the top" |
+| Make a list for you alone | Make the same list for everyone, so that you can send it to the people who were there |
+
+This comparison comes from general knowledge. Check what they offer today before using it in public. (P)
+
+## Step 1: The Basics
+Nothing else starts before these are done, because every channel leads to the website.
+
+| | Task | Who | Issue |
+|---|---|---|---|
+| 1 | `m14n.com`: a fast page in plain HTML with the headline, one video and links to all channels. The web app moves to `app.m14n.com` when it is ready for users | Agent | #359 |
+| 2 | Articles under `m14n.com/rankings`, not under a separate address | Agent | None yet |
+| 3 | Profiles: the same name, picture and text everywhere, with a link to `m14n.com` | Maintainer | #360 |
+| 4 | Search: sitemap, a title and a description for every page, Google Search Console | Both | None yet |
+| 5 | Decide whether AI crawlers may read our pages. Cloudflare blocks several of them today, for example GPTBot and ClaudeBot | Maintainer | None yet |
+| 6 | Agree on what we measure | Maintainer | #335 |
+
+**Why plain HTML:** the web app draws everything with code and has almost no readable text. Google can run code, but [the large AI crawlers do not](https://vercel.com/blog/the-rise-of-the-ai-crawler).
+
+## Step 2: Articles That Start a Discussion
+Each article answers one question with a short answer, a table, the rule behind it and a video. It is a little provocative: the numbers are real, the rule is open, and people will disagree. (C)
+
+| | Article | Why people will argue | Numbers |
+|---|---|---|---|
+| 1 | The biggest artists since 1958 | Drake leads with 404 weeks in the top 10 of the Hot 100, The Beatles are only number 12 with 213 | Ready, `rankings/src/data/artists.json` |
+| 2 | Was music really better in 2000? | Everybody has an opinion | Missing |
+| 3 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
+
+- Explain what makes a ranking unfair. In the first article, streaming changed the charts, and guest appearances count like own songs.
+- The videos "Greatest number 1s" and "Dance hits of all time" slowly forget old songs. Their last picture is not an all-time ranking and must not be used as one.
+- A few good pages are better than hundreds of generated ones.
+
+## Step 3: One Topic, All Channels
+One topic a week. (P)
+
+| Channel | What | Length |
+|---|---|---|
+| `m14n.com` | The article | |
+| YouTube | Landscape video | 2 to 5 minutes |
+| YouTube Shorts | One part of it | Under 60 seconds |
+| Instagram | Portrait video | Up to 3 minutes, longer ones are not recommended to new people |
+| Telegram | One surprising fact and the link, in English and Russian | |
+| X | The most provocative line and a picture. Free accounts can post videos of up to 140 seconds | |
+| TikTok | Later. The account exists | |
+
+- First guess for the time: Tuesday, Thursday or Sunday at 20:00 in Central Europe, which is early afternoon in New York. Studies disagree, so our own numbers decide.
+- Answer comments, above all those that disagree.
+- For developers, add how it was made, first on X and later on Discord (#179). Open Discord when two or three examples can be tried out.
+
+## Step 4: Compare Ideas
+Change **one thing at a time** and decide before the start what counts as better.
+
+| Test | Version 1 | Version 2 | What decides |
+|---|---|---|---|
+| Promise | "Hidden gems your feed won't show you." | "The Beatles are only number 12." | Clicks to the website |
+| Kind of video | Ranking | A few known and a few unknown songs | Watched to the end, saved |
+| Length | Under 60 seconds | About 2 minutes | Watched to the end, new followers |
+| Audience | Music fans | Developers: "Made with our API in two days" | Clicks, access tokens |
+
+- **Without money** the numbers are small at first. Compare several posts of each kind, and treat the result as a hint, not as proof.
+- **With money** an ad shows both versions to similar people at the same time, which is a fairer test. Start with about 50 euros for one test, after the website is online and one topic worked without ads. (P)
+- Ads need music that is cleared for advertising. Instagram does not promote [Reels with licensed songs or over 90 seconds](https://www.facebook.com/help/instagram/570215404599013).
+
+## Numbers After 6 Weeks
+All limits are proposals for #335. (P)
+
+| | Continue | Stop or change |
+|---|---|---|
+| Videos | At least one gets 10 times our usual views | All stay the same after 10 posts |
+| Website | People come from at least two channels | Almost nobody clicks |
+| Developers | 5 people make real requests | Nobody gets past the access token |
+
+Followers alone say little. Search results take months, so do not judge them after 6 weeks.
+
+## List of Ideas
+Anyone can pick one. Create an issue first, if there is none.
+
+- A web page where you tap the songs you know and get the ones you missed (A)
+- The Telegram bot: a song you have probably forgotten (A, #327)
+- New songs of one genre, once a week (B)
+- Scenes from everyday life with forgotten songs. Not now (C, #381)
+- "Which is the bigger hit?" as a quiz (D)
+- A card game or a postcard with 5 songs and a QR code (D)
+- How this was made, for developers (E, #330)
+
+## Open Questions
+- Which years and genres come first? Proposal: 1995 to 2010, rock, alternative and dance.
+- How much time does the maintainer have each week? One topic a week is a guess.
+- `Goals.md` says to show years and ages, #323 says never to mention them. Which is right for articles, videos and the bot?
+- Which music may the YouTube videos contain?
