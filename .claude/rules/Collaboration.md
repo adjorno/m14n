@@ -19,6 +19,7 @@ Decided by the maintainer on 2026-12-28.
 - **Data:** the maintainer decides with data. Every piece of work says which number should change, where we see it and what we compare it with. If we cannot see it yet, making it visible is part of the work.
 - **Improve:** when something about our process does not work, propose a better rule here. Stay flexible.
 - **Keep details:** add to documents and restructure them. Do not remove content to make them shorter without asking.
+- **One place for each detail:** the details of an idea are in its issue, and documents only link to it. Two copies drift apart.
 
 ## This Repository Is Public
 - Never write secrets, tokens, keys, personal data, or paths and names from a personal machine into it.

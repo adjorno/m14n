@@ -213,23 +213,6 @@ One topic a week. (P)
 - Answer comments, above all those that disagree.
 - For developers, add how it was made, first on X and later on Discord (#179). Open Discord when two or three examples can be tried out.
 
-## Compare Ideas
-Issue: #387
-
-Change **one thing at a time** and decide before the start what counts as better.
-
-| Test | Version 1 | Version 2 | What decides |
-|---|---|---|---|
-| Promise | "Hidden gems your feed won't show you." | "The Beatles are only number 12." | Clicks to the website |
-| Kind of video | Ranking | A few known and a few unknown songs | Watched to the end, saved |
-| Kind of video | A few known and a few unknown songs | The same songs as a quiz: "How many do you know?" | Watched to the end, comments |
-| Length | Under 60 seconds | About 2 minutes | Watched to the end, new followers |
-| Audience | Music fans | Developers: "Made with our API in two days" | Clicks, access tokens |
-
-- **Without money** the numbers are small at first. Compare several posts of each kind, and treat the result as a hint, not as proof.
-- **With money** an ad shows both versions to similar people at the same time, which is a fairer test. Start with about 50 euros for one test, after the website is online and one topic worked without ads. (P)
-- Ads need music that is cleared for advertising. Instagram does not promote [Reels with licensed songs or over 90 seconds](https://www.facebook.com/help/instagram/570215404599013).
-
 ## When to Continue or Stop
 Proposals for #335, about 6 weeks after the start. (P)
 
@@ -242,59 +225,17 @@ Proposals for #335, about 6 weeks after the start. (P)
 Followers alone say little. Search results take months, so do not judge them after 6 weeks.
 
 ## List of Ideas
-Anyone can pick one. Create an issue first, if there is none.
+Anyone can pick one. Create an issue first, if there is none. **The details are only in the issues,** so that there is one place to change them.
 
 - A web page where you tap the songs you know and get the ones you missed (A)
 - The Telegram bot: a song you have probably forgotten (A, #327)
 - New songs of one genre, once a week (B)
 - Scenes from everyday life with forgotten songs. Not now (C, #381)
-- Quizzes made from our data, see below (D)
-- A card game or a postcard with 5 songs and a QR code (D)
+- Quizzes made from our data, also as a card game or a postcard (D, #384)
+- Reflect current trends with our data (#385)
+- Let AI assistants use our API (#386)
+- Compare ideas and audiences with small tests (#387)
 - How this was made, for developers (E, #330)
-
-### Quizzes Made From Our Data
-Issue: #384
-
-The maintainer wants quizzes and a playful side, similar to Kahoot. (C, 2026-12-28) How we do it is still a proposal. (P)
-
-**The core is one generator:** it makes questions with the right answer and a surprising fact, and every channel uses the same questions.
-
-| Kind of question | Example |
-|---|---|
-| Which was bigger? | Who had more weeks in the top 10 of the Hot 100, Madonna or The Beatles? Madonna, 225 to 213 |
-| Which stayed longer? | "Radioactive" or "Blinding Lights"? "Blinding Lights", 90 weeks to 87 |
-| Which came first? | Put three songs in the right order |
-| Do you know it? | 10 songs of one time and genre. The ones you missed become your list (A) |
-
-| Where | Why | Effort |
-|---|---|---|
-| Telegram channels | Telegram has a quiz with a right answer and an explanation built in | Small |
-| Kahoot | For a party or a team. It [imports questions from a spreadsheet](https://support.kahoot.com/hc/articles/115002812547). Player limits of the free plan and public sharing were not checked | Small |
-| Video | "How many do you know?" See the tests above | Medium |
-| `m14n.com` | A short quiz every day, with a result to send to friends. Needs no account | Medium |
-
-- **What makes it a game:** a score, a daily series, and a challenge for the people who were there.
-- **Start without sound.** Questions about numbers and years need no music license.
-- **For developers:** the generator is an example of what the API can do.
-- **Others:** Heardle, a daily game about guessing songs, was bought by Spotify in 2022 and [closed in 2023](https://en.wikipedia.org/wiki/Heardle).
-
-### Trends We Could Reflect
-Issues: #385, #386
-
-The maintainer wants to look at trends of any kind and ask what our data can add. (C, 2026-12-28) All ideas here are proposals and none is chosen. (P) Trends were checked on 2026-12-28 and get old quickly.
-
-| Trend | What our data can add | Tried on our data? |
-|---|---|---|
-| **Old hits as viral sounds.** This week people use ["I'm With You", "Mambo No. 5" and "Kung Fu Fighting"](https://newengen.com/insights/tiktok-trends/) | "Your feed is singing a song from 2002": the first life of a viral song, posted while it is viral | Yes. "I'm With You" was number 4 in February 2003 and stayed 27 weeks |
-| **Audio Twin** in [Spotify Wrapped 2026](https://www.nbcnews.com/pop-culture/music/spotify-wrapped-2026-new-features-top-artists-rcna612100): a stranger with your taste | **Chart twins:** two songs that moved through the charts in almost the same way | Yes. "In The End" by Linkin Park and "You're Beautiful" by James Blunt |
-| **Photos of two people over the years,** with the year on each photo | The song of each of these years, for couples, friends or a team | Possible with the API |
-| **AI assistants with apps.** [Spotify can be used inside Claude](https://claude.com/marketplace/connectors/spotify) | A connector for our API: "Rock songs from 2003 that I have probably forgotten". Ours picks the songs, the one of Spotify makes the playlist | Not tried |
-| **Doubts about AI music.** In one study [88% preferred the idea of music made by people](https://fortune.com/2026/12/24/tidal-ai-music-ban-study-listeners-human-made-songs/) | Lists from the decades before AI music existed | Possible with the API |
-| **Offline and physical things.** CD sales in the USA [rose by 16%](https://cordcuttersnews.com/cd-sales-jump-16-and-outpace-vinyl-growth/) in the first half of 2026 | A printed "mix CD": a cover, 12 songs of one summer and a QR code | Not tried |
-| **Music at the table.** The maker of Hitster reports [more than 10 million games sold](https://globaltoynews.com/2026/09/16/64814/) | A printable game in which people guess the place or the number of weeks, not the year | Not tried |
-| **Daily games in the browser,** for example with [rare answers](https://manilatimes.net/2026/12/28/tmt-newswire/plentisoft/one-in-a-krillion-introduces-a-fresh-take-on-online-trivia-with-rare-answer-challenges/2498159) | "Name a top 10 hit of 2004 that nobody else names." The rarest answer wins, so knowing a hidden gem pays off | Possible with the API |
-
-**How to use it:** look at the trends once a week and ask three questions. Do we have data about it? Can we add something nobody else shows? Can it be ready in a day or two, before the trend is over?
 
 ## Open Questions
 - Which years and genres come first? Proposal: 1995 to 2010, rock, alternative and dance.
