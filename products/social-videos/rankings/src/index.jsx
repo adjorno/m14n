@@ -1,6 +1,5 @@
 import React from 'react';
 import { Composition, registerRoot } from 'remotion';
-import alternative from './data/alternative.json';
 import artists from './data/artists.json';
 import eras from './data/eras.json';
 import hits from './data/hits.json';
@@ -9,14 +8,16 @@ import { Landscape } from './Landscape';
 import { Portrait } from './Portrait';
 import { FPS, INTRO, SECONDS, stretch } from './timing';
 
+// The files made by data/ranking.mjs contain their own title
+const files = import.meta.webpackContext('./data', { recursive: false, regExp: /\.json$/ });
+const RANKINGS = files
+    .keys()
+    .map((file) => ({ id: `${file.slice(2, -5)}-portrait`, data: files(file) }))
+    .filter(({ data }) => data.title)
+    .map(({ id, data }) => ({ id, data, portrait: true, title: data.title, subtitle: data.subtitle }));
+
 const VIDEOS = [
-    {
-        id: 'alternative-portrait',
-        portrait: true,
-        data: stretch(alternative, SECONDS['alternative-portrait']),
-        title: 'The greatest alternative hits',
-        subtitle: `Since 1988, ${alternative.label.toLowerCase()}`,
-    },
+    ...RANKINGS,
     {
         id: 'eras-portrait',
         portrait: true,

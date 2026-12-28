@@ -2,7 +2,6 @@ import { entries } from './load.mjs';
 
 const PLACES = 15;
 const MONTHLY_LOSS = 0.01;
-const FADE = (1 - MONTHLY_LOSS) ** (12 / 52);
 const CALM_WEEKS = 8;
 export const dates = [...new Set(entries.map((entry) => entry.date))];
 
@@ -15,15 +14,16 @@ const average = (values) => {
     });
 };
 
-// Points add up while they come in. Without new points, the score loses 1% a month.
-const history = (weeks, id, calm) => {
+// Points add up while they come in. Without new points, the score loses a part of it every month.
+const history = (weeks, id, { calm, loss }) => {
+    const kept = (1 - loss) ** (12 / 52);
     let score = 0;
-    const scores = weeks.map((points) => (score = points.has(id) ? score + points.get(id) : score * FADE));
+    const scores = weeks.map((points) => (score = points.has(id) ? score + points.get(id) : score * kept));
     return Array.from({ length: calm }).reduce(average, scores);
 };
 
 // `calm` is how often the scores are averaged. More is calmer, but every time adds a delay of a month.
-export const fading = ({ idsOf, pointsOf, calm, digits }) => {
+export const fading = ({ idsOf, pointsOf, calm, digits, loss = MONTHLY_LOSS }) => {
     const first = new Map();
     const byDate = Map.groupBy(entries.filter(pointsOf), (entry) => entry.date);
     const weeks = dates.map((date) => {
@@ -39,7 +39,7 @@ export const fading = ({ idsOf, pointsOf, calm, digits }) => {
     const all = [...first].map(([id, date]) => ({
         id,
         r: Array(dates.length).fill(PLACES),
-        v: history(weeks, id, calm),
+        v: history(weeks, id, { calm, loss }),
         decade: Math.floor(date.slice(0, 4) / 10) * 10,
     }));
     dates.forEach((_, week) => {

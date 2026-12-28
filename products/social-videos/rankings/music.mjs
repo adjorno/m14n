@@ -11,7 +11,7 @@ const LOUDNESS = 0.2;
 
 const [id, ...paths] = process.argv.slice(2);
 const [video, folder, output] = paths.map((x) => path.resolve(x));
-if (!output || !SECONDS[id]) {
+if (!output) {
     throw new Error('Usage: npm run music -- <video> <video.mp4> <folder with songs> <new video.mp4>');
 }
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'm14n-music-'));
@@ -77,8 +77,9 @@ const add = (mix, song, start, { from, to }, length) => {
 const inSeconds = (time) => time.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
 
 const { durationInSeconds: length } = await getVideoMetadata(video);
-const source = new URL(`src/data/${id.split('-')[0]}.json`, import.meta.url);
-const data = stretch(JSON.parse(fs.readFileSync(source)), SECONDS[id]);
+const source = new URL(`src/data/${id.replace('-portrait', '')}.json`, import.meta.url);
+const numbers = JSON.parse(fs.readFileSync(source));
+const data = SECONDS[id] ? stretch(numbers, SECONDS[id]) : numbers;
 const mix = new Float32Array(Math.ceil(length * RATE) * 2);
 const files = fs.readdirSync(folder);
 const songs = JSON.parse(fs.readFileSync(new URL('songs.json', import.meta.url)));

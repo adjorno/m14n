@@ -7,7 +7,9 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 | `artists` | 1920 x 1080 | 2 min | YouTube |
 | `artists-portrait` | 1080 x 1920 | 59 s | TikTok, YouTube Shorts, Instagram |
 | `hits-portrait` | 1080 x 1920 | 4 min | The greatest number 1 hits |
-| `alternative-portrait` | 1080 x 1920 | 3 min | The greatest alternative hits |
+| `alternative-portrait`, `rap-portrait`, `electronic-portrait`, `rock-portrait`, `club-portrait` | 1080 x 1920 | 1 to 3 min | The greatest hits of one genre |
+| `alternative-crossover-portrait`, `rap-crossover-portrait`, `club-crossover-portrait` | 1080 x 1920 | 2 min | Number 1s of a genre that conquered the Hot 100 |
+| `eighties-portrait`, `nineties-portrait`, `noughties-portrait` | 1080 x 1920 | 2 to 3 min | The greatest hits of a decade |
 | `eras-portrait` | 1080 x 1920 | 2 min | The biggest artist of every era |
 | `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
 
@@ -45,14 +47,17 @@ Three numbers can be changed: the minimum, the points for each place and the los
 
 The API cannot deliver these numbers yet (#332).
 
-### Other charts
+### Genres, decades and crossovers
 
-The videos about one genre need no database. They read the JSON files of a chart in `adjorno/billibdata`:
+`data/rankings.mjs` holds the rules of these videos. `node data/ranking.mjs <id>` calculates one of them.
+
+- Decades and crossovers use the numbers in `export`.
+- A genre reads the JSON files of its chart in `adjorno/billibdata`, without a database. The name of the folder in `export` is its `source`:
 
 1. `node data/chart.mjs <billibdata>/data/alternative-airplay export/alternative`
-2. Set `EXPORT=export/alternative` and run `node data/alternative.mjs`.
+2. `node data/ranking.mjs alternative`
 
-For a new genre, copy `data/alternative.mjs`, add the video to `src/index.jsx` and its length to `src/timing.js`. Then add songs and photos.
+A new entry in `data/rankings.mjs` is enough for a new video. Then add songs and photos.
 
 ## Listen to the number 1
 
@@ -98,7 +103,13 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 **Greatest hits**
 - A sum that only grows makes a dull video for songs, because the bars freeze as soon as a song leaves the chart. So the score loses 1% a month without new points. 5% changed number 1 more than twice a second.
 - The points are 100 divided by the place. With 101 minus the place, and also with its square, songs led that were never number 1 but stayed for a long time.
-- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`. In the alternative video, every number 1 takes part. With at least 8 weeks, the first 2 years had no contenders.
+- Only songs with at least 5 weeks at number 1 count. That is calmer than 3 weeks and leaves out favorites such as "Blinding Lights", which gives people something to discuss. The number is `HITS.minimum` in `data/build.mjs`.
+**Genres, decades and crossovers**
+- Every number 1 of the chart takes part. With at least 8 weeks, the first 2 years of the alternative chart had no contenders. The winners stay almost the same, because the points already reward staying at the top.
+- A decade loses 5% of the points a month. With 1%, "Every Breath You Take" led from 1983 to 1989.
+- One year is too short for a video, because only 1 to 6 songs lead.
+- Genre charts and the Hot 100 are not mixed. Of the alternative number 1s, about 40% never entered the Hot 100, and until the end of 1998 radio hits that were not sold as a single could not. A crossover video ranks the number 1s of a genre only by the Hot 100 instead.
+- The charts have different ids, so `data/crossing.mjs` recognizes a song by its title and first artist.
 - The video runs slower while a future number 1 climbs. Spreading the points over two years was calm too, but songs led a year too late.
 
 **Artist of every era**
