@@ -11,7 +11,7 @@ process.env.FROM = from ?? '';
 process.env.TO = to ?? '';
 const { greatestHits } = await import('./hits.mjs');
 
-const among = genre && numberOnesOf(`export/${genre}`, process.env.EXPORT);
+const among = genre && new Set([genre].flat().flatMap((name) => [...numberOnesOf(`export/${name}`, process.env.EXPORT)]));
 const data = greatestHits({ ...options, among });
 const first = data.dates[0].slice(0, 4);
 const period = to ? `${first} to ${to.slice(0, 4)}` : `Since ${first}`;

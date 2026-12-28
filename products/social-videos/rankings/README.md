@@ -7,8 +7,8 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 | `artists` | 1920 x 1080 | 2 min | YouTube |
 | `artists-portrait` | 1080 x 1920 | 59 s | TikTok, YouTube Shorts, Instagram |
 | `hits-portrait` | 1080 x 1920 | 4 min | The greatest number 1 hits |
-| `alternative-portrait`, `rap-portrait`, `electronic-portrait`, `rock-portrait`, `club-portrait` | 1080 x 1920 | 1 to 3 min | The greatest hits of one genre |
-| `alternative-crossover-portrait`, `rap-crossover-portrait`, `club-crossover-portrait` | 1080 x 1920 | 2 min | Number 1s of a genre that conquered the Hot 100 |
+| `alternative-portrait`, `rap-portrait`, `electronic-portrait`, `rock-portrait`, `dance-portrait` | 1080 x 1920 | 1 to 3 min | The greatest hits of one genre |
+| `alternative-crossover-portrait`, `rap-crossover-portrait`, `dance-crossover-portrait` | 1080 x 1920 | 2 min | Number 1s of a genre that conquered the Hot 100 |
 | `eighties-portrait`, `nineties-portrait`, `noughties-portrait` | 1080 x 1920 | 2 to 3 min | The greatest hits of a decade |
 | `eras-portrait` | 1080 x 1920 | 2 min | The biggest artist of every era |
 | `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
@@ -56,6 +56,11 @@ The API cannot deliver these numbers yet (#332).
 
 1. `node data/chart.mjs <billibdata>/data/alternative-airplay export/alternative`
 2. `node data/ranking.mjs alternative`
+
+Dance has two charts, because Dance Airplay only starts in 2003. Each week counts one of them:
+`node data/chart.mjs <billibdata>/data/dance-club-play-songs <billibdata>/data/hot-dance-airplay export/dance`
+
+`dance-crossover` needs the folders `club`, `electronic` and `dance-airplay` in `export`, and `EXPORT=export`.
 
 A new entry in `data/rankings.mjs` is enough for a new video. Then add songs and photos.
 
