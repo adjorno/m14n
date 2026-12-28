@@ -21,7 +21,7 @@ Confirmed by the maintainer on 2026-12-28. This is the base for features, landin
 
 **How we say it**
 - **Hidden gems, openly:** the headline. Knowing a song that others don't makes people feel special.
-- **Nostalgia, only implied:** show years, ages and the feeling of a time, but never use the word in public texts.
+- **Nostalgia, only implied:** never use the word in public texts. Articles and videos can show years. The Telegram bot opens a scene instead and never mentions age (#323).
 - **For busy people:** any list in a few clicks, prompts or requests.
 - **No algorithm guesses what you like:** you choose the genre and the time, everyone sees the same list, and nobody can pay us for a better place. Do not call the data "objective" or free of algorithms, because charts count streams too. Headline: "Hidden gems your feed won't show you."
 
@@ -33,6 +33,7 @@ Confirmed by the maintainer on 2026-12-28. This is the base for features, landin
 - **Music fans** get a bot, daily posts and videos in channels such as Telegram, X, YouTube, TikTok and Instagram. These also show developers what they can build.
 - First comes an MVP, then numbers, then the decision which audience matters more. What the MVP has to reach: #335.
 - Think of the product first, then of the tools it needs.
+- The next steps, what we measure, the rough direction and all ideas: `docs/STRATEGY.md`. Read it before working on the website, articles, videos or channels.
 
 ## Order of Work
 State on 2026-12-27: the data is cleaned up and the API is live for a trial. The current work is the MVP above.
