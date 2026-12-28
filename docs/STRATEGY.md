@@ -44,6 +44,8 @@ From the second month on, the numbers decide: more of the topics that did better
 
 First topics: the biggest artists since 1958, the 2000s, the 90s. The videos of the decades (`noughties.json`, `nineties.json`) slowly forget old songs, so the songs from the end of the decade win. The articles need their own count.
 
+**We look at every topic closely and from several perspectives.** (C) We count the same question in different ways before we write. If the answers disagree, that is the story: for "Who is the biggest artist?" seven ways of counting give five different winners (#383). The article shows all of them, takes a clear position in the title, and ends with a question to the reader.
+
 ### What We Post on X
 Every day has its own kind of post, so nobody has to start with an empty page. An agent prepares all 7 for the week, and the maintainer approves them once.
 
