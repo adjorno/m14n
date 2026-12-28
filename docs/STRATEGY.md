@@ -19,10 +19,10 @@ The scope for the start, from the maintainer on 2026-12-28. (C) The suggestions 
 
 | | Action | Suggestion to start with | To decide | Issue |
 |---|---|---|---|---|
-| 1 | **Landing page** on `m14n.com` that counts its visits from the first day | One page with the headline, one video and all links | Text and look | #359 |
+| 1 | **Landing page** on `m14n.com` that counts its visits from the first day | The headline "Hidden gems your feed won't show you.", the first article, one video and all links | Text and look | #359 |
 | 2 | **Blog with three basic articles** | 1. "Songs from the 2000s you forgot you loved" (C), 2. the biggest artists since 1958, 3. the 90s in a nutshell | The third topic | #388, #383 |
-| 3 | **Instagram** | 2 videos a week, portrait, about 2 minutes, music added in Instagram's program Edits | First video | #224 |
-| 4 | **YouTube, short** | 3 videos a week, portrait, 50 to 58 seconds, one part of the topic | First video | #224 |
+| 3 | **Instagram** | 2 videos a week, portrait, about 2 minutes, music added in Instagram's program Edits | Which songs of the first topic | #224 |
+| 4 | **YouTube, short** | 3 videos a week, portrait, 50 to 58 seconds, one part of the topic | Which songs of the first topic | #224 |
 | 5 | **YouTube, long** | 1 video every two weeks, landscape. The first one 3 to 5 minutes, the second one 10 to 12 | Which music | #224 |
 | 6 | **Telegram: hidden gems** | One gem a week in the channels, chosen by a person from a list made with our data | The rule for a gem | #327 for the bot |
 | 7 | **X: one post every day** | The weekly plan below | Whether we write by hand at first | #321 |
@@ -52,6 +52,8 @@ One topic a week for all channels. A topic is good if it gets at least 3 times y
 From the second month on, the numbers decide: more of the topics that did better than usual, and one new experiment a week.
 
 **The first topic is "Songs from the 2000s you forgot you loved"** (#388), because it delivers what we promise. A ranking of the most famous names would be the wrong first impression. The biggest artists (#383) come second, and the 90s could be third. (C for the first two)
+
+**One story everywhere:** the headline of the page, the first video and the first Telegram gem all come from this topic and use songs from the same list. (C)
 
 The videos of the decades (`noughties.json`, `nineties.json`) slowly forget old songs, so the songs from the end of the decade win. An article about a decade needs its own count.
 
@@ -186,7 +188,7 @@ Each article answers one question with a short answer, a table, the rule behind 
 | | Article | Why people will argue | Numbers |
 |---|---|---|---|
 | 1 | Songs from the 2000s you forgot you loved | Everybody has a song that is missing | Need a rule, see #388 |
-| 2 | The biggest artists since 1958 | Drake leads with 404 weeks in the top 10 of the Hot 100, The Beatles are only number 12 with 213 | Ready, `rankings/src/data/artists.json` |
+| 2 | The biggest artists since 1958 | Drake leads, and The Beatles are only number 12 | Have to be counted again before publishing, see #383 |
 | 3 | Was music really better in 2000? | Everybody has an opinion | Missing |
 | 4 | Why we stop finding new music, and 5 songs you missed because of it | It is about the reader. An article like this was the most popular one of another newsletter | Missing |
 | 5 | The 90s in a nutshell, and the 2000s in a nutshell | Everybody misses a song | Need their own count, see above |
