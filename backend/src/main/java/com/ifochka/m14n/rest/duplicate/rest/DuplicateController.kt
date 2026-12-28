@@ -226,7 +226,7 @@ class DuplicateController(
         println("CHECK STARTED")
         while (currentFrom <= theSize) {
             val theChartList = mChartListRepository.findById(currentFrom).orElse(null)
-            val theChartTracks = mChartTrackRepository.findByChartList(theChartList)
+            val theChartTracks = mChartTrackRepository.findByChartListOrderByRank(theChartList)
 
             if (thePreviousChartList != null &&
                 thePreviousChartList.chart?.id != theChartList.chart?.id
@@ -239,7 +239,8 @@ class DuplicateController(
                 thePreviousChartList = mChartListRepository.findById(theChartList.previousChartListId!!).orElse(null)
             }
             if (thePreviousChartTracks.isEmpty() && thePreviousChartList != null) {
-                thePreviousChartTracks = mChartTrackRepository.findByChartList(thePreviousChartList).toMutableList()
+                thePreviousChartTracks =
+                    mChartTrackRepository.findByChartListOrderByRank(thePreviousChartList).toMutableList()
             }
             if (thePreviousChartTracks.isNotEmpty()) {
                 for (theChartTrack in theChartTracks) {
