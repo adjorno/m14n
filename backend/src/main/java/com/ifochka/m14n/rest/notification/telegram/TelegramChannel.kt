@@ -35,7 +35,14 @@ class TelegramChannel(
         try {
             restClient.post()
                 .uri("/bot{token}/sendMessage", botToken)
-                .body(mapOf("chat_id" to channel, "text" to text))
+                .body(
+                    mapOf(
+                        "chat_id" to channel,
+                        "text" to text,
+                        "parse_mode" to "HTML",
+                        "link_preview_options" to mapOf("is_disabled" to true),
+                    ),
+                )
                 .retrieve()
                 .toBodilessEntity()
             logger.info("Posted to {}", channel)

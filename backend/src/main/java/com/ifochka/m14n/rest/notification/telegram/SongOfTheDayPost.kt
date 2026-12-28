@@ -16,8 +16,10 @@ class SongOfTheDayPost(
             listOfNotNull(
                 texts.text(locale, "song-of-the-day"),
                 "",
-                track.toString(),
+                track.toHtml(),
                 debut?.let { texts.text(locale, "in-charts-since", texts.date(locale, it)) },
+                "",
+                texts.text(locale, "listen", track.youTubeSearch()),
             ).joinToString("\n")
         }
     }
