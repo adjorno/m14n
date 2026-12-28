@@ -9,10 +9,9 @@ const LETTERS = [
 ];
 const WIDTH = LETTERS.reduce((sum, { width }) => sum + width + GAP, -GAP);
 
-// Overlaps the letter by 0.1, otherwise a thin line is visible
+// Reaches into the letter, otherwise a thin line is visible
 const leg = ([left, right], slip) =>
-    `M${left + slip} 59.9H${right + slip}V68H${right}V84H${left}V76H${left - slip}V68H${left + slip}Z` +
-    `M${left - slip} 68H${right - slip}V76H${left - slip}Z`;
+    `M${left + slip} 56H${right}V60H${right + slip}V68H${right - slip}V76H${right}V84H${left}V76H${left - slip}V68H${left + slip}Z`;
 
 export const Logo = ({ height, color, slipped = true, style }) => {
     let x = 0;

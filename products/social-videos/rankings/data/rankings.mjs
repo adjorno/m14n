@@ -9,8 +9,8 @@ const CROSSOVER = { ...GENRE, source: '', seconds: 120 };
 export const RANKINGS = {
     alternative: { ...GENRE, source: 'alternative', title: 'Alternative hits', seconds: 120 },
     rap: { ...GENRE, source: 'rap', title: 'Hip‑hop hits', seconds: 130 },
-    electronic: { ...GENRE, source: 'electronic', title: 'Electronic hits', seconds: 50 },
-    rock: { ...GENRE, source: 'rock', title: 'Rock hits', seconds: 60 },
+    electronic: { ...GENRE, source: 'electronic', title: 'Electronic hits 2013–2026', seconds: 50 },
+    rock: { ...GENRE, source: 'rock', title: 'Rock hits 2009–2026', seconds: 60 },
     club: { ...GENRE, source: 'club', title: 'Club hits', seconds: 95, to: '2006-12-31' },
     'alternative-crossover': {
         ...CROSSOVER,

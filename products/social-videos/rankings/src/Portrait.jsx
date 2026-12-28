@@ -123,7 +123,7 @@ export const Portrait = ({ data, title, places = 10 }) => {
                 <div
                     style={{
                         ...heading,
-                        fontSize: 76,
+                        fontSize: 72,
                         lineHeight: 1.08,
                         letterSpacing: -2,
                     }}
