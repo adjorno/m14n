@@ -43,6 +43,32 @@ We do not compete with Spotify or YouTube Music. They have the music, we have th
 
 This comparison comes from general knowledge. Check what they offer today before using it in public. (P)
 
+## What Already Worked for Others
+Checked on 2026-12-28. We see only what succeeded, not the many that failed with the same idea, so these are hints and not proof.
+
+| Kind | Example | Result |
+|---|---|---|
+| Songs of a time | "100 songs that 2000s kids grew up with", 14 minutes, YouTube | 56.8 million views |
+| Forgotten songs | "forgotten hit songs // 2000-2015", 11 minutes, YouTube | 7.2 million views |
+| Quiz | "Guess The Song: 00s!", 15 minutes, YouTube | 3.7 million views |
+| Quiz, new | "Guess the 100 songs everyone knows", 19 minutes, YouTube | 3.0 million views in 10 months |
+| Ranking with bars, the early one | "Best-Selling Music Artists 1969 - 2019", YouTube | 19.6 million views |
+| Ranking with bars, recent ones | Three similar videos of 2026, YouTube | 66 to about 6,400 views |
+| Article | [When Do We Stop Finding New Music?](https://www.statsignificant.com/p/when-do-we-stop-finding-new-music) | First in the list of top articles. The newsletter has over 26,000 subscribers |
+| Article | [How Many Artists Did The Beatles Kill?](https://www.cantgetmuchhigher.com/p/how-many-artists-did-the-beatles) | 213 points and 216 comments on Hacker News |
+| Article | [I Analyzed Chord Progressions in 680k Songs](https://www.cantgetmuchhigher.com/p/i-analyzed-chord-progressions-in) | 308 points and 147 comments on Hacker News |
+| Website to play with | [Radiooooo](https://radiooooo.com): choose a country and a decade | 371 points on Hacker News |
+| Website to play with | [Every Noise at Once](https://everynoise.com): a map of all genres | 344 points on Hacker News |
+
+**What we learn from it (P)**
+1. **Known and forgotten songs work, and so do quizzes.** Both let people test themselves: "Do I know this one?" This supports the idea of a few known and a few unknown songs.
+2. **A ranking with bars alone is not enough anymore.** Many channels make the same one from sales numbers. Ours needs its own question, for example dance hits or hip-hop, or a surprising result.
+3. **On YouTube the successful ones are long,** 10 to 20 minutes, with about 8 seconds for each song. Our 2 to 5 minutes may be too short there.
+4. **The best titles are a question or a claim** about something people have feelings for: getting older, The Beatles, forgotten stars. None is called "analysis of chart data".
+5. **The most popular article is about our audience:** people who stop finding new music when they get older.
+6. **Developers share things to play with and honest data work.** Hacker News is a good place for the website with an example, not for a video.
+7. **Instagram may suit our age group better than TikTok.** One creator for millennials [reported this](https://www.aol.com/99-posts-might-instantly-transport-040027399.html), with 473,000 followers there and 140,000 on TikTok.
+
 ## Step 1: The Basics
 Nothing else starts before these are done, because every channel leads to the website.
 
@@ -64,7 +90,8 @@ Each article answers one question with a short answer, a table, the rule behind 
 |---|---|---|---|
 | 1 | The biggest artists since 1958 | Drake leads with 404 weeks in the top 10 of the Hot 100, The Beatles are only number 12 with 213 | Ready, `rankings/src/data/artists.json` |
 | 2 | Was music really better in 2000? | Everybody has an opinion | Missing |
-| 3 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
+| 3 | Why we stop finding new music, and 5 songs you missed because of it | It is about the reader. An article like this was the most popular one of another newsletter | Missing |
+| 4 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
 
 - Explain what makes a ranking unfair. In the first article, streaming changed the charts, and guest appearances count like own songs.
 - The videos "Greatest number 1s" and "Dance hits of all time" slowly forget old songs. Their last picture is not an all-time ranking and must not be used as one.
@@ -76,7 +103,7 @@ One topic a week. (P)
 | Channel | What | Length |
 |---|---|---|
 | `m14n.com` | The article | |
-| YouTube | Landscape video | 2 to 5 minutes |
+| YouTube | Landscape video | 2 to 5 minutes, then test 10 to 15 |
 | YouTube Shorts | One part of it | Under 60 seconds |
 | Instagram | Portrait video | Up to 3 minutes, longer ones are not recommended to new people |
 | Telegram | One surprising fact and the link, in English and Russian | |
@@ -94,6 +121,7 @@ Change **one thing at a time** and decide before the start what counts as better
 |---|---|---|---|
 | Promise | "Hidden gems your feed won't show you." | "The Beatles are only number 12." | Clicks to the website |
 | Kind of video | Ranking | A few known and a few unknown songs | Watched to the end, saved |
+| Kind of video | A few known and a few unknown songs | The same songs as a quiz: "How many do you know?" | Watched to the end, comments |
 | Length | Under 60 seconds | About 2 minutes | Watched to the end, new followers |
 | Audience | Music fans | Developers: "Made with our API in two days" | Clicks, access tokens |
 
@@ -119,7 +147,7 @@ Anyone can pick one. Create an issue first, if there is none.
 - The Telegram bot: a song you have probably forgotten (A, #327)
 - New songs of one genre, once a week (B)
 - Scenes from everyday life with forgotten songs. Not now (C, #381)
-- "Which is the bigger hit?" as a quiz (D)
+- A quiz: "How many of these do you know?" or "Which was the bigger hit?" (D)
 - A card game or a postcard with 5 songs and a QR code (D)
 - How this was made, for developers (E, #330)
 
