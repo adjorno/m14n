@@ -6,7 +6,7 @@ import hits from './data/hits.json';
 import songs from './data/songs.json';
 import { Landscape } from './Landscape';
 import { Portrait } from './Portrait';
-import { FPS, INTRO, SECONDS, stretch } from './timing';
+import { FPS, INTRO, LANDSCAPE_INTRO, OUTRO, SECONDS, stretch } from './timing';
 
 // The files made by data/ranking.mjs contain their own title
 const files = import.meta.webpackContext('./data', { recursive: false, regExp: /\.json$/ });
@@ -22,14 +22,14 @@ const VIDEOS = [
         id: 'eras-portrait',
         portrait: true,
         data: stretch(eras, SECONDS['eras-portrait']),
-        title: 'The biggest artist of every era',
+        title: 'Artists of every era',
         subtitle: 'Weeks in the top 10 with own songs, fading over time',
     },
     {
         id: 'hits-portrait',
         portrait: true,
         data: stretch(hits, SECONDS['hits-portrait']),
-        title: 'The greatest number 1 hits since 1958',
+        title: 'Greatest number 1s',
         subtitle: hits.label,
     },
     {
@@ -43,7 +43,7 @@ const VIDEOS = [
         id: 'artists-portrait',
         portrait: true,
         data: stretch(artists, SECONDS['artists-portrait']),
-        title: 'The biggest artists since 1958',
+        title: 'Biggest artists',
         subtitle: 'Weeks in the top 10 of the Hot 100',
     },
     {
@@ -58,7 +58,7 @@ const VIDEOS = [
 registerRoot(() =>
     VIDEOS.map(({ id, portrait, ...props }) => {
         const Video = portrait ? Portrait : Landscape;
-        const hold = portrait ? 3.33 : 5.5;
+        const around = portrait ? INTRO + 3.33 + OUTRO : LANDSCAPE_INTRO + 5.5;
         return (
             <Composition
                 key={id}
@@ -67,7 +67,7 @@ registerRoot(() =>
                 fps={FPS}
                 width={portrait ? 1080 : 1920}
                 height={portrait ? 1920 : 1080}
-                durationInFrames={Math.round((INTRO + props.data.at.at(-1) + hold) * FPS)}
+                durationInFrames={Math.round((around + props.data.at.at(-1)) * FPS)}
             />
         );
     }),

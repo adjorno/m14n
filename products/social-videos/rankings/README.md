@@ -87,7 +87,7 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 - A photo and a song need time: 7 to 9 seconds for an artist and 5 to 6 for a song (`shortest` and `longest` in `data/build.mjs`). The years pass more slowly when the lead changes often. Very short leads get no part of their own, so the photo can differ from the top bar for a moment.
 - The photo fades over 1.5 seconds. Faster changes at the bottom draw the eyes away from the bars.
 - 10 bars are better than 15 on a phone. With 15, the text is a third smaller. `places` sets the number.
-- A faint watermark in the middle of the picture cannot be cropped away.
+- Portrait videos have no watermark: it covers names and numbers, and the logo under the year is easier to read. How a video starts and ends, the titles, colors and fonts are in [`design/README.md`](../../../design/README.md).
 - The color shows the decade of the first hit and never changes for an artist.
 - When two are equal, whoever was ahead stays ahead. Otherwise the bars jump.
 

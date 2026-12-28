@@ -3,10 +3,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { getVideoMetadata, RenderInternals } from '@remotion/renderer';
-import { INTRO, partsOf, SECONDS, stretch } from './src/timing.js';
+import { INTRO, LANDSCAPE_INTRO, MUSIC, partsOf, SECONDS, stretch } from './src/timing.js';
 
 const RATE = 44100;
 const FADE = 1;
+const FIRST_FADE = 3;
 const LOUDNESS = 0.2;
 
 const [id, ...paths] = process.argv.slice(2);
@@ -61,7 +62,7 @@ const volume = (song, start, seconds) => {
     return Math.min(4, LOUDNESS / Math.sqrt(average || 1));
 };
 
-const add = (mix, song, start, { from, to }, length) => {
+const add = (mix, song, start, { from, to }, length, fadeIn) => {
     const seconds = Math.min(to + FADE, length) - from;
     const gain = volume(song, start, seconds);
     const fadeOut = to >= length ? 2 * FADE : FADE;
@@ -69,10 +70,13 @@ const add = (mix, song, start, { from, to }, length) => {
     const first = Math.floor(start * RATE);
     for (let i = 0; i < seconds * RATE && offset + i < mix.length / 2; i++) {
         const time = i / RATE;
-        const fade = Math.max(0, Math.min(1, time / FADE, (seconds - time) / fadeOut));
+        const fade = Math.max(0, Math.min(1, time / fadeIn, (seconds - time) / fadeOut));
         for (const side of [0, 1]) mix[(offset + i) * 2 + side] += gain * fade * (song[(first + i) * 2 + side] ?? 0);
     }
 };
+
+// macOS can store letters such as é as two characters
+const sameName = (a, b) => a.normalize() === b.normalize();
 
 const inSeconds = (time) => time.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
 
@@ -84,20 +88,22 @@ const mix = new Float32Array(Math.ceil(length * RATE) * 2);
 const files = fs.readdirSync(folder);
 const songs = JSON.parse(fs.readFileSync(new URL('songs.json', import.meta.url)));
 
+const isPortrait = id.endsWith('-portrait');
+const intro = isPortrait ? INTRO : LANDSCAPE_INTRO;
 const played = new Map();
 const parts = partsOf(data);
 for (const [i, { leader, from }] of parts.entries()) {
-    const part = { name: leader.name, from: i && INTRO + from, to: i + 1 < parts.length ? INTRO + parts[i + 1].from : length };
+    const part = { name: leader.name, from: i ? intro + from : isPortrait ? MUSIC : 0, to: i + 1 < parts.length ? intro + parts[i + 1].from : length };
     const time = `${part.name}: ${part.from.toFixed(1)} to ${part.to.toFixed(1)} s`;
     const choice = songs.find(({ name, song }) => (leader.artist ? song : name) === part.name);
-    const file = choice && files.find((x) => path.parse(x).name === (choice.file ?? `${choice.name} - ${choice.song}`));
+    const file = choice && files.find((x) => sameName(path.parse(x).name, choice.file ?? `${choice.name} - ${choice.song}`));
     if (!file) {
         console.log(`${time}, ${choice ? `no file "${choice.name} - ${choice.song}"` : 'not in songs.json'}`);
         continue;
     }
     // A song that comes back continues where it stopped
     const start = played.get(part.name) ?? inSeconds(choice.start);
-    add(mix, await readSong(path.join(folder, file)), start, part, length);
+    add(mix, await readSong(path.join(folder, file)), start, part, length, i ? FADE : FIRST_FADE);
     played.set(part.name, start + part.to - part.from);
     console.log(`${time}, ${choice.song} from second ${start.toFixed(1)}`);
 }
