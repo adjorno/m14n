@@ -16,7 +16,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 | Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend | C |
 | Request numbers | Grafana Cloud, dashboard `m14n-api` | Edited in Grafana, not in the repository yet (#281) | C |
 
-- There is no production environment. `m14n.com` does not resolve, although `README.md` and `Project.md` list it. `api.m14n.com` is the only backend. (C)
+- There is no production environment. `m14n.com` does not resolve, although `Project.md` lists it. `api.m14n.com` is the only backend. (C)
 - No mobile or desktop app has been published. (C)
 - The developer site reads the live API description when it is built. The nightly deployment picks up API changes. (C)
 
@@ -32,10 +32,12 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 
 ### New charts (C)
 - The backend looks for new charts every 3 hours and writes them directly into the live database. They do not reach the JSON files automatically (#178).
+- It only looks for charts that are in `metadata_billboard.json` of the backend and in the table `chart`. There are 27. Dance Airplay, Global 200 and Mainstream Rock were added on 2026-12-28.
+- A song or artist that comes back under another name is added to the entry that is kept. The other names are in the tables `duplicate_track` and `duplicate_artist`, which the merge scripts fill. If both names are on the same chart in the same week, they stay separate.
 
 ## Live Database
 
-State: 40,324 artists, 117,264 songs, 32,979 charts up to 2026-12-26, 1,824,325 positions and 28,925 rows with artist links. (C)
+State: 42,184 artists, 122,102 songs, 36,918 charts up to 2026-12-26, 2,025,620 positions and 30,577 rows with artist links. (C, 2026-12-28)
 
 There is no Flyway. All scripts are run by hand with `psql`, only with the approval of the maintainer.
 
@@ -48,16 +50,18 @@ There is no Flyway. All scripts are run by hand with `psql`, only with the appro
 | `V3__global_rank_from_chart_track.sql` | 2026-12-25 (C) |
 | `V4__create_access_tokens.sql` | 2026-12-26 (C) |
 | `V5__create_developers.sql` | 2026-12-26 (C) |
+| `V6__add_chart_weight.sql` | 2026-12-28 (C) |
+| `V7__remember_duplicate_names.sql` | 2026-12-28 (C) |
 
 **Changes to the data**, in `scripts`
 
 | Script | Run on the live database |
 |---|---|
-| `add-artists.sql` | 2026-12-25, twice: 1,645 and 4 artists (C) |
-| `apply-artist-links.sql` | 2026-12-25, twice. The database has the state of `artist-links/decisions.tsv` of that day (C) |
-| `import-charts.sql` | 2026-12-25: 89 missing charts added, 5 corrected (C) |
-| `merge-duplicate-songs.sql` | 2026-12-25, twice: 1,202 duplicates in total (C) |
-| `merge-duplicate-artists.sql` | 2026-12-25: 339 duplicates (C) |
+| `add-artists.sql` | 2026-12-25, twice: 1,645 and 4 artists. 2026-12-28, for the three new charts: 201 artists (C) |
+| `apply-artist-links.sql` | 2026-12-25, 2026-12-27 and 2026-12-28. The database has the state of `artist-links/decisions.tsv` of 2026-12-28 (C) |
+| `import-charts.sql` | 2026-12-25: 89 missing charts added, 5 corrected. 2026-12-28: 3,939 charts of Dance Airplay, Global 200 and Mainstream Rock (C) |
+| `merge-duplicate-songs.sql` | 2026-12-25, twice: 1,202 duplicates in total. 2026-12-28, for the three new charts: 207 (C) |
+| `merge-duplicate-artists.sql` | 2026-12-25: 339 duplicates. 2026-12-28, for the three new charts: 25 (C) |
 | `fix-last-week-positions.sql` | 2026-12-26: 28,223 values (C) |
 
 No script in the repository is waiting to be run. What still has to be done:
@@ -65,12 +69,22 @@ No script in the repository is waiting to be run. What still has to be done:
 - The columns `first_chart_date`, `total_weeks_on_chart` and `peak_global_rank` of the songs are empty (#274). (C)
 - `chart_track_position` is an incomplete copy of `chart_track`, because new charts are not added to it. Use `chart_track`. (C)
 
+### Adding a chart (C)
+1. Check the files in `adjorno/billibdata`: missing weeks, number of places, broken names, positions of the last week.
+2. On a restored copy, add the chart to the table `chart` with its weight, and run the scripts in the order of `Data.md`. If a merge stops, songs are missing in `duplicates/songs.tsv`.
+3. After the approval, make a backup, do the same on the live database and compare it with the copy.
+4. Add the chart to `metadata_billboard.json` of the backend, so that new weeks are imported.
+
+### Rebuilding the database from the JSON files (C, 2026-12-28)
+- The steps are in `backend/README.md`. The import of all 27 charts takes about 6 minutes and was tested on the Windows PC, including a request to the backend.
+- The result is not the same as the live database: every chart gets the weight 2, also the Global 200, and the duplicates and artist links are missing until the scripts from `Data.md` are run.
+
 ### Backups
-- A scheduled task on the Windows PC makes a backup every Sunday at 13:30, into `Backups/m14n` in the home folder. The first automatic run is on 2026-12-27. (C)
-- All backups are on that one PC. The maintainer postponed a second copy. (C, 2026-12-25)
+- A scheduled task on the Windows PC makes a backup every Sunday at 13:30, into `Backups/m14n` in the home folder. The first automatic run on 2026-12-27 failed, and the cause is unknown. Backups by hand work. Check the run of 2027-01-03. (C)
+- A second copy of some backups is kept outside that PC. It is made by hand, and only after asking the maintainer. (C, 2026-12-28)
 - Test a backup with `powershell -ExecutionPolicy Bypass -File scripts\test-backup-restore.ps1`. It restores the newest file into a temporary Docker database and compares the row counts.
 - Backups contain personal data: never upload them.
-- The backup from before the correction of 2026-12-26 is the last one. The old values of that correction are saved next to it. (C)
+- The old values of the correction of 2026-12-26 are saved next to the backups. (C)
 
 ## Settings
 Only names, never values.
@@ -111,6 +125,9 @@ Only names, never values.
 | Artists with the same name share one entry | Accepted for now (#256) | 2026-12-25 |
 | Every issue has a topic label, such as `telegram` or `website` | One topic per working session | 2026-12-27 |
 | Chart videos are drawn from data with Remotion, not generated by AI | Free and exact (#224) | 2026-12-27 |
+| Every chart has a weight in the overall rankings: 1 for the Global 200, 2 for all others | A number 1 of the Global 200 earns as many points as one of the Hot 100, although the chart is twice as long. Other weights: #174 | 2026-12-28 |
+| The live product never reads `adjorno/billibdata` | The files are for rebuilding the database. The database has to know everything itself, such as other names | 2026-12-28 |
+| `design/` is the single source of truth for logo, colors, fonts and texts | A change there changes no product by itself | 2026-12-28 |
 
 **Rejected ideas (C)**
 - **Counting the kind of question in the bot (PR #311, closed).** The request itself already says what someone wants, and Grafana counts it per channel. The bot uses the public API instead (PR #312), which needed no extra code.
@@ -140,6 +157,7 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 ## GitHub
 - `main` is protected: `build-and-test` and `pr-size` have to pass, and the branch has to be up to date. The maintainer merges. (C)
 - CI does not build the developer site. Build it locally before a pull request. (C)
+- The Kotlin checks are skipped if only documentation, `scripts/`, `products/`, `developer-site/` or `design/` changed. (C, 2026-12-28)
 
 ## Known Problems
 - The API answers with errors for a few seconds during every deployment (#270). Not important before there are users. (C)
@@ -150,16 +168,16 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 - The API cannot answer who the biggest artists of a period were (#332). (C)
 
 ## Unfinished Work and Next Step
-1. **Telegram**, all issues with the label `telegram`. Start with #310, #328, #323 and #324.
+1. **Telegram**, all issues with the label `telegram`. The posts of the channels have a new look (PR #353). Next: #323, #324 and the rest of #328.
 2. **What the MVP has to reach:** #335.
 3. **Developer site:** show what people can build (#330).
-4. **Waiting for the maintainer:** create the Discord server (#179) and the X account (#321), test whether a YouTube link plays inside Telegram (#325).
-5. **Chart videos** (#224): two samples exist. The template is not in a repository yet.
+4. **Waiting for the maintainer:** create the Discord server (#179), the accounts for the channels (#360) and X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
+5. **Chart videos** (#224): the template is in `products/social-videos/rankings`. The maintainer renders and checks the videos. They are published only after `m14n.com` works and the accounts exist.
+6. **New design** (`design/`): use it on the developer site (#362) and in the app (#363, #364).
 
 Before the public launch: answer the question about data rights (#180) and have the terms checked.
 
 ## Open Questions for the Maintainer
 - Will production get its own backend and database?
 - What does `plan_type` in user profiles stand for? In the code it is always `free`.
-- Is the `m14ndata` folder in `README.md` the old name of `adjorno/billibdata`? (U: probably yes)
 - What has to be finished before the production launch? #335 answers this for the MVP.
