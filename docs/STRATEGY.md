@@ -20,7 +20,7 @@ The scope for the start, from the maintainer on 2026-12-28. (C) The suggestions 
 | | Action | Suggestion to start with | To decide | Issue |
 |---|---|---|---|---|
 | 1 | **Landing page** on `m14n.com` that counts its visits from the first day | One page with the headline, one video and all links | Text and look | #359 |
-| 2 | **Blog with three basic articles** | The biggest artists since 1958, then the 2000s in a nutshell, then the 90s in a nutshell | The order | #383 for the first |
+| 2 | **Blog with three basic articles** | 1. "Songs from the 2000s you forgot you loved" (C), 2. the biggest artists since 1958, 3. the 90s in a nutshell | The third topic | #388, #383 |
 | 3 | **Instagram** | 2 videos a week, portrait, about 2 minutes, music added in Instagram's program Edits | First video | #224 |
 | 4 | **YouTube, short** | 3 videos a week, portrait, 50 to 58 seconds, one part of the topic | First video | #224 |
 | 5 | **YouTube, long** | 1 video every two weeks, landscape. The first one 3 to 5 minutes, the second one 10 to 12 | Which music | #224 |
@@ -31,7 +31,8 @@ The scope for the start, from the maintainer on 2026-12-28. (C) The suggestions 
 
 **Open action points: look at these in detail, one at a time, when their action starts**
 - [ ] Each article topic: count it in several ways, find the provocative point, and go through it with the maintainer
-- [ ] The rule for a hidden gem on Telegram
+- [ ] The rule for a forgotten song and for a hidden gem, in the first article and on Telegram
+- [ ] A simple video form for forgotten songs. The template of today only draws bars
 - [ ] The daily posts on X
 - [ ] The length of the videos
 - [ ] The music of the long YouTube videos
@@ -50,7 +51,9 @@ One topic a week for all channels. A topic is good if it gets at least 3 times y
 
 From the second month on, the numbers decide: more of the topics that did better than usual, and one new experiment a week.
 
-First topics: the biggest artists since 1958, the 2000s, the 90s. The videos of the decades (`noughties.json`, `nineties.json`) slowly forget old songs, so the songs from the end of the decade win. The articles need their own count.
+**The first topic is "Songs from the 2000s you forgot you loved"** (#388), because it delivers what we promise. A ranking of the most famous names would be the wrong first impression. The biggest artists (#383) come second, and the 90s could be third. (C for the first two)
+
+The videos of the decades (`noughties.json`, `nineties.json`) slowly forget old songs, so the songs from the end of the decade win. An article about a decade needs its own count.
 
 **We look at every topic closely and from several perspectives.** (C) We count the same question in different ways before we write. If the answers disagree, that is the story: for "Who is the biggest artist?" seven ways of counting give five different winners (#383). The article shows all of them, takes a clear position in the title, and ends with a question to the reader.
 
@@ -169,7 +172,7 @@ These come first, because every channel leads to the website.
 | | Task | Who | Issue |
 |---|---|---|---|
 | 1 | `m14n.com`: a fast page in plain HTML with the headline, one video and links to all channels. The web app moves to `app.m14n.com` when it is ready for users | Agent | #359 |
-| 2 | Articles under `m14n.com/rankings`, not under a separate address | Agent | #383 |
+| 2 | Articles under `m14n.com/rankings`, not under a separate address | Agent | #388, #383 |
 | 3 | Profiles: the same name, picture and text everywhere, with a link to `m14n.com` | Maintainer | #360 |
 | 4 | Search: sitemap, a title and a description for every page, Google Search Console | Both | None yet |
 | 5 | Decide whether AI crawlers may read our pages. Cloudflare blocks several of them today, for example GPTBot and ClaudeBot | Maintainer | None yet |
@@ -182,13 +185,14 @@ Each article answers one question with a short answer, a table, the rule behind 
 
 | | Article | Why people will argue | Numbers |
 |---|---|---|---|
-| 1 | The biggest artists since 1958 | Drake leads with 404 weeks in the top 10 of the Hot 100, The Beatles are only number 12 with 213 | Ready, `rankings/src/data/artists.json` |
-| 2 | Was music really better in 2000? | Everybody has an opinion | Missing |
-| 3 | Why we stop finding new music, and 5 songs you missed because of it | It is about the reader. An article like this was the most popular one of another newsletter | Missing |
-| 4 | The 2000s in a nutshell, and the 90s in a nutshell | Everybody misses a song | Need their own count, see above |
-| 5 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
+| 1 | Songs from the 2000s you forgot you loved | Everybody has a song that is missing | Need a rule, see #388 |
+| 2 | The biggest artists since 1958 | Drake leads with 404 weeks in the top 10 of the Hot 100, The Beatles are only number 12 with 213 | Ready, `rankings/src/data/artists.json` |
+| 3 | Was music really better in 2000? | Everybody has an opinion | Missing |
+| 4 | Why we stop finding new music, and 5 songs you missed because of it | It is about the reader. An article like this was the most popular one of another newsletter | Missing |
+| 5 | The 90s in a nutshell, and the 2000s in a nutshell | Everybody misses a song | Need their own count, see above |
+| 6 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
 
-- Explain what makes a ranking unfair. In the first article, streaming changed the charts, and guest appearances count like own songs.
+- Explain what makes a ranking unfair. In the article about the biggest artists, streaming changed the charts, and guest appearances count like own songs.
 - The videos "Greatest number 1s" and "Dance hits of all time" slowly forget old songs. Their last picture is not an all-time ranking and must not be used as one.
 - A few good pages are better than hundreds of generated ones.
 
