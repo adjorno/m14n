@@ -1,7 +1,8 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import photos from './data/photos.json';
-import { COLOR, DECADE, fontFamily, numbers, shorten } from './theme';
+import { Logo } from './Logo';
+import { COLOR, DECADE, fontFamily, heading, numbers, shorten } from './theme';
 import { FPS, INTRO, partAt, rowsAt, weekAt } from './timing';
 
 const LEFT = 60;
@@ -113,11 +114,11 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
     const year = data.dates[Math.floor(weekAt(data.at, second))].slice(0, 4);
     return (
         <AbsoluteFill style={{ background: COLOR.background, fontFamily, color: COLOR.text }}>
-            <div style={{ position: 'absolute', left: LEFT, top: 90, width: 620 }}>
+            <div style={{ position: 'absolute', left: LEFT, top: 90, width: 660 }}>
                 <div
                     style={{
-                        fontSize: title.length > 32 ? 58 : 66,
-                        fontWeight: 800,
+                        ...heading,
+                        fontSize: title.length > 29 ? 53 : 62,
                         lineHeight: 1.1,
                         letterSpacing: -1,
                     }}
@@ -128,7 +129,21 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
             </div>
             <div style={{ position: 'absolute', right: 60, top: 86, textAlign: 'right' }}>
                 <div style={{ ...numbers, fontSize: 128, lineHeight: 1, letterSpacing: -5 }}>{year}</div>
-                <div style={{ fontSize: 42, fontWeight: 800, color: COLOR.accent, marginTop: 10 }}>M14N</div>
+                <div
+                    style={{
+                        ...heading,
+                        display: 'flex',
+                        justifyContent: 'flex-end',
+                        alignItems: 'center',
+                        gap: 14,
+                        fontSize: 42,
+                        color: COLOR.accent,
+                        marginTop: 10,
+                    }}
+                >
+                    <Logo height={36} color={COLOR.accent} />
+                    M14N
+                </div>
             </div>
             <div
                 style={{
@@ -149,14 +164,10 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
                     position: 'absolute',
                     top: TOP + CHART * 0.62,
                     right: COVERED.right,
-                    fontSize: 150,
-                    lineHeight: 1,
-                    fontWeight: 800,
-                    letterSpacing: -4,
                     opacity: 0.16,
                 }}
             >
-                M14N
+                <Logo height={190} color={COLOR.text} />
             </div>
             <Photos
                 part={part}

@@ -74,6 +74,9 @@ const add = (mix, song, start, { from, to }, length) => {
     }
 };
 
+// macOS can store letters such as é as two characters
+const sameName = (a, b) => a.normalize() === b.normalize();
+
 const inSeconds = (time) => time.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
 
 const { durationInSeconds: length } = await getVideoMetadata(video);
@@ -90,7 +93,7 @@ for (const [i, { leader, from }] of parts.entries()) {
     const part = { name: leader.name, from: i && INTRO + from, to: i + 1 < parts.length ? INTRO + parts[i + 1].from : length };
     const time = `${part.name}: ${part.from.toFixed(1)} to ${part.to.toFixed(1)} s`;
     const choice = songs.find(({ name, song }) => (leader.artist ? song : name) === part.name);
-    const file = choice && files.find((x) => path.parse(x).name === (choice.file ?? `${choice.name} - ${choice.song}`));
+    const file = choice && files.find((x) => sameName(path.parse(x).name, choice.file ?? `${choice.name} - ${choice.song}`));
     if (!file) {
         console.log(`${time}, ${choice ? `no file "${choice.name} - ${choice.song}"` : 'not in songs.json'}`);
         continue;
