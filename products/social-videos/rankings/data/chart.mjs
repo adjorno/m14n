@@ -1,9 +1,11 @@
-// Turns the JSON files of one chart into the tables that load.mjs reads. See README.md.
+// Turns the JSON files of a chart into the tables that load.mjs reads. See README.md.
+// With several charts, each one ends where the next one starts.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [source, target] = process.argv.slice(2);
-if (!target) throw new Error('Usage: node data/chart.mjs <folder with the JSON files of a chart> <export folder>');
+const sources = process.argv.slice(2);
+const target = sources.pop();
+if (!sources.length) throw new Error('Usage: node data/chart.mjs <folder with the JSON files of a chart>... <export folder>');
 
 const letters = (text) => text.toLowerCase().replace(/[^\p{L}\d]/gu, '');
 const artists = new Map();
@@ -23,8 +25,15 @@ const trackId = (title, artist) => {
 };
 const isSaturday = (date) => new Date(date).getUTCDay() === 6;
 
-for (const file of fs.readdirSync(source).sort()) {
-    const chart = JSON.parse(fs.readFileSync(path.join(source, file)));
+const charts = sources.map((source) =>
+    fs
+        .readdirSync(source)
+        .sort()
+        .map((file) => ({ file, ...JSON.parse(fs.readFileSync(path.join(source, file))) })),
+);
+const weeks = charts.flatMap((chart, i) => chart.filter((week) => !charts[i + 1] || week.chart_date < charts[i + 1][0].chart_date));
+
+for (const { file, ...chart } of weeks) {
     // Every chart has an extra one dated Wednesday, 3 January 2018
     if (!isSaturday(chart.chart_date)) {
         console.log(`Skipped ${file}: not a Saturday`);
