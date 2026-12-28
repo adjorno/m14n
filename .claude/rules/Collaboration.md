@@ -15,8 +15,9 @@
 ## How We Work
 Decided by the maintainer on 2026-12-28.
 - **Focus:** finish what we are working on. Write a new idea down as an issue instead of jumping to it, unless the maintainer changes the focus. The same goes for details: if something needs a closer look, write it down as an action point and do not start with it.
-- **Plan:** clear next steps, a rough long-term direction, and everything in between can change every day.
-- **Data:** the maintainer decides with data. Every piece of work says which number should change, where we see it and what we compare it with. If we cannot see it yet, making it visible is part of the work.
+- **Plan:** clear next steps, a rough long-term direction, and the way there can change from day to day.
+- **Hypotheses:** we are not live yet, so we do not know what works. We choose a hypothesis, stick to it until there is data, and then continue or adapt. Write claims about people, content and results this way, without words such as "always", "never" or "everybody". Safety rules, for example about secrets and accounts, stay strict.
+- **Data:** the maintainer decides with data. A piece of work says which number should change, where we see it and what we compare it with. If we cannot see it yet, making it visible is part of the work.
 - **Improve:** when something about our process does not work, propose a better rule here. Stay flexible.
 - **Keep details:** add to documents and restructure them. Do not remove content to make them shorter without asking.
 - **One place for each detail:** the details of an idea are in its issue, and documents only link to it. Two copies drift apart.
