@@ -77,7 +77,7 @@ const add = (mix, song, start, { from, to }, length) => {
 const inSeconds = (time) => time.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
 
 const { durationInSeconds: length } = await getVideoMetadata(video);
-const source = new URL(`src/data/${id.split('-')[0]}.json`, import.meta.url);
+const source = new URL(`src/data/${id.replace('-portrait', '')}.json`, import.meta.url);
 const numbers = JSON.parse(fs.readFileSync(source));
 const data = SECONDS[id] ? stretch(numbers, SECONDS[id]) : numbers;
 const mix = new Float32Array(Math.ceil(length * RATE) * 2);
