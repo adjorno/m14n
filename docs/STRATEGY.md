@@ -29,6 +29,14 @@ The scope for the start, from the maintainer on 2026-12-28. (C) The suggestions 
 | 8 | **Small campaign** | After about 4 weeks: pay for the topic that worked best without money | Budget | #387 |
 | | **In the meantime:** improve our own app | Small steps next to the actions above | What first | #363, #364 |
 
+**Open action points: look at these in detail, one at a time, when their action starts**
+- [ ] Each article topic: count it in several ways, find the provocative point, and go through it with the maintainer
+- [ ] The rule for a hidden gem on Telegram
+- [ ] The daily posts on X
+- [ ] The length of the videos
+- [ ] The music of the long YouTube videos
+- [ ] The budget and the topic of the first campaign
+
 **What has to wait for what:** the videos show `m14n.com`, so the page comes before the first video. The campaign needs numbers from the weeks before. Everything else can start independently.
 
 ### How We Pick a Topic

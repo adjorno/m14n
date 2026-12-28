@@ -14,7 +14,7 @@
 
 ## How We Work
 Decided by the maintainer on 2026-12-28.
-- **Focus:** finish what we are working on. Write a new idea down as an issue instead of jumping to it, unless the maintainer changes the focus.
+- **Focus:** finish what we are working on. Write a new idea down as an issue instead of jumping to it, unless the maintainer changes the focus. The same goes for details: if something needs a closer look, write it down as an action point and do not start with it.
 - **Plan:** clear next steps, a rough long-term direction, and everything in between can change every day.
 - **Data:** the maintainer decides with data. Every piece of work says which number should change, where we see it and what we compare it with. If we cannot see it yet, making it visible is part of the work.
 - **Improve:** when something about our process does not work, propose a better rule here. Stay flexible.
