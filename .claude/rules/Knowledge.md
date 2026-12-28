@@ -174,7 +174,7 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 3. **Developer site:** show what people can build (#330).
 4. **Waiting for the maintainer:** create the Discord server (#179), finish the profiles of the channels (#360), get the developer access of X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
 5. **Chart videos** (#224): the template is in `products/social-videos/rankings`. The maintainer renders and checks the videos. They are published only after `m14n.com` works.
-6. **Website and articles** on `m14n.com` (#359). The plan for the first weeks is in `docs/STRATEGY.md`.
+6. **Website and articles** on `m14n.com` (#359, #383). The next steps are in `docs/STRATEGY.md`.
 7. **New design** (`design/`): use it on the developer site (#362) and in the app (#363, #364).
 
 Before the public launch: answer the question about data rights (#180) and have the terms checked. Our own videos do not wait for this, because they show our own analysis (decided on 2026-12-28).

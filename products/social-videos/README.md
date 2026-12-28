@@ -30,4 +30,4 @@ Every new kind of video gets its own folder and a line in this table.
 - TikTok accepts drafts from a program, which a person finishes in the app. Public posts from a program need a review by TikTok first.
 - The videos show our own analysis, so they do not wait for the question about data rights in the API (#180).
 - Name the authors of the photos in the text of the post.
-- The accounts exist. What is published where and when is in [`docs/STRATEGY.md`](../../docs/STRATEGY.md).
+- The accounts exist. The next steps are in [`docs/STRATEGY.md`](../../docs/STRATEGY.md).
