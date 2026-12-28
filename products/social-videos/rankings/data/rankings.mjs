@@ -11,8 +11,12 @@ export const RANKINGS = {
     rap: { ...GENRE, source: 'rap', title: 'Hip‑hop hits', seconds: 130 },
     electronic: { ...GENRE, source: 'electronic', title: 'Electronic hits 2013–2026', seconds: 50 },
     rock: { ...GENRE, source: 'rock', title: 'Rock hits 2009–2026', seconds: 60 },
+<<<<<<< HEAD
     // The club chart until August 2003, then Dance Airplay
     dance: { ...GENRE, source: 'dance', title: 'Dance hits of all time', seconds: 130 },
+=======
+    club: { ...GENRE, source: 'club', title: 'Club hits', seconds: 95, to: '2006-12-31' },
+>>>>>>> origin/main
     'alternative-crossover': {
         ...CROSSOVER,
         numberOnesOf: 'alternative',
@@ -29,9 +33,15 @@ export const RANKINGS = {
     },
     'dance-crossover': {
         ...CROSSOVER,
+<<<<<<< HEAD
         numberOnesOf: ['club', 'electronic', 'dance-airplay'],
         title: 'Dance conquers pop',
         subtitle: 'Dance number 1s in the Hot 100',
+=======
+        numberOnesOf: 'club',
+        title: 'Club conquers pop',
+        subtitle: 'Club number 1s in the Hot 100',
+>>>>>>> origin/main
         from: '1976-08-28',
     },
     eighties: { ...DECADE, seconds: 100, source: '', title: 'Hits of the 80s', from: '1980-01-01', to: '1989-12-31' },
