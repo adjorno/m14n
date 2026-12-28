@@ -1,68 +1,63 @@
 # M14N
 
-Music chart history since 1958 — backend API, web app, and mobile apps.
+Find hidden gems in the music charts since 1958, by genre, by year and in a few clicks.
 
-- **Web**: https://m14n.com
-- **API**: https://api.m14n.com ([Swagger](https://api.m14n.com))
-- **iOS / Android**: coming to app stores
+M14N is an API for developers, an app, a Telegram bot, and videos made from the data: 27 weekly charts with 122,000 songs and 42,000 artists. It knows the history of every song and which artists worked together.
+
+| | Where | Status |
+|---|---|---|
+| **API** | `api.m14n.com`, described on [dev.m14n.com](https://dev.m14n.com) | Open for trying out |
+| **Web app** | [test.m14n.com](https://test.m14n.com) | Test version |
+| **Telegram bot** | [@M14N_Bot](https://t.me/M14N_Bot) | Send a date and get the top 3 songs of that week |
+| **Telegram channels** | [English](https://t.me/m14n_music), [Russian](https://t.me/m14n_music_ru) | A song every day |
+| **Android and iOS** | | Not published yet |
+
+## Use the API
+
+Sign in on [dev.m14n.com](https://dev.m14n.com) with Google or GitHub and create an access token. It is free and valid for 7 days.
+
+```bash
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://api.m14n.com/v1/charts/1?date=1985-07-13"
+```
+
+This returns the Hot 100 of that week. All other requests are described on [dev.m14n.com](https://dev.m14n.com).
 
 ## Architecture
 
 ```mermaid
 graph TD
-    subgraph frontend["Frontend — Kotlin Multiplatform"]
-        direction LR
-        Android["Android App"]
-        Web["Web App\nm14n.com"]
-        Desktop["Desktop App"]
-    end
-
-    subgraph firebase["Firebase"]
-        Auth["Authentication\nAnonymous · Email · Google · Apple"]
-    end
+    App["App for web, Android, iOS and desktop\nCompose Multiplatform"]
+    Dev["Developer site\nZudoku"]
+    Telegram["Telegram\nbot and channels"]
+    Auth["Firebase\nsign-in"]
+    Apple["Apple Music\ncovers"]
 
     subgraph railway["Railway"]
-        API["Spring Boot API\napi.m14n.com"]
+        API["Backend\nSpring Boot"]
         DB[("PostgreSQL")]
         API --> DB
     end
 
-    subgraph cloudflare["Cloudflare Pages"]
-        Web
-    end
-
-    AppleMusic["Apple Music API\nArtwork"]
-    Importer["Chart Importer"]
-    GHA["GitHub Actions\nCI / CD"]
-
-    Android & Web & Desktop -->|HTTPS + JWT| API
-    Android & Web & Desktop <-->|sign-in / token| Auth
-    Auth -.->|verify token| API
-    Android & Web & Desktop -->|artwork| AppleMusic
-    Importer -->|chart data| DB
-    GHA -->|build & deploy| cloudflare
-    GHA -->|build & deploy| railway
+    App & Dev --> API
+    App & Dev --> Auth
+    API -.->|checks the sign-in| Auth
+    App --> Apple
+    API <--> Telegram
 ```
 
-## Quick Start
+| Folder | Content |
+|---|---|
+| `backend` | API, import of new charts and Telegram bot |
+| `frontend` | The app |
+| `developer-site` | [dev.m14n.com](https://dev.m14n.com) |
+| `libraries` | Models shared by the backend and the app, and the import of chart files |
+| `products/social-videos` | Animated rankings for YouTube, TikTok and Instagram |
+| `design` | Logo, colors, fonts and texts |
+| `scripts` | Changes to the data |
 
-### Prerequisites
-- JDK 21, PostgreSQL 15+, Gradle 9.2.1
+A merge into `main` deploys the backend to Railway, and the web app and the developer site to Cloudflare Pages.
 
-### Local Development
-
-```bash
-# 1. Setup database
-createdb m14ndb
-psql m14ndb < m14n-importer/src/main/resources/db/schema.sql
-
-# 2. Import data
-./gradlew :libraries:m14n-importer:import \
-  --args="--data-path=/path/to/m14ndata/data --db-url=jdbc:postgresql://localhost:5432/m14ndb --db-user=YOUR_USER"
-
-# 3. Run API
-SPRING_PROFILES_ACTIVE=local ./gradlew :backend:bootRun
-```
+To run the backend on your own computer, see [`backend/README.md`](backend/README.md).
 
 ## License
 
