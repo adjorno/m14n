@@ -48,8 +48,9 @@ class BestTracksController(
             .setParameter("chartId", chartId)
             .setParameter("size", size)
             .apply {
-                from?.let { setParameter("from", it) }
-                to?.let { setParameter("to", it) }
+                // The dates are stored as text. A real date would exclude the first day.
+                from?.let { setParameter("from", it.toString()) }
+                to?.let { setParameter("to", it.toString()) }
             }.resultList as List<Array<Any?>>
 
         return results.map { row ->
