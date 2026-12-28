@@ -180,7 +180,16 @@
         "Marvin Gaye": "marvin-gaye",
         "Irene Cara": "irene-cara",
         "Katy Perry": "katy-perry",
-        "Ed Sheeran": "ed-sheeran"
+        "Ed Sheeran": "ed-sheeran",
+        "Deborah Cox": "deborah-cox",
+        "Ida Corr": "ida-corr",
+        "Ida Corr Vs Fedde Le Grand": "ida-corr",
+        "Lady Gaga": "lady-gaga",
+        "Swedish House Mafia": "swedish-house-mafia",
+        "Calvin Harris": "calvin-harris",
+        "Dua Lipa": "dua-lipa",
+        "Ke$ha": "kesha",
+        "LMFAO": "lmfao"
     },
     "available": [
         "all-4-one",
@@ -354,7 +363,15 @@
         "marvin-gaye",
         "irene-cara",
         "katy-perry",
-        "ed-sheeran"
+        "ed-sheeran",
+        "deborah-cox",
+        "ida-corr",
+        "lady-gaga",
+        "swedish-house-mafia",
+        "calvin-harris",
+        "dua-lipa",
+        "kesha",
+        "lmfao"
     ],
     "credits": {
         "kim-carnes": {
@@ -1216,6 +1233,46 @@
             "file": "Ed_Sheeran_2022_(3x4_crop).jpg",
             "author": "Number 10",
             "license": "CC BY 2.0"
+        },
+        "deborah-cox": {
+            "file": "DeborahCox-byPhilipRomano.jpg",
+            "author": "PhilipRomano",
+            "license": "CC BY-SA 4.0"
+        },
+        "ida-corr": {
+            "file": "Ida_Corr_edit.jpg",
+            "author": "MyBand Magazine, derivative work by Backslash Forwardslash",
+            "license": "CC BY-SA 2.0"
+        },
+        "lady-gaga": {
+            "file": "Lady_Gaga_at_Joe_Biden's_inauguration_(cropped_5).jpg",
+            "author": "Carlos M. Vazquez II",
+            "license": "CC BY 2.0"
+        },
+        "swedish-house-mafia": {
+            "file": "Swedish_House_Mafia_2012-06-16_001.jpg",
+            "author": "Parlophone Music Sweden",
+            "license": "CC BY 3.0"
+        },
+        "calvin-harris": {
+            "file": "Calvin_Harris_-_Press_Image_1.tif",
+            "author": "Sony BMG",
+            "license": "CC BY 3.0"
+        },
+        "dua-lipa": {
+            "file": "Dua_Lipa-69798_(cropped).jpg",
+            "author": "Harald Krichel",
+            "license": "CC BY-SA 4.0"
+        },
+        "kesha": {
+            "file": "All_Things_Go_Concert_(54819946688)_(cropped)_(cropped).jpg",
+            "author": "Maryland GovPics",
+            "license": "CC BY 4.0"
+        },
+        "lmfao": {
+            "file": "Redfoo_&_Sky_Blu.jpg",
+            "author": "RobCrespo",
+            "license": "CC BY-SA 3.0"
         }
     }
 }
