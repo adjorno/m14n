@@ -21,7 +21,7 @@ Confirmed by the maintainer on 2026-12-28. This is the base for features, landin
 
 **How we say it**
 - **Hidden gems, openly:** the headline. Knowing a song that others don't makes people feel special.
-- **Nostalgia, only implied:** show years, ages and the feeling of a time, but never use the word in public texts.
+- **Nostalgia, only implied:** never use the word in public texts. Articles and videos can show years. The Telegram bot opens a scene instead and never mentions age (#323).
 - **For busy people:** any list in a few clicks, prompts or requests.
 - **No algorithm guesses what you like:** you choose the genre and the time, everyone sees the same list, and nobody can pay us for a better place. Do not call the data "objective" or free of algorithms, because charts count streams too. Headline: "Hidden gems your feed won't show you."
 

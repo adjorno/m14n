@@ -129,6 +129,7 @@ Only names, never values.
 | Every chart has a weight in the overall rankings: 1 for the Global 200, 2 for all others | A number 1 of the Global 200 earns as many points as one of the Hot 100, although the chart is twice as long. Other weights: #174 | 2026-12-28 |
 | The live product never reads `adjorno/billibdata` | The files are for rebuilding the database. The database has to know everything itself, such as other names | 2026-12-28 |
 | `design/` is the single source of truth for logo, colors, fonts and texts | A change there changes no product by itself | 2026-12-28 |
+| Articles and videos can show years. The Telegram bot opens a scene and never mentions age | An article needs the facts, a personal message must not say "you are old now" | 2026-12-28 |
 
 **Rejected ideas (C)**
 - **Counting the kind of question in the bot (PR #311, closed).** The request itself already says what someone wants, and Grafana counts it per channel. The bot uses the public API instead (PR #312), which needed no extra code.

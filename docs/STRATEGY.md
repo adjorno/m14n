@@ -240,5 +240,4 @@ Anyone can pick one. Create an issue first, if there is none. **The details are 
 ## Open Questions
 - Which years and genres come first? Proposal: 1995 to 2010, rock, alternative and dance.
 - How much time does the maintainer have each week? One topic a week is a guess.
-- `Goals.md` says to show years and ages, #323 says never to mention them. Which is right for articles, videos and the bot?
 - Which music may the YouTube videos contain?
