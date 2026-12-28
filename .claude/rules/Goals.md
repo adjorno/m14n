@@ -10,6 +10,22 @@ Confirmed by the maintainer on 2026-12-25, updated on 2026-12-27.
 - Grow a developer community around the backend API. Income is not a goal.
 - Choose free or the cheapest solutions until there is an audience.
 
+## What the Product Is For
+Confirmed by the maintainer on 2026-12-28. This is the base for features, landing pages and marketing. Do not look for another target group or promise without asking.
+
+**Who:** music fans with a job, a family and little time, above all millennials, who grew up with the music of the late 1990s and 2000s.
+
+**What they need**
+1. **New music in minutes:** they have no time to explore, but want to know what is new in the genres they like.
+2. **The music of a time in their life:** for example "Which rock songs were popular when I was at university?"
+
+**How we say it**
+- **Hidden gems, openly:** the headline. Knowing a song that others don't makes people feel special.
+- **Nostalgia, only implied:** show years, ages and the feeling of a time, but never use the word in public texts.
+- **For busy people:** any list in a few clicks, prompts or requests.
+
+**Developers** can build exactly this with the API: genre, period and song history have to be easy to combine.
+
 ## Two Audiences Until There Is Data
 - Decided on 2026-12-27: M14N serves developers and music fans at the same time, as an experiment.
 - **Developers** get the API, the developer site and a community.
