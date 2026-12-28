@@ -1,9 +1,11 @@
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import photos from './data/photos.json';
+import { Intro } from './Intro';
 import { Logo } from './Logo';
 import { COLOR, DECADE, fontFamily, heading, numbers, shorten } from './theme';
-import { FPS, INTRO, partAt, rowsAt, weekAt } from './timing';
+import { Outro } from './Outro';
+import { FPS, INTRO, OUTRO, partAt, rowsAt, TITLE, weekAt } from './timing';
 
 const LEFT = 60;
 const WIDTH = 760;
@@ -106,8 +108,11 @@ const Photos = ({ part: { leader, before, since }, style }) => {
     );
 };
 
-export const Portrait = ({ data, title, subtitle, places = 10 }) => {
-    const second = Math.max(0, useCurrentFrame() / FPS - INTRO);
+export const Portrait = ({ data, title, places = 10 }) => {
+    const { durationInFrames } = useVideoConfig();
+    const frame = useCurrentFrame();
+    const outro = (frame - durationInFrames) / FPS + OUTRO;
+    const second = Math.max(0, frame / FPS - INTRO);
     const rows = rowsAt(data, second, places);
     const part = partAt(data, second);
     const scale = WIDTH / Math.max(10, ...rows.map((row) => row.value));
@@ -118,32 +123,17 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
                 <div
                     style={{
                         ...heading,
-                        fontSize: title.length > 29 ? 53 : 62,
-                        lineHeight: 1.1,
-                        letterSpacing: -1,
+                        fontSize: 76,
+                        lineHeight: 1.08,
+                        letterSpacing: -2,
                     }}
                 >
                     {title}
                 </div>
-                <div style={{ fontSize: 32, color: COLOR.dim, marginTop: 12 }}>{subtitle}</div>
             </div>
             <div style={{ position: 'absolute', right: 60, top: 86, textAlign: 'right' }}>
                 <div style={{ ...numbers, fontSize: 128, lineHeight: 1, letterSpacing: -5 }}>{year}</div>
-                <div
-                    style={{
-                        ...heading,
-                        display: 'flex',
-                        justifyContent: 'flex-end',
-                        alignItems: 'center',
-                        gap: 14,
-                        fontSize: 42,
-                        color: COLOR.accent,
-                        marginTop: 10,
-                    }}
-                >
-                    <Logo height={36} color={COLOR.accent} />
-                    M14N
-                </div>
+                <Logo height={52} color={COLOR.accent} style={{ margin: '14px -4px 0 auto' }} />
             </div>
             <div
                 style={{
@@ -159,16 +149,6 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
                     <Row key={row.item.name + row.item.artist} {...row} scale={scale} places={places} />
                 ))}
             </div>
-            <div
-                style={{
-                    position: 'absolute',
-                    top: TOP + CHART * 0.62,
-                    right: COVERED.right,
-                    opacity: 0.16,
-                }}
-            >
-                <Logo height={190} color={COLOR.text} />
-            </div>
             <Photos
                 part={part}
                 style={{
@@ -182,6 +162,8 @@ export const Portrait = ({ data, title, subtitle, places = 10 }) => {
                     objectPosition: '50% 20%',
                 }}
             />
+            {frame < TITLE * FPS && <Intro second={frame / FPS} title={title} />}
+            {outro >= 0 && <Outro second={outro} />}
         </AbsoluteFill>
     );
 };

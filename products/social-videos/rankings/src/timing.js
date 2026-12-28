@@ -1,5 +1,10 @@
 export const FPS = 60;
-export const INTRO = 1.5;
+// The title is shown first, and the music starts when it breaks up
+export const MUSIC = 2.25;
+export const TITLE = 2.6;
+export const INTRO = 3.2;
+export const LANDSCAPE_INTRO = 1.5;
+export const OUTRO = 3.6;
 export const SECONDS = { artists: 112, 'artists-portrait': 54, songs: 78, 'hits-portrait': 240, 'eras-portrait': 132 };
 const SWAP = 17;
 

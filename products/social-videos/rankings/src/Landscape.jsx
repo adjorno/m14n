@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { Leader } from './Leader';
 import { COLOR, DECADE, fontFamily, numbers, shorten } from './theme';
-import { FPS, INTRO, rowsAt, weekAt } from './timing';
+import { FPS, LANDSCAPE_INTRO, rowsAt, weekAt } from './timing';
 
 const LEFT = 560;
 const WIDTH = 1140;
@@ -114,7 +114,7 @@ const Legend = ({ text }) => (
 
 export const Landscape = ({ data, title, subtitle, legend }) => {
     const frame = useCurrentFrame();
-    const second = Math.max(0, frame / FPS - INTRO);
+    const second = Math.max(0, frame / FPS - LANDSCAPE_INTRO);
     const rows = rowsAt(data, second);
     const max = Math.max(10, ...rows.map((row) => row.value));
     const date = data.dates[Math.floor(weekAt(data.at, second))];
