@@ -1,5 +1,6 @@
 -- Merges the approved duplicates from duplicates/songs.tsv (adjorno/billibdata) into one song each.
 -- The chart history and the links to artists move to the song that is kept. Running it again changes nothing.
+-- The other names are remembered in DUPLICATE_TRACK, so that new charts do not create the duplicates again.
 -- Shows what would change. Changes the database only when it is called with -v apply=yes.
 --
 --   psql <connection> -f scripts/merge-duplicate-songs.sql < duplicates/songs.tsv
@@ -10,7 +11,7 @@
 \endif
 
 BEGIN;
-LOCK TABLE track, chart_track IN SHARE ROW EXCLUSIVE MODE;
+LOCK TABLE track, chart_track, duplicate_track IN SHARE ROW EXCLUSIVE MODE;
 
 CREATE TEMP TABLE duplicate (
     title TEXT NOT NULL,
@@ -25,6 +26,9 @@ CREATE TEMP TABLE duplicate (
 -- The database contains songs with an empty artist name.
 \copy duplicate FROM pstdin WITH (FORMAT csv, DELIMITER E'\t', QUOTE E'\b', HEADER MATCH, FORCE_NOT_NULL (artist, duplicate_artist))
 
+DELETE FROM duplicate_track USING duplicate
+WHERE decision = 'rejected'
+  AND (duplicate_track.duplicate_title, duplicate_artist_name) = (duplicate.duplicate_title, duplicate_artist);
 DELETE FROM duplicate WHERE decision = 'rejected';
 
 DO $$
@@ -40,13 +44,28 @@ BEGIN
     END IF;
 END $$;
 
-CREATE TEMP TABLE merge ON COMMIT DROP AS
-SELECT removed._id AS removed_id, kept._id AS kept_id, kept.artist_id AS kept_artist_id
+-- The list has the names from the charts, and some of these artists were merged into another one later.
+-- A new chart can bring such a name back as a second artist.
+CREATE TEMP TABLE artist_name ON COMMIT DROP AS
+SELECT name, _id AS artist_id, FALSE AS merged FROM artist
+UNION ALL SELECT duplicate_name, artist_id, TRUE FROM duplicate_artist;
+CREATE INDEX ON artist_name (name);
+ANALYZE artist_name;
+
+CREATE TEMP TABLE remembered ON COMMIT DROP AS
+SELECT DISTINCT ON (duplicate_title, duplicate_artist)
+       duplicate_title, duplicate_artist, track._id AS track_id, track.artist_id
 FROM duplicate
-JOIN artist removed_artist ON removed_artist.name = duplicate.duplicate_artist
-JOIN track removed ON removed.artist_id = removed_artist._id AND removed.title = duplicate.duplicate_title
-JOIN artist kept_artist ON kept_artist.name = duplicate.artist
-JOIN track kept ON kept.artist_id = kept_artist._id AND kept.title = duplicate.title;
+JOIN artist_name ON name = duplicate.artist
+JOIN track ON track.artist_id = artist_name.artist_id AND track.title = duplicate.title
+ORDER BY duplicate_title, duplicate_artist, merged DESC;
+
+CREATE TEMP TABLE merge ON COMMIT DROP AS
+SELECT DISTINCT removed._id AS removed_id, remembered.track_id AS kept_id, remembered.artist_id AS kept_artist_id
+FROM remembered
+JOIN artist_name ON name = duplicate_artist
+JOIN track removed ON removed.artist_id = artist_name.artist_id AND removed.title = duplicate_title
+WHERE removed._id <> remembered.track_id;
 CREATE UNIQUE INDEX ON merge (removed_id);
 
 CREATE TEMP TABLE song ON COMMIT DROP AS
@@ -65,6 +84,7 @@ BEGIN
 END $$;
 
 SELECT (SELECT count(*) FROM duplicate) AS listed,
+       (SELECT count(*) FROM remembered) AS remembered,
        (SELECT count(*) FROM merge) AS duplicates_to_merge,
        (SELECT count(DISTINCT kept_id) FROM merge) AS songs_kept,
        (SELECT count(*) FROM chart_track WHERE track_id IN (SELECT removed_id FROM merge)) AS positions_moved;
@@ -93,6 +113,11 @@ DELETE FROM trend_track USING (
 ) listed
 WHERE trend_track._id = listed._id AND copy > 1;
 UPDATE trend_track SET track_id = kept_id FROM merge WHERE track_id = removed_id;
+
+UPDATE duplicate_track SET track_id = kept_id FROM merge WHERE track_id = removed_id;
+INSERT INTO duplicate_track (duplicate_title, duplicate_artist_name, track_id)
+SELECT duplicate_title, duplicate_artist, track_id FROM remembered
+ON CONFLICT (duplicate_title, duplicate_artist_name) DO UPDATE SET track_id = excluded.track_id;
 
 DELETE FROM track USING merge WHERE _id = removed_id;
 
