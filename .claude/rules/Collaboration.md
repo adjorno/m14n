@@ -12,6 +12,14 @@
 - Mark facts as confirmed or unconfirmed, and date anything that can go stale.
 - Correct or remove outdated entries instead of adding contradicting ones.
 
+## How We Work
+Decided by the maintainer on 2026-12-28.
+- **Focus:** finish what we are working on. Write a new idea down as an issue instead of jumping to it, unless the maintainer changes the focus.
+- **Plan:** clear next steps, a rough long-term direction, and everything in between can change every day.
+- **Data:** the maintainer decides with data. Every piece of work says which number should change, where we see it and what we compare it with. If we cannot see it yet, making it visible is part of the work.
+- **Improve:** when something about our process does not work, propose a better rule here. Stay flexible.
+- **Keep details:** add to documents and restructure them. Do not remove content to make them shorter without asking.
+
 ## This Repository Is Public
 - Never write secrets, tokens, keys, personal data, or paths and names from a personal machine into it.
 - Never ask for secrets in chat. Say where the maintainer should put them.
