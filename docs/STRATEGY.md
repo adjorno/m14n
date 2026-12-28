@@ -14,15 +14,62 @@ Decided by the maintainer on 2026-12-28.
 - Free solutions first. Money is fine if the result justifies it.
 - A blocked or muted post is acceptable, a blocked account is not.
 
-## Next Steps
-Keep this list short. When a step is done, remove it and add the next one.
+## Next Actions
+The scope for the start, from the maintainer on 2026-12-28. (C) The suggestions are proposals. (P) Several actions can run at the same time. When one is done, remove it and add the next one, based on the results.
 
-| | Step | Issue |
+| | Action | Suggestion to start with | To decide | Issue |
+|---|---|---|---|---|
+| 1 | **Landing page** on `m14n.com` that counts its visits from the first day | One page with the headline, one video and all links | Text and look | #359 |
+| 2 | **Blog with three basic articles** | The biggest artists since 1958, then the 2000s in a nutshell, then the 90s in a nutshell | The order | #383 for the first |
+| 3 | **Instagram** | 2 videos a week, portrait, about 2 minutes, music added in Instagram's program Edits | First video | #224 |
+| 4 | **YouTube, short** | 3 videos a week, portrait, 50 to 58 seconds, one part of the topic | First video | #224 |
+| 5 | **YouTube, long** | 1 video every two weeks, landscape. The first one 3 to 5 minutes, the second one 10 to 12 | Which music | #224 |
+| 6 | **Telegram: hidden gems** | One gem a week in the channels, chosen by a person from a list made with our data | The rule for a gem | #327 for the bot |
+| 7 | **X: one post every day** | The weekly plan below | Whether we write by hand at first | #321 |
+| 8 | **Small campaign** | After about 4 weeks: pay for the topic that worked best without money | Budget | #387 |
+| | **In the meantime:** improve our own app | Small steps next to the actions above | What first | #363, #364 |
+
+**What has to wait for what:** the videos show `m14n.com`, so the page comes before the first video. The campaign needs numbers from the weeks before. Everything else can start independently.
+
+### How We Pick a Topic
+One topic a week for all channels. A topic is good if it gets at least 3 times yes:
+
+1. **Surprise:** is there one number that people do not expect?
+2. **Known and unknown:** does it have songs everybody knows and some that few remember?
+3. **Discussion:** will people disagree or add their own song?
+4. **Ready:** do we have the data, or can we get it in a day?
+5. **Now:** does it fit a trend, a date or a new chart of this week? See #385.
+
+From the second month on, the numbers decide: more of the topics that did better than usual, and one new experiment a week.
+
+First topics: the biggest artists since 1958, the 2000s, the 90s. The videos of the decades (`noughties.json`, `nineties.json`) slowly forget old songs, so the songs from the end of the decade win. The articles need their own count.
+
+### What We Post on X
+Every day has its own kind of post, so nobody has to start with an empty page. An agent prepares all 7 for the week, and the maintainer approves them once.
+
+| Day | Post |
+|---|---|
+| Monday | The surprising number of the topic of the week |
+| Tuesday | Question: which was the bigger hit, A or B? |
+| Wednesday | A hidden gem, and why it is one |
+| Thursday | The answer to Tuesday, and two songs with almost the same way through the charts |
+| Friday | What is new in the charts this week |
+| Saturday | Short video of the week |
+| Sunday | This week 20 or 25 years ago, with the question which song people remember |
+
+- The link belongs in the profile. If the backend posts, a post with a link costs $0.20 instead of $0.015 (#321).
+- #321 plans the song of the day as an automatic post. Compare it with this plan before building it.
+
+### How We Find the Right Length
+Nobody knows the right length for our videos, so we measure it. We publish the same topic in two lengths and compare how much of it people watch and how many follow.
+
+| | First | Then |
 |---|---|---|
-| 1 | A simple, fast page on `m14n.com` that counts its visits from the first day | #359 |
-| 2 | The first article: the biggest artists since 1958 | #383 |
-| 3 | Connect all profiles with the page | #360 |
-| 4 | Publish the first videos and write down their numbers | #224 |
+| Instagram | About 2 minutes | Under 60 seconds |
+| YouTube, short | 50 to 58 seconds | 25 to 35 seconds |
+| YouTube, long | 3 to 5 minutes | 10 to 12 minutes, because similar successful videos are that long |
+
+After 5 videos of each length we keep the better one.
 
 **Suggestions for the page, not decided yet:** plain HTML, because search engines and AI assistants can hardly read the web app. Articles under `m14n.com/rankings`, the web app later under `app.m14n.com`. Cloudflare blocks some AI crawlers on our sites today, so the maintainer has to decide whether they may read the articles.
 
@@ -128,7 +175,8 @@ Each article answers one question with a short answer, a table, the rule behind 
 | 1 | The biggest artists since 1958 | Drake leads with 404 weeks in the top 10 of the Hot 100, The Beatles are only number 12 with 213 | Ready, `rankings/src/data/artists.json` |
 | 2 | Was music really better in 2000? | Everybody has an opinion | Missing |
 | 3 | Why we stop finding new music, and 5 songs you missed because of it | It is about the reader. An article like this was the most popular one of another newsletter | Missing |
-| 4 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
+| 4 | The 2000s in a nutshell, and the 90s in a nutshell | Everybody misses a song | Need their own count, see above |
+| 5 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
 
 - Explain what makes a ranking unfair. In the first article, streaming changed the charts, and guest appearances count like own songs.
 - The videos "Greatest number 1s" and "Dance hits of all time" slowly forget old songs. Their last picture is not an all-time ranking and must not be used as one.
@@ -140,11 +188,11 @@ One topic a week. (P)
 | Channel | What | Length |
 |---|---|---|
 | `m14n.com` | The article | |
-| YouTube | Landscape video | 2 to 5 minutes, then test 10 to 15 |
+| YouTube | Landscape video | 3 to 5 minutes, then test 10 to 12 |
 | YouTube Shorts | One part of it | Under 60 seconds |
 | Instagram | Portrait video | Up to 3 minutes, longer ones are not recommended to new people |
 | Telegram | One surprising fact and the link, in English and Russian | |
-| X | The most provocative line and a picture. Free accounts can post videos of up to 140 seconds | |
+| X | One post every day, see above. Free accounts can post videos of up to 140 seconds | |
 | TikTok | Later. The account exists | |
 
 - First guess for the time: Tuesday, Thursday or Sunday at 20:00 in Central Europe, which is early afternoon in New York. Studies disagree, so our own numbers decide.
