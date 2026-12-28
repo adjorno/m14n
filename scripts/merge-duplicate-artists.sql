@@ -1,5 +1,6 @@
 -- Merges the approved duplicates from duplicates/artists.tsv (adjorno/billibdata) into one artist each.
 -- The songs and the links move to the artist that is kept. Running it again changes nothing.
+-- The other names are remembered in DUPLICATE_ARTIST, so that new charts do not create the duplicates again.
 -- Shows what would change. Changes the database only when it is called with -v apply=yes.
 --
 --   psql <connection> -f scripts/merge-duplicate-artists.sql < duplicates/artists.tsv
@@ -10,7 +11,7 @@
 \endif
 
 BEGIN;
-LOCK TABLE artist, track, artist_relation IN SHARE ROW EXCLUSIVE MODE;
+LOCK TABLE artist, track, artist_relation, duplicate_artist IN SHARE ROW EXCLUSIVE MODE;
 
 CREATE TEMP TABLE duplicate (
     artist TEXT NOT NULL,
@@ -21,6 +22,7 @@ CREATE TEMP TABLE duplicate (
 -- Names contain quotation marks, so a character that never occurs is used for quoting.
 \copy duplicate FROM pstdin WITH (FORMAT csv, DELIMITER E'\t', QUOTE E'\b', HEADER MATCH)
 
+DELETE FROM duplicate_artist USING duplicate WHERE decision = 'rejected' AND duplicate_name = duplicate;
 DELETE FROM duplicate WHERE decision = 'rejected';
 
 DO $$
@@ -49,6 +51,7 @@ GROUP BY track.title, coalesce(merge.kept_name, track.artist_name)
 HAVING count(*) > 1;
 
 SELECT (SELECT count(*) FROM duplicate) AS listed,
+       (SELECT count(*) FROM duplicate JOIN artist ON name = duplicate.artist) AS remembered,
        (SELECT count(*) FROM merge) AS duplicates_to_merge,
        (SELECT count(DISTINCT kept_id) FROM merge) AS artists_kept,
        (SELECT count(*) FROM track WHERE artist_id IN (SELECT removed_id FROM merge)) AS songs_moved,
@@ -74,6 +77,11 @@ SELECT DISTINCT collaboration_artist_id, member_artist_id, track_id
 FROM moved
 WHERE collaboration_artist_id <> member_artist_id
 ON CONFLICT DO NOTHING;
+
+UPDATE duplicate_artist SET artist_id = kept_id FROM merge WHERE artist_id = removed_id;
+INSERT INTO duplicate_artist (duplicate_name, artist_id)
+SELECT duplicate.duplicate, artist._id FROM duplicate JOIN artist ON name = duplicate.artist
+ON CONFLICT (duplicate_name) DO UPDATE SET artist_id = excluded.artist_id;
 
 DELETE FROM artist USING merge WHERE artist._id = removed_id;
 
