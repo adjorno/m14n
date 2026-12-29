@@ -1,6 +1,8 @@
 [versions]
 kotlin = "2.5.0"
 springBoot = "4.2.1"
+springAi = "2.1.1"
+bucket4j = "8.24.0"
 springDependencyManagement = "1.1.7"
 postgreSQL = "42.7.15"
 jsoup = "1.24.1"
@@ -49,6 +51,8 @@ springdoc = "3.3.0"
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter", version.ref = "springBoot" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
+spring-ai-starter-mcp-server-webmvc = { module = "org.springframework.ai:spring-ai-starter-mcp-server-webmvc", version.ref = "springAi" }
+bucket4j = { module = "com.bucket4j:bucket4j_jdk17-core", version.ref = "bucket4j" }
 # The version comes from Spring Boot.
 caffeine = { module = "com.github.ben-manes.caffeine:caffeine" }
 spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "springBoot" }
