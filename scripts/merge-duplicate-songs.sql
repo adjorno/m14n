@@ -90,7 +90,6 @@ SELECT (SELECT count(*) FROM duplicate) AS listed,
        (SELECT count(*) FROM chart_track WHERE track_id IN (SELECT removed_id FROM merge)) AS positions_moved;
 
 UPDATE chart_track SET track_id = kept_id FROM merge WHERE track_id = removed_id;
-UPDATE chart_track_position SET track_id = kept_id FROM merge WHERE track_id = removed_id;
 
 UPDATE day_track SET track_id = kept_id FROM merge WHERE track_id = removed_id;
 

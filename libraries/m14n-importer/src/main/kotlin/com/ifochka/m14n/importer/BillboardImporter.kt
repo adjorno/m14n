@@ -141,7 +141,6 @@ class BillboardImporter(
         positionImporter.importChartPositions(
             allCharts,
             trackMap,
-            artistMap,
             chartMap,
             weekMap,
             chartListMap,

@@ -29,6 +29,6 @@ java -jar backend/build/libs/M14N-*.jar
 curl -H "Authorization: Bearer local-test-key" "http://localhost:8080/v1/charts/1?date=1985-07-13"
 ```
 
-`schema.sql` already contains the migrations 3, 6, 7 and 8. If another PostgreSQL already uses port 5432, stop it first.
+`schema.sql` already contains the migrations 3 and 6 to 9. If another PostgreSQL already uses port 5432, stop it first.
 
 While the backend runs, it looks for new charts every 3 hours.
