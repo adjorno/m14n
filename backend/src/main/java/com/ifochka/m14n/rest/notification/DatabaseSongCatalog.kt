@@ -20,8 +20,8 @@ class DatabaseSongCatalog(
 
     override fun findByOtherName(name: ChartSongName): TrackEntity? =
         trackDuplicateResolver.findByAlternativeName(name.title, name.artistName)
-            ?: artistDuplicateResolver.findByAlternativeName(name.artistName)
-                ?.let { trackRepository.findByTitleAndArtist(name.title, it) }
+            ?: findIgnoringCase(name.title, artistRepository.findByName(name.artistName))
+            ?: findIgnoringCase(name.title, artistDuplicateResolver.findByAlternativeName(name.artistName))
 
     override fun create(name: ChartSongName): TrackEntity {
         val artist = artistRepository.findByName(name.artistName)
@@ -30,4 +30,14 @@ class DatabaseSongCatalog(
             ?: artistRepository.save(ArtistEntity(name = name.artistName))
         return trackRepository.save(TrackEntity(title = name.title, artist = artist, artistName = artist.name))
     }
+
+    // Only for titles: artists such as Cream and CREAM are different.
+    private fun findIgnoringCase(
+        title: String,
+        artist: ArtistEntity?,
+    ): TrackEntity? =
+        artist?.let {
+            trackRepository.findByTitleAndArtist(title, it)
+                ?: trackRepository.findFirstByTitleIgnoreCaseAndArtistOrderById(title, it)
+        }
 }

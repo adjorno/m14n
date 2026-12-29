@@ -39,6 +39,11 @@ interface TrackRepository : CrudRepository<TrackEntity, Long> {
         artist: ArtistEntity,
     ): TrackEntity?
 
+    fun findFirstByTitleIgnoreCaseAndArtistOrderById(
+        trackTitle: String,
+        artist: ArtistEntity,
+    ): TrackEntity?
+
     @Query(
         value = "SELECT TRACK.TITLE FROM TRACK\n" + "WHERE ARTIST_ID IN (?1, ?2)\n" + "GROUP BY TRACK.TITLE\n" +
             "HAVING COUNT(*) > 1\n",
