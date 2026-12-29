@@ -64,16 +64,15 @@ UPDATE track SET artist_id = kept_id, artist_name = kept_name FROM merge WHERE a
 CREATE TEMP TABLE moved ON COMMIT DROP AS
 SELECT relation._id,
        coalesce(joint.kept_id, relation.collaboration_artist_id) AS collaboration_artist_id,
-       coalesce(member.kept_id, relation.member_artist_id) AS member_artist_id,
-       relation.track_id
+       coalesce(member.kept_id, relation.member_artist_id) AS member_artist_id
 FROM artist_relation relation
 LEFT JOIN merge joint ON joint.removed_id = relation.collaboration_artist_id
 LEFT JOIN merge member ON member.removed_id = relation.member_artist_id
 WHERE joint.removed_id IS NOT NULL OR member.removed_id IS NOT NULL;
 
 DELETE FROM artist_relation USING moved WHERE artist_relation._id = moved._id;
-INSERT INTO artist_relation (collaboration_artist_id, member_artist_id, track_id)
-SELECT DISTINCT collaboration_artist_id, member_artist_id, track_id
+INSERT INTO artist_relation (collaboration_artist_id, member_artist_id)
+SELECT DISTINCT collaboration_artist_id, member_artist_id
 FROM moved
 WHERE collaboration_artist_id <> member_artist_id
 ON CONFLICT DO NOTHING;

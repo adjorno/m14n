@@ -2,8 +2,6 @@ package com.ifochka.m14n.rest.notification
 
 import com.ifochka.m14n.rest.catalog.domain.ArtistDuplicateResolver
 import com.ifochka.m14n.rest.catalog.domain.ArtistEntity
-import com.ifochka.m14n.rest.catalog.domain.ArtistRelation
-import com.ifochka.m14n.rest.catalog.domain.ArtistRelationRepository
 import com.ifochka.m14n.rest.catalog.domain.ArtistRepository
 import com.ifochka.m14n.rest.catalog.domain.TrackDuplicateResolver
 import com.ifochka.m14n.rest.catalog.domain.TrackEntity
@@ -16,7 +14,6 @@ class DatabaseSongCatalog(
     private val trackRepository: TrackRepository,
     private val artistDuplicateResolver: ArtistDuplicateResolver,
     private val trackDuplicateResolver: TrackDuplicateResolver,
-    private val artistRelationRepository: ArtistRelationRepository,
 ) : SongCatalog {
     override fun findByName(name: ChartSongName): TrackEntity? =
         artistRepository.findByName(name.artistName)?.let { trackRepository.findByTitleAndArtist(name.title, it) }
@@ -31,19 +28,7 @@ class DatabaseSongCatalog(
             ?: artistDuplicateResolver.findByAlternativeName(name.artistName)
                 ?.takeIf { trackRepository.findByTitleAndArtist(name.title, it) == null }
             ?: artistRepository.save(ArtistEntity(name = name.artistName))
-        val track = trackRepository.save(TrackEntity(title = name.title, artist = artist, artistName = artist.name))
-        linkToMembers(track, artist)
-        return track
-    }
-
-    private fun linkToMembers(
-        track: TrackEntity,
-        jointArtist: ArtistEntity,
-    ) {
-        val links = artistRelationRepository.findMembers(jointArtist).map { member ->
-            ArtistRelation(collaborationArtist = jointArtist, memberArtist = member, track = track)
-        }
-        artistRelationRepository.saveAll(links)
+        return trackRepository.save(TrackEntity(title = name.title, artist = artist, artistName = artist.name))
     }
 
     // Only for titles: artists such as Cream and CREAM are different.

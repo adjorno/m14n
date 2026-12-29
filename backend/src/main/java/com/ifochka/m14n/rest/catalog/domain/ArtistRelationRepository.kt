@@ -50,9 +50,6 @@ interface ArtistRelationRepository : CrudRepository<ArtistRelation, Long> {
 
     fun findByMemberArtist(artist: ArtistEntity): List<ArtistRelation>
 
-    @Query(value = "select distinct ar.memberArtist from ArtistRelation ar where ar.collaborationArtist = ?1")
-    fun findMembers(jointArtist: ArtistEntity): List<ArtistEntity>
-
     @Query(value = "select ar from ArtistRelation ar where ar.memberArtist = ?1")
     fun findCollaborationsByMember(artist: ArtistEntity): List<ArtistRelation>
 

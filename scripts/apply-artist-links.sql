@@ -31,11 +31,10 @@ BEGIN
 END $$;
 
 CREATE TEMP TABLE wanted ON COMMIT DROP AS
-SELECT joint._id AS collaboration_artist_id, member._id AS member_artist_id, track._id AS track_id
+SELECT joint._id AS collaboration_artist_id, member._id AS member_artist_id
 FROM decision
 JOIN artist joint ON joint.name = decision.joint_name
 JOIN artist member ON member.name = decision.artist
-JOIN track ON track.artist_id = joint._id
 WHERE decision.decision = 'approved';
 
 \echo Decisions with a name that is not in the database (at most 20 are shown):
@@ -52,20 +51,17 @@ WITH removed AS (
         SELECT FROM wanted
         WHERE wanted.collaboration_artist_id = relation.collaboration_artist_id
           AND wanted.member_artist_id = relation.member_artist_id
-          AND wanted.track_id = relation.track_id
     )
     RETURNING 1
 ), added AS (
-    INSERT INTO artist_relation (collaboration_artist_id, member_artist_id, track_id)
-    SELECT collaboration_artist_id, member_artist_id, track_id FROM wanted
+    INSERT INTO artist_relation (collaboration_artist_id, member_artist_id)
+    SELECT collaboration_artist_id, member_artist_id FROM wanted
     ON CONFLICT DO NOTHING
     RETURNING 1
 )
 SELECT (SELECT count(*) FROM removed) AS removed, (SELECT count(*) FROM added) AS added;
 
-SELECT count(*) AS rows_after,
-       count(DISTINCT (collaboration_artist_id, member_artist_id)) AS links_after
-FROM artist_relation;
+SELECT count(*) AS links_after FROM artist_relation;
 
 \if :apply
     COMMIT;

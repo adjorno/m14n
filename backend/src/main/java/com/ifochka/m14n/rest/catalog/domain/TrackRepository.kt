@@ -65,7 +65,8 @@ interface TrackRepository : CrudRepository<TrackEntity, Long> {
 
     @Query(
         value = "select t from TrackEntity t join fetch t.artist join GlobalRankTrack r on r.trackId = t.id " +
-            "where t.artist = ?1 or t.id in (select ar.track.id from ArtistRelation ar where ar.memberArtist = ?1) " +
+            "where t.artist = ?1 or t.artist in " +
+            "(select ar.collaborationArtist from ArtistRelation ar where ar.memberArtist = ?1) " +
             "order by r.rank",
     )
     fun findWithCollaborationsByGlobalRank(

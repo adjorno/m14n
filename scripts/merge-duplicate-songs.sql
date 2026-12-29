@@ -54,14 +54,14 @@ ANALYZE artist_name;
 
 CREATE TEMP TABLE remembered ON COMMIT DROP AS
 SELECT DISTINCT ON (duplicate_title, duplicate_artist)
-       duplicate_title, duplicate_artist, track._id AS track_id, track.artist_id
+       duplicate_title, duplicate_artist, track._id AS track_id
 FROM duplicate
 JOIN artist_name ON name = duplicate.artist
 JOIN track ON track.artist_id = artist_name.artist_id AND track.title = duplicate.title
 ORDER BY duplicate_title, duplicate_artist, merged DESC;
 
 CREATE TEMP TABLE merge ON COMMIT DROP AS
-SELECT DISTINCT removed._id AS removed_id, remembered.track_id AS kept_id, remembered.artist_id AS kept_artist_id
+SELECT DISTINCT removed._id AS removed_id, remembered.track_id AS kept_id
 FROM remembered
 JOIN artist_name ON name = duplicate_artist
 JOIN track removed ON removed.artist_id = artist_name.artist_id AND removed.title = duplicate_title
@@ -91,16 +91,6 @@ SELECT (SELECT count(*) FROM duplicate) AS listed,
 
 UPDATE chart_track SET track_id = kept_id FROM merge WHERE track_id = removed_id;
 UPDATE chart_track_position SET track_id = kept_id FROM merge WHERE track_id = removed_id;
-
-INSERT INTO artist_relation (collaboration_artist_id, member_artist_id, track_id)
-SELECT DISTINCT kept_artist_id, member_artist_id, kept_id
-FROM merge JOIN artist_relation removed ON removed.track_id = removed_id
-WHERE member_artist_id <> kept_artist_id
-  AND NOT EXISTS (
-      SELECT FROM artist_relation known
-      WHERE known.track_id = kept_id AND known.member_artist_id = removed.member_artist_id
-  );
-DELETE FROM artist_relation USING merge WHERE track_id = removed_id;
 
 UPDATE day_track SET track_id = kept_id FROM merge WHERE track_id = removed_id;
 
