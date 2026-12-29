@@ -1,25 +1,20 @@
 ---
+import Channels from "../components/Channels.astro";
 import Logo from "../components/Logo.astro";
 import Track from "../components/Track.astro";
 import Page from "../layouts/Page.astro";
 
-const channels = {
-  Telegram: "https://t.me/m14n_music",
-  Instagram: "https://www.instagram.com/m14n_music/",
-  YouTube: "https://www.youtube.com/@m14n_music",
-  TikTok: "https://www.tiktok.com/@m14n_music",
-  X: "https://x.com/m14n_music",
-};
+const telegram = "https://t.me/m14n_music";
 ---
 <Page title="M14N – Good music your feed forgot" description="Hidden gems from any year. A song every day on Telegram, and soon lists and videos.">
   <header>
     <Logo />
-    <nav><a href="#developers">Developers</a><a href="#hello">Say hello</a></nav>
+    <nav><a href="#developers">Developers</a><a href="#hello">Say hello</a><Channels /></nav>
   </header>
   <main>
     <h1>Good music your feed forgot</h1>
     <p class="lead">Some great songs never made it to the top. Others were everywhere for a summer, and then nobody played them again. I dig them out and share the good ones here.</p>
-    <a class="button" href={channels.Telegram}>Get a song a day on Telegram</a>
+    <a class="button" href={telegram}>Get a song a day on Telegram</a>
     <section class="gem">
       <div><span class="weeks">39</span><small>weeks in the charts</small></div>
       <div>
@@ -32,7 +27,7 @@ const channels = {
       <section>
         <h2>Right now</h2>
         <ol>
-          <Track number="A1" title="A song every day" href={channels.Telegram}>On Telegram, in English and <a href="https://t.me/m14n_music_ru">in Russian</a>.</Track>
+          <Track number="A1" title="A song every day" href={telegram}>On Telegram, in English and <a href="https://t.me/m14n_music_ru">in Russian</a>.</Track>
           <Track number="A2" title="A bot for your dates" href="https://t.me/M14N_Bot">Send it a birthday or a wedding day, and it tells you the top 3 songs of that week.</Track>
           <Track number="A3" title="An API for developers" href="https://dev.m14n.com" id="developers">Best songs by genre and period, trends, and who worked with whom. Free to try.</Track>
         </ol>
@@ -46,11 +41,6 @@ const channels = {
         </ol>
       </section>
     </div>
-    <section>
-      <h2>Follow along</h2>
-      <p>It's <b>@m14n_music</b> everywhere. Some channels are still quiet, but not for long.</p>
-      <div class="channels">{Object.entries(channels).map(([name, href]) => <a href={href}>{name}</a>)}</div>
-    </section>
     <div class="columns about">
       <section>
         <h2>Who makes this?</h2>
