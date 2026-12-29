@@ -2,6 +2,7 @@ import type { ZudokuConfig } from "zudoku";
 import { LandingPage } from "zudoku/components";
 import { AccessTokenPage } from "./src/AccessTokenPage";
 import { requestIdentityPlugins } from "./src/requestIdentity";
+import { syntaxHighlighting, theme } from "./src/theme";
 
 const exampleRequest = `curl "https://api.m14n.com/v1/search?query=Queen" \\
   -H "Authorization: Bearer $ACCESS_TOKEN"`;
@@ -25,6 +26,7 @@ const start = (
 const config: ZudokuConfig = {
   site: {
     title: "M14N for developers",
+    logo: { src: { light: "/logo/long-light.svg", dark: "/logo/long-dark.svg" }, alt: "M14N for developers", width: 104 },
     footer: {
       columns: [
         {
@@ -38,24 +40,9 @@ const config: ZudokuConfig = {
       ],
     },
   },
-  metadata: { title: "%s | M14N for developers", defaultTitle: "M14N for developers" },
-  theme: {
-    light: { primary: "#7C4DFF", primaryForeground: "#FFFFFF", ring: "#7C4DFF" },
-    dark: {
-      background: "#140F23",
-      foreground: "#ECE6F0",
-      card: "#1C1730",
-      popover: "#1C1730",
-      muted: "#2C2040",
-      mutedForeground: "#CAC4D0",
-      accent: "#2C2040",
-      border: "#2C2040",
-      input: "#2C2040",
-      primary: "#B388FF",
-      primaryForeground: "#270057",
-      ring: "#B388FF",
-    },
-  },
+  metadata: { title: "%s | M14N for developers", defaultTitle: "M14N for developers", favicon: "/logo/logo-small.svg" },
+  theme,
+  syntaxHighlighting,
   navigation: [
     { type: "custom-page", path: "/", label: "Start", element: start },
     { type: "link", to: "/api", label: "API" },

@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'developer-site/**'
+      - 'design/**'
       - '.github/workflows/deploy-developer-site-test.yml'
   schedule:
     - cron: '23 3 * * *'

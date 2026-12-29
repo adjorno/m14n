@@ -1,6 +1,6 @@
 # M14N design
 
-The single source of truth for how M14N looks and introduces itself. A change here changes no product by itself: look up in [Where each part is used](#where-each-part-is-used) what is affected, and create one small issue per product.
+The single source of truth for how M14N looks and introduces itself. Only the developer site takes over changes by itself, except for texts. For all other products, look up in [Where each part is used](#where-each-part-is-used) what is affected, and create one small issue per product.
 
 New products and videos take their values from here. The exact colors, fonts and corners are in [`tokens.json`](tokens.json).
 
@@ -98,12 +98,12 @@ Both are free, support Cyrillic, and all digits of Plex Mono have the same width
 
 ## Where each part is used
 
-State of 2026-12-28. No product uses the new design yet.
+The videos and the developer site use this design. The app does not yet.
 
 | Product | Name and texts | Logo | Colors and fonts |
 |---|---|---|---|
 | App | `index.html`, `splash-screen.js`, `strings.xml`, `Config.xcconfig` | `composeApp/icons/`, Android `mipmap-*` and `ic_launcher_*`, iOS icon (missing), icon of the browser tab (missing) | `ui/theme/Color.kt`, `Theme.kt`, `index.html`, `splash-screen.js`, Android `colors.xml` |
-| Developer site | `zudoku.config.tsx` | Icon of the browser tab, header | `zudoku.config.tsx` |
+| Developer site | `zudoku.config.tsx` | Copied from `design/logo` by every build | Read from `tokens.json` by `src/theme.ts` |
 | API description | `OpenApiConfig.kt` | – | – |
 | Videos | `rankings/src/Portrait.jsx`, `Landscape.jsx`, `Outro.jsx` | `rankings/src/Logo.jsx`, `Glitch.jsx` | `rankings/src/theme.js` |
 | Telegram bot and channels | By hand in Telegram | By hand in Telegram | – |
