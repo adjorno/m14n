@@ -13,4 +13,5 @@ data class BBChartMetadata(
     @SerialName("end_date")
     var endDate: String? = null,
     var prefix: String,
+    val weight: Int = 2,
 )

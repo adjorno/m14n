@@ -20,6 +20,7 @@ data class BBChartMetadata(
     @SerialName("end_date")
     val endDate: String? = null,
     val prefix: String,
+    val weight: Int,
 )
 
 @Serializable

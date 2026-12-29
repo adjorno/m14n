@@ -4,6 +4,8 @@ import com.ifochka.m14n.importer.model.BBChartMetadata
 import com.ifochka.m14n.importer.util.ProgressTracker
 import java.sql.Connection
 
+private const val WEIGHT_PARAMETER = 5
+
 class ChartImporter(
     private val connection: Connection,
     private val progress: ProgressTracker,
@@ -20,8 +22,8 @@ class ChartImporter(
         // Insert charts
         val insertSql =
             """
-            INSERT INTO CHART (NAME, JOURNAL_ID, LIST_SIZE, START_DATE, END_DATE)
-            VALUES (?, 1, ?, ?, ?)
+            INSERT INTO CHART (NAME, JOURNAL_ID, LIST_SIZE, START_DATE, END_DATE, WEIGHT)
+            VALUES (?, 1, ?, ?, ?, ?)
             ON CONFLICT DO NOTHING
             """.trimIndent()
 
@@ -31,6 +33,7 @@ class ChartImporter(
                 stmt.setInt(2, chart.size)
                 stmt.setDate(3, java.sql.Date.valueOf(chart.startDate))
                 stmt.setDate(4, chart.endDate?.let { java.sql.Date.valueOf(it) })
+                stmt.setInt(WEIGHT_PARAMETER, chart.weight)
                 stmt.addBatch()
             }
             stmt.executeBatch()
