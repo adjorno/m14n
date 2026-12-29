@@ -42,7 +42,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 
 There is no Flyway. All scripts are run by hand with `psql`, only with the approval of the maintainer.
 
-All migrations up to `V8` were run on the live database. Update this line only when a new migration was run.
+All migrations up to `V9` were run on the live database. Update this line only when a new migration was run.
 
 The scripts in `scripts/` can be run again at any time. Without `-v apply=yes`, they show what is still missing.
 
@@ -81,7 +81,6 @@ No script in the repository is waiting to be run. What still has to be done:
 |---|---|
 | `global_rank_track`, `global_rank_artist` | The overall rankings, calculated in advance because it is slow. Refreshed after new charts |
 | `trend_track`, `trend_type` | The lists of a week, such as Gainers and Debuts |
-| `chart_track_position` | An old, incomplete copy of `chart_track`. Do not use it |
 
 **Others**
 
