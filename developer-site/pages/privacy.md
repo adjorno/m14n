@@ -4,7 +4,7 @@ title: Privacy notice
 
 Version 2026-12-26
 
-This notice applies to this website and to the M14N API for developers. Responsible for the data is Mykhailo Dorokhin, [adjorno@gmail.com](mailto:adjorno@gmail.com).
+This notice applies to this website and to the M14N API for developers. If you have a question about your data, write to [adjorno@gmail.com](mailto:adjorno@gmail.com).
 
 ## What we store
 
