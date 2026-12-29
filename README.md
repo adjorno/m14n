@@ -1,6 +1,6 @@
 # M14N
 
-Find hidden gems in the music charts since 1958, by genre, by year and in a few clicks.
+**Good music your feed forgot.** Find hidden gems of any genre and any year in a few clicks.
 
 M14N is an API for developers, an app, a Telegram bot, and videos made from the data: 27 weekly charts with 122,000 songs and 42,000 artists. It knows the history of every song and which artists worked together.
 

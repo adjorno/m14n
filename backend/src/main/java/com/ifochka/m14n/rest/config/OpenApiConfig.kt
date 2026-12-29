@@ -12,8 +12,8 @@ import org.springframework.context.annotation.Configuration
 
 private val INTRODUCTION =
     """
-    Music chart history since 1958: search artists and songs, follow a song through the charts,
-    and find the best songs of any period.
+    Music data, already analyzed. Get the best songs of any genre and period, see what is rising right now,
+    and find out which artists worked together.
 
     Send your access token with every request: `Authorization: Bearer YOUR_ACCESS_TOKEN`.
 
