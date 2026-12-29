@@ -183,7 +183,7 @@ private fun TrackDetailsContent(
                         Icon(
                             imageVector = Icons.Default.Star,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp),
                         )
                     },
@@ -257,7 +257,7 @@ private fun ChartHistorySection(history: Map<String, Map<String, Int>>) {
                     text = "#$rank",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
         }
@@ -290,10 +290,8 @@ private fun MetadataRow(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Medium,
-            color = if (onValueClick !=
-                null
-            ) {
-                MaterialTheme.colorScheme.primary
+            color = if (onValueClick != null) {
+                MaterialTheme.colorScheme.tertiary
             } else {
                 MaterialTheme.colorScheme.onSurface
             },

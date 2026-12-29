@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.Card
@@ -28,7 +27,6 @@ import com.ifochka.m14n.data.model.Artist
 import com.ifochka.m14n.data.model.Track
 
 private val ItemSize = 80.dp
-private val CardCornerRadius = 12.dp
 private val FallbackIconSize = 32.dp
 
 @Composable
@@ -43,7 +41,7 @@ fun TrendTrackItem(
         modifier = modifier.width(ItemSize),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Card(shape = RoundedCornerShape(CardCornerRadius)) {
+        Card(shape = MaterialTheme.shapes.medium) {
             Box(modifier = Modifier.size(ItemSize)) {
                 Box(
                     modifier = Modifier

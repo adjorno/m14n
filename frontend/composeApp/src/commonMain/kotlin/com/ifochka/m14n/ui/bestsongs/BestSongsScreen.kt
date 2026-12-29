@@ -130,7 +130,7 @@ fun BestSongsScreen(
                             textAlign = TextAlign.Center,
                             modifier = Modifier.padding(16.dp),
                         )
-                        Button(onClick = { viewModel.load() }) {
+                        Button(onClick = { viewModel.load() }, shape = MaterialTheme.shapes.small) {
                             Text("Retry")
                         }
                     }
