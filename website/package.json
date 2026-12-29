@@ -11,9 +11,13 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/ibm-plex-sans": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "astro": "^7.5.4",
-    "simple-icons": "^16.42.0"
+    "satori": "^0.67.2",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.42.0",
+    "wawoff2": "^2.0.1"
   }
 }
