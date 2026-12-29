@@ -35,35 +35,20 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 - The backend looks for new charts every 3 hours and writes them directly into the live database. They do not reach the JSON files automatically (#178).
 - It only looks for charts that are in `metadata_billboard.json` of the backend and in the table `chart`. There are 27. Dance Airplay, Global 200 and Mainstream Rock were added on 2026-12-28.
 - A song or artist that comes back under another name is added to the entry that is kept. The other names are in the tables `duplicate_track` and `duplicate_artist`, which the merge scripts fill. If both names are on the same chart in the same week, they stay separate.
+- The import adds a new duet without relations. Claude looks for such duets by hand once a week. This is not automated on purpose.
+- A new chart needs a `weight` in `data/metadata_billboard.json` in `adjorno/billibdata`. Without it, the import from the JSON files stops.
 
 ## Live Database
 
-State: 42,184 artists, 122,102 songs, 36,918 charts up to 2026-12-26, 2,025,620 positions and 30,577 rows with artist links. (C, 2026-12-28)
-
 There is no Flyway. All scripts are run by hand with `psql`, only with the approval of the maintainer.
 
-**Changes to the structure**, in `backend/src/main/resources/db/migration`
+All migrations up to `V8` were run on the live database. Update this line only when a new migration was run.
 
-| Script | Run on the live database |
-|---|---|
-| `V1__create_users_schema.sql` | Yes, before 2026-12-25 (C), exact date unknown |
-| `V2__add_email_display_name.sql` | Yes, before 2026-12-25 (C), exact date unknown |
-| `V3__global_rank_from_chart_track.sql` | 2026-12-25 (C) |
-| `V4__create_access_tokens.sql` | 2026-12-26 (C) |
-| `V5__create_developers.sql` | 2026-12-26 (C) |
-| `V6__add_chart_weight.sql` | 2026-12-28 (C) |
-| `V7__remember_duplicate_names.sql` | 2026-12-28 (C) |
+The scripts in `scripts/` can be run again at any time. Without `-v apply=yes`, they show what is still missing.
 
-**Changes to the data**, in `scripts`
-
-| Script | Run on the live database |
-|---|---|
-| `add-artists.sql` | 2026-12-25, twice: 1,645 and 4 artists. 2026-12-28, for the three new charts: 201 artists (C) |
-| `apply-artist-links.sql` | 2026-12-25, 2026-12-27 and 2026-12-28. The database has the state of `artist-links/decisions.tsv` of 2026-12-28 (C) |
-| `import-charts.sql` | 2026-12-25: 89 missing charts added, 5 corrected. 2026-12-28: 3,939 charts of Dance Airplay, Global 200 and Mainstream Rock (C) |
-| `merge-duplicate-songs.sql` | 2026-12-25, twice: 1,202 duplicates in total. 2026-12-28, for the three new charts: 207 (C) |
-| `merge-duplicate-artists.sql` | 2026-12-25: 339 duplicates. 2026-12-28, for the three new charts: 25 (C) |
-| `fix-last-week-positions.sql` | 2026-12-26: 28,223 values (C) |
+- A song has exactly one performer. A duet is its own artist with its own songs.
+- A relation in `artist_relation` is only between two artists, the duet and one of its artists. It never contains a song.
+- Artists without a song are fine. The rankings only use chart positions.
 
 No script in the repository is waiting to be run. What still has to be done:
 - The trends of the corrected weeks were not generated again, and the JSON files still contain the wrong values (#304). (C)
@@ -78,7 +63,7 @@ No script in the repository is waiting to be run. What still has to be done:
 
 ### Rebuilding the database from the JSON files (C, 2026-12-28)
 - The steps are in `backend/README.md`. The import of all 27 charts takes about 6 minutes and was tested on the Windows PC, including a request to the backend.
-- The result is not the same as the live database: every chart gets the weight 2, also the Global 200, and the duplicates and artist links are missing until the scripts from `Data.md` are run.
+- The result is not the same as the live database: the duplicates and artist links are missing until the scripts from `Data.md` are run.
 
 ### Backups
 - A scheduled task on the Windows PC makes a backup every Sunday at 13:30, into `Backups/m14n` in the home folder. The first automatic run on 2026-12-27 failed, and the cause is unknown. Backups by hand work. Check the run of 2027-01-03. (C)

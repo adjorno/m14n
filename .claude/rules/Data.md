@@ -28,14 +28,14 @@ Run the scripts in `scripts/` in this order:
 5. `add-artists.sql`
 6. `apply-artist-links.sql`
 
-Each script only shows what would change, until it is called with `-v apply=yes`. Which ones were run and when is in `Knowledge.md`.
+Each script only shows what would change, until it is called with `-v apply=yes`.
 
 ## Changing the Live Database
 1. Show the change without saving, and test it on a restored copy.
 2. Get the approval of the maintainer. Every change needs a new one.
 3. Make a backup.
 4. Save the change and compare the result with the copy.
-5. Record the script and the date in `Knowledge.md`.
+5. Update `Knowledge.md` only when a migration was run or a lasting fact changed.
 
 ## Suspicious Data
 - Billboard is inconsistent and changes old charts. Before calling data wrong, compare it with the original chart, using the tools in `libraries/data-source/billboard`.
