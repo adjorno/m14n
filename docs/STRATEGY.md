@@ -240,6 +240,27 @@ Each article answers one question with a short answer, a table, the rule behind 
 | 5 | The 90s in a nutshell, and the 2000s in a nutshell | Many will miss a song | Need their own count, see above |
 | 6 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
 
+### How We Write
+**Data with a personal voice.** (C, 2026-12-29) We write for people. What helps readers, such as a clear answer and a table, probably helps AI assistants too.
+
+1. **The answer first:** one surprising fact in one or two sentences.
+2. **Two or three personal sentences:** where the maintainer heard a song, or why a result was a surprise. They are true and come from the maintainer. An agent corrects the grammar and never invents them.
+3. **The data:** songs, years and weeks in a table, with one reason for each song.
+4. **How we counted,** and what could be unfair about it.
+5. **A question to the reader.**
+
+- No full name, family or private stories, unless the maintainer decides otherwise.
+- Check every text for signs of AI writing before it is published, see `.claude/rules/Social.md`.
+- **Test:** use this style for the first three articles, and compare how many people read to the end or click a song. We cannot measure either yet, so making it visible is part of the first article.
+
+**Why we think so,** checked on 2026-12-29:
+- **Reading blogs:** we found no reliable number for 2026. The popular "83% of people read blogs" is [mostly copied between websites](https://deepsmith.ai/blog/do-people-still-read-blogs).
+- **Google sends fewer readers:** in an [experiment with 1,065 people](https://ppc.land/researchers-find-google-ai-overviews-cut-publisher-clicks-39-8/), clicks to websites fell by about 40% when Google showed an AI answer. An article that only gives a number is easy to replace.
+- **What AI assistants quote:** in a [study of 193,507 answers](https://tjrobertson.com/ai-citation-study/) by a marketing agency, quoted pages more often had a direct answer at the top, a table, first-hand experience and recent information. Well-known websites were quoted more, and pages that name an author less. This is not proof of cause and effect.
+- **Texts that sound like AI:** 78% of 668 people, mainly developers, [said they would leave](https://writethatblog.substack.com/p/dev-reaction-to-ai-blog-posts). They chose to take part, so this is a hint.
+- **Both styles worked for others:** [one popular article](https://www.statsignificant.com/p/when-do-we-stop-finding-new-music) starts with a personal story, [another one](https://www.cantgetmuchhigher.com/p/how-many-artists-did-the-beatles) with music history.
+
+### More Ideas for Articles
 **Ideas from 2026-12-29, not decided yet (P)**
 
 - **"The 2000s rock songs that never made the Hot 100"**, as a sharper version of article 1. It is still about forgotten songs, but harder to copy than one more list. To decide: this title, or the one we have.
