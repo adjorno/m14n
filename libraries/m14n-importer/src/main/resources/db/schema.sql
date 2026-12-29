@@ -89,44 +89,7 @@ CREATE INDEX idx_chart_list_chart ON CHART_LIST(CHART_ID);
 CREATE INDEX idx_chart_list_week ON CHART_LIST(WEEK_ID);
 CREATE INDEX idx_chart_list_prev ON CHART_LIST(PREVIOUS_CHART_LIST_ID);
 
--- ============================================================================
--- Fact Table: Chart Track Positions (NO PARTITIONING)
--- ============================================================================
-
--- CHART_TRACK_POSITION: Denormalized fact table for all chart positions
-CREATE TABLE CHART_TRACK_POSITION (
-    _id BIGSERIAL PRIMARY KEY,
-    TRACK_ID BIGINT NOT NULL,
-    CHART_LIST_ID BIGINT NOT NULL,
-    _RANK INTEGER NOT NULL,
-    LAST_WEEK_RANK INTEGER DEFAULT 0,
-
-    -- Denormalized dimensions for query performance
-    WEEK_DATE DATE NOT NULL,
-    CHART_ID BIGINT NOT NULL,
-    ARTIST_ID BIGINT NOT NULL,
-    TRACK_TITLE VARCHAR(500) NOT NULL,
-    ARTIST_NAME VARCHAR(500) NOT NULL,
-
-    -- Generated computed columns
-    RANK_CHANGE INTEGER GENERATED ALWAYS AS (LAST_WEEK_RANK - _RANK) STORED,
-    IS_DEBUT BOOLEAN GENERATED ALWAYS AS (LAST_WEEK_RANK = 0) STORED,
-
-    UNIQUE(TRACK_ID, CHART_LIST_ID)
-);
-
--- Indexes for efficient querying
-CREATE INDEX idx_ctp_track_date ON CHART_TRACK_POSITION(TRACK_ID, WEEK_DATE DESC);
-CREATE INDEX idx_ctp_chart_week ON CHART_TRACK_POSITION(CHART_LIST_ID, _RANK);
-CREATE INDEX idx_ctp_artist_date ON CHART_TRACK_POSITION(ARTIST_ID, WEEK_DATE DESC);
-CREATE INDEX idx_ctp_week_date ON CHART_TRACK_POSITION(WEEK_DATE);
-CREATE INDEX idx_ctp_is_debut ON CHART_TRACK_POSITION(IS_DEBUT) WHERE IS_DEBUT = true;
-CREATE INDEX idx_ctp_chart_week_date ON CHART_TRACK_POSITION(CHART_ID, WEEK_DATE DESC);
-
--- ============================================================================
--- Legacy CHART_TRACK Table (for backwards compatibility)
--- ============================================================================
-
+-- CHART_TRACK: The place of a track on a chart list. All rankings are calculated from it.
 CREATE TABLE CHART_TRACK (
     _id BIGSERIAL PRIMARY KEY,
     TRACK_ID BIGINT NOT NULL REFERENCES TRACK(_id),
@@ -267,7 +230,6 @@ $$ LANGUAGE plpgsql;
 INSERT INTO JOURNAL (_id, NAME) VALUES (1, 'Billboard') ON CONFLICT DO NOTHING;
 
 -- Add helpful comments
-COMMENT ON TABLE CHART_TRACK_POSITION IS 'Denormalized fact table for all chart positions across all charts and weeks';
 COMMENT ON TABLE CHART_TRACK IS 'Legacy table maintained for backwards compatibility';
 COMMENT ON MATERIALIZED VIEW GLOBAL_RANK_TRACK IS 'Pre-computed global track rankings across all charts, refresh after data updates';
 COMMENT ON MATERIALIZED VIEW GLOBAL_RANK_ARTIST IS 'Pre-computed global artist rankings across all charts, refresh after data updates';
