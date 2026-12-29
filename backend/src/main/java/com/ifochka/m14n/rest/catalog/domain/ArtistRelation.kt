@@ -22,10 +22,4 @@ data class ArtistRelation(
     @OneToOne
     @JoinColumn(name = "member_artist_id")
     var memberArtist: ArtistEntity? = null,
-    @OneToOne
-    @JoinColumn(name = "track_id")
-    var track: TrackEntity? = null,
-) {
-    constructor(collaborationArtist: ArtistEntity?, memberArtist: ArtistEntity?, track: TrackEntity?) :
-        this(null, collaborationArtist, memberArtist, track)
-}
+)
