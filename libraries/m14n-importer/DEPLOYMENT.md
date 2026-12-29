@@ -63,7 +63,6 @@ Duration: ~1–10 minutes depending on how much data already exists.
 | week                 | 3,526     |
 | chart_list           | 32,172    |
 | chart_track          | 1,789,295 |
-| chart_track_position | 1,789,275 |
 | trend_type           | 4         |
 
 ---
@@ -193,7 +192,6 @@ UNION ALL SELECT 'chart',              COUNT(*) FROM chart
 UNION ALL SELECT 'week',               COUNT(*) FROM week
 UNION ALL SELECT 'chart_list',         COUNT(*) FROM chart_list
 UNION ALL SELECT 'chart_track',        COUNT(*) FROM chart_track
-UNION ALL SELECT 'chart_track_position', COUNT(*) FROM chart_track_position
 UNION ALL SELECT 'trend_type',         COUNT(*) FROM trend_type
 UNION ALL SELECT 'trend_track',        COUNT(*) FROM trend_track
 UNION ALL SELECT 'day_track',          COUNT(*) FROM day_track
