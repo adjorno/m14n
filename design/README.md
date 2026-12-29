@@ -66,6 +66,17 @@ One brand with two sides: an old amber monitor and a printed record sleeve.
 
 - **Dark is the face of M14N.** Videos, social media and profile pictures are always dark or amber.
 - The app and the developer site offer both and follow the setting of the device.
+- What each color is for:
+
+  | Color | Used for |
+  |---|---|
+  | `text` | Everything to read: song titles, headings, numbers |
+  | `textDim` | Artists, dates, labels |
+  | `main` | Only what is active or can be pressed: main button, open tab, arrows, "NEW" and "Latest" |
+  | `teal` | Links inside text |
+  | `rankUp`, `rankDown` | Up and down in a ranking |
+  | `red` | Errors |
+
 - The main color is amber on dark and red on light. Amber on paper is too pale to read.
 - Text needs a contrast of at least 4.5:1, everything else 3:1. The yellow of the light side is only for areas, never for text.
 - Red also means "down" in a ranking. Always add an arrow or a sign, never color alone.
@@ -98,7 +109,7 @@ Both are free, support Cyrillic, and all digits of Plex Mono have the same width
 
 ## Where each part is used
 
-The videos and the developer site use this design. The app has its dark colors and corners, the fonts and icons are missing.
+The videos and the developer site use this design. The app has its colors and corners, the fonts and icons are missing.
 
 | Product | Name and texts | Logo | Colors and fonts |
 |---|---|---|---|

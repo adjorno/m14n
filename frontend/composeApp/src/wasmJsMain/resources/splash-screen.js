@@ -10,13 +10,13 @@
             overflow: hidden;
         }
         .glitch-text {
-            text-shadow: 2px 0 #23c7d9, -2px 0 #ff4b33;
+            text-shadow: 2px 0 rgb(var(--glitch-right)), -2px 0 rgb(var(--glitch-left));
         }
         .bg-gradient-mesh {
-            background-color: #15100a;
+            background-color: rgb(var(--background));
             background-image:
-                radial-gradient(at 0% 0%, rgba(255, 176, 0, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(255, 176, 0, 0.1) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgb(var(--main) / 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgb(var(--main) / 0.1) 0px, transparent 50%);
         }
         @keyframes typewriter {
             from { width: 0; }
@@ -26,7 +26,7 @@
             display: inline-block;
             overflow: hidden;
             white-space: nowrap;
-            border-right: 2px solid #ffb000;
+            border-right: 2px solid rgb(var(--main));
             animation: typewriter 3s steps(20, end) infinite;
         }
     `;

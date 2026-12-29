@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ifochka.m14n.ui.theme.DesignColors
+import com.ifochka.m14n.ui.theme.LocalDesignColors
 
 @Composable
 fun RankChangeIndicator(
@@ -49,13 +49,13 @@ fun RankChangeIndicator(
                 Icon(
                     imageVector = Icons.Default.ArrowUpward,
                     contentDescription = "Up",
-                    tint = DesignColors.RankUp,
+                    tint = LocalDesignColors.current.rankUp,
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
                     text = badge.change.toString(),
                     fontSize = 12.sp,
-                    color = DesignColors.RankUp,
+                    color = LocalDesignColors.current.rankUp,
                     fontWeight = FontWeight.Medium,
                 )
             }
@@ -68,13 +68,13 @@ fun RankChangeIndicator(
                 Icon(
                     imageVector = Icons.Default.ArrowDownward,
                     contentDescription = "Down",
-                    tint = DesignColors.RankDown,
+                    tint = LocalDesignColors.current.rankDown,
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
                     text = badge.change.toString(),
                     fontSize = 12.sp,
-                    color = DesignColors.RankDown,
+                    color = LocalDesignColors.current.rankDown,
                     fontWeight = FontWeight.Medium,
                 )
             }
