@@ -7,12 +7,15 @@ import { syntaxHighlighting, theme } from "./src/theme";
 const exampleRequest = `curl "https://api.m14n.com/v1/search?query=Queen" \\
   -H "Authorization: Bearer $ACCESS_TOKEN"`;
 
+const description =
+  "Get the best songs of any genre and period, see what is rising right now, and find out which artists worked together.";
+
 const start = (
   <LandingPage
     variant="split"
     eyebrow="M14N API"
     title="Music data, already analyzed"
-    description="Get the best songs of any genre and period, see what is rising right now, and find out which artists worked together."
+    description={description}
     actions={[
       { label: "Get an access token", href: "/access-token" },
       { label: "See the API", href: "/api", variant: "outline" },
@@ -40,7 +43,12 @@ const config: ZudokuConfig = {
       ],
     },
   },
-  metadata: { title: "%s | M14N for developers", defaultTitle: "M14N for developers", favicon: "/logo/logo-small.svg" },
+  metadata: {
+    title: "%s | M14N for developers",
+    defaultTitle: "M14N for developers",
+    description: `Music data, already analyzed. ${description}`,
+    favicon: "/logo/logo-small.svg",
+  },
   theme,
   syntaxHighlighting,
   navigation: [
