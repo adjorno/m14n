@@ -25,7 +25,7 @@
     screen.setAttribute('aria-label', 'M14N is loading');
     screen.innerHTML = `
         <div class="loading-logo"><div></div></div>
-        <p class="loading-sentence">Music charts since 1958</p>
+        <p class="loading-sentence">Good music your feed forgot</p>
         <div class="loading-decades" aria-hidden="true"></div>
         <div class="loading-year" aria-hidden="true">${FIRST_YEAR}</div>
     `;

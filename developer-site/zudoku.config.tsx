@@ -11,8 +11,8 @@ const start = (
   <LandingPage
     variant="split"
     eyebrow="M14N API"
-    title="Chart history since 1958, and how the artists are connected"
-    description="Search 117,000 songs and 40,000 artists, follow a song through the charts, and find the best songs of any period."
+    title="Music data, already analyzed"
+    description="Get the best songs of any genre and period, see what is rising right now, and find out which artists worked together."
     actions={[
       { label: "Get an access token", href: "/access-token" },
       { label: "See the API", href: "/api", variant: "outline" },

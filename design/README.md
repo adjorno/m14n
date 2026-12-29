@@ -11,10 +11,11 @@ New products and videos take their values from here. The exact colors, fonts and
 | Name | M14N | M14N |
 | Slogan | Music Malfunction | Music Malfunction |
 | Slogan for music fans | Good music your feed forgot | Not decided yet |
-| One sentence | Music charts since 1958 | Музыкальные чарты с 1958 года |
+| One sentence | Hidden gems from any year | Забытые и незамеченные песни любых лет |
 | Headline for landing pages | Hidden gems your feed won't show you. | Not decided yet |
 
-- The sentence explains what we do, the slogan does not. Where only one fits, use the sentence.
+- The sentence explains what we do, the slogans do not. Where only one fits, use the sentence. The loading screen of the app shows the slogan for music fans.
+- Never introduce M14N as a chart list or as the history of charts. The charts are only the raw material. We offer analysis and hidden gems.
 - Never name the source of the chart data in public texts. "Hot 100" is fine.
 
 ## Logo
