@@ -53,7 +53,42 @@ The scripts in `scripts/` can be run again at any time. Without `-v apply=yes`, 
 No script in the repository is waiting to be run. What still has to be done:
 - The trends of the corrected weeks were not generated again, and the JSON files still contain the wrong values (#304). (C)
 - The columns `first_chart_date`, `total_weeks_on_chart` and `peak_global_rank` of the songs are empty (#274). (C)
-- `chart_track_position` is an incomplete copy of `chart_track`, because new charts are not added to it. Use `chart_track`. (C)
+
+### Tables
+
+**Charts**
+
+| Table | Why it exists |
+|---|---|
+| `chart` | A chart such as the Hot 100, with its number of places and its weight in the overall rankings |
+| `week` | A date that all charts of that week share, so that they can be compared |
+| `chart_list` | One chart in one week |
+| `chart_track` | A song's place on a `chart_list`. **All rankings and scores are calculated from this table** |
+| `journal` | The publisher of a chart, in case a second one is added |
+
+**Songs and artists**
+
+| Table | Why it exists |
+|---|---|
+| `artist` | A performer: a person, a band or a duet |
+| `track` | A song with its one performer. The same title by another performer is another song |
+| `artist_relation` | Connects a duet with its artists. Without it, nobody could tell that "Drake & Future" has something to do with Drake. Each pair is stored once, without songs |
+| `duplicate_track`, `duplicate_artist` | Other spellings of a song or artist, so that new charts do not create a duplicate again |
+
+**Calculated, can be created again**
+
+| Table | Why it exists |
+|---|---|
+| `global_rank_track`, `global_rank_artist` | The overall rankings, calculated in advance because it is slow. Refreshed after new charts |
+| `trend_track`, `trend_type` | The lists of a week, such as Gainers and Debuts |
+| `chart_track_position` | An old, incomplete copy of `chart_track`. Do not use it |
+
+**Others**
+
+| Table | Why it exists |
+|---|---|
+| `day_track` | The song of the day for each date |
+| `users.profiles`, `users.developers`, `users.access_tokens` | Accounts, accepted terms and access tokens. Kept apart from the music data, because they are personal data |
 
 ### Adding a chart (C)
 1. Check the files in `adjorno/billibdata`: missing weeks, number of places, broken names, positions of the last week.
