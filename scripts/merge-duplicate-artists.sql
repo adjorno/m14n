@@ -85,6 +85,7 @@ ON CONFLICT (duplicate_name) DO UPDATE SET artist_id = excluded.artist_id;
 DELETE FROM artist USING merge WHERE artist._id = removed_id;
 
 \if :apply
+    SELECT refresh_global_rankings();
     COMMIT;
     \echo Saved.
 \else
