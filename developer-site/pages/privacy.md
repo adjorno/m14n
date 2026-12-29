@@ -2,11 +2,17 @@
 title: Privacy notice
 ---
 
-Version 2026-12-26
+Version 2026-12-29
 
-This notice applies to this website and to the M14N API for developers. If you have a question about your data, write to [contact@m14n.com](mailto:contact@m14n.com).
+This notice applies to m14n.com, to this website for developers (dev.m14n.com) and to the M14N API. If you have a question about your data, write to [contact@m14n.com](mailto:contact@m14n.com).
 
-## What we store
+## When you only visit our websites
+
+We count visits to m14n.com and dev.m14n.com with Cloudflare Web Analytics: which page was opened, which website the visit came from, the country, the browser, the kind of device, and how fast the page loaded. We only see totals. This uses no cookies and does not recognize you when you come back.
+
+On m14n.com you do not need an account.
+
+## What we store when you use the API
 
 | Data | Why |
 | --- | --- |
@@ -19,12 +25,13 @@ The servers also process your IP address, because no website works without it. I
 
 ## In your browser
 
-Your browser stores that you are signed in. It also keeps a new access token until you close the tab, delete the token or sign out, so that you can try requests. We use no advertising and no advertising cookies.
+On dev.m14n.com, your browser stores that you are signed in. It also keeps a new access token until you close the tab, delete the token or sign out, so that you can try requests. We use no advertising and no advertising cookies.
 
 ## Who processes the data for us
 
 - **Google Firebase:** sign-in
-- **Cloudflare:** this website
+- **Cloudflare:** our websites, the numbers about visits, and forwarding of emails to our contact address
+- **Google Gmail:** the mailbox for these emails
 - **Railway:** the API and its database
 - **Grafana Labs:** usage numbers without names
 
