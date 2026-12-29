@@ -1,0 +1,18 @@
+---
+import instagram from "simple-icons/icons/instagram.svg?raw";
+import telegram from "simple-icons/icons/telegram.svg?raw";
+import tiktok from "simple-icons/icons/tiktok.svg?raw";
+import x from "simple-icons/icons/x.svg?raw";
+import youtube from "simple-icons/icons/youtube.svg?raw";
+
+const channels = [
+  { name: "Telegram", icon: telegram, href: "https://t.me/m14n_music" },
+  { name: "Instagram", icon: instagram, href: "https://www.instagram.com/m14n_music/" },
+  { name: "YouTube", icon: youtube, href: "https://www.youtube.com/@m14n_music" },
+  { name: "TikTok", icon: tiktok, href: "https://www.tiktok.com/@m14n_music" },
+  { name: "X", icon: x, href: "https://x.com/m14n_music" },
+];
+---
+<div class="channels">
+  {channels.map(({ name, icon, href }) => <a href={href} aria-label={`M14N on ${name}`} title={name} set:html={icon.replace(/ role="img"|<title>.*?<\/title>/g, "")} />)}
+</div>

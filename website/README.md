@@ -9,4 +9,4 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the finished page into `dist/`. It is not deployed yet.
+`npm run build` writes the finished page into `dist/`. A merge that touches this folder or `design/` publishes it to Cloudflare Pages, project `m14n-website`.
