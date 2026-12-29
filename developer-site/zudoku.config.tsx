@@ -34,7 +34,7 @@ const config: ZudokuConfig = {
           links: [
             { label: "Terms and conditions", href: "/terms" },
             { label: "Privacy notice", href: "/privacy" },
-            { label: "Contact", href: "mailto:adjorno@gmail.com" },
+            { label: "Contact", href: "mailto:contact@m14n.com" },
           ],
         },
       ],

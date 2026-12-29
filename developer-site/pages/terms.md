@@ -4,7 +4,7 @@ title: Terms and conditions
 
 Version 2026-12-26
 
-These terms apply when you use the M14N API and this website. M14N is a small independent project. You can reach us at [adjorno@gmail.com](mailto:adjorno@gmail.com).
+These terms apply when you use the M14N API and this website. M14N is a small independent project. You can reach us at [contact@m14n.com](mailto:contact@m14n.com).
 
 ## 1. Trying out the API
 
