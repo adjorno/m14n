@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body { max-width: 1048px; margin: auto; padding: 0 24px; background: var(--background); color: var(--text); font: 18px/1.6 "IBM Plex Sans Variable", sans-serif; }
+h1, h2, .number, .weeks { font-family: "IBM Plex Mono", monospace; font-weight: 700; letter-spacing: -0.02em; }
+h1 { max-width: 11ch; margin: 88px 0 24px; font-size: clamp(38px, 7.4vw, 76px); line-height: 1.06; }
+h2 { margin: 0 0 16px; font-size: 28px; line-height: 1.2; }
+p { max-width: 48ch; margin: 0 0 16px; }
+b { font-weight: 600; }
+small { display: block; }
+small, .artist, .number, li p, footer { color: var(--textDim); font-size: 16px; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+header { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; }
+nav { display: flex; gap: 20px; font-size: 16px; }
+nav a:not(:hover) { text-decoration: none; }
+.logo { position: relative; width: 132px; aspect-ratio: 296 / 68; }
+.logo div { position: absolute; inset: 0; background: var(--main); mask: var(--logo) center / contain no-repeat; }
+
+.lead { max-width: 56ch; margin-bottom: 32px; color: var(--textDim); font-size: 20px; }
+.button, .channels a { display: inline-block; padding: 12px 20px; border: 1px solid var(--main); border-radius: var(--small); font-weight: 600; text-decoration: none; }
+.button { background: var(--main); color: var(--onMain); }
+.channels { display: flex; flex-wrap: wrap; gap: 12px; }
+.channels a { background: var(--surface); }
+.channels a:not(:hover) { border-color: var(--line); }
+
+main > section, .columns { margin-top: 88px; }
+.gem { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding: 32px; border: 1px solid var(--line); border-radius: var(--card); background: var(--surface); }
+.gem p { margin: 8px 0 0; }
+.gem b { font-size: 24px; }
+.weeks { font-size: 88px; line-height: 1; }
+
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 56px; }
+.about { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+ol { margin: 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-top: 1px solid var(--line); }
+li p { margin: 0; }
+li .number { line-height: 29px; }
+li div > a { font-weight: 600; text-decoration: underline 2px var(--main); }
+footer { padding: 24px 0 40px; border-top: 1px solid var(--line); }
+footer a { margin-left: 20px; }
+
+@media (max-width: 700px) {
+  h1 { margin-top: 56px; }
+  main > section, .columns { margin-top: 64px; }
+}

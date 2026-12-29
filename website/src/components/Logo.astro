@@ -1,0 +1,29 @@
+---
+import logo from "../../../design/logo/long-black.svg?url";
+---
+<div class="logo" role="img" aria-label="M14N" style={`--logo:url("${logo}")`}><div></div></div>
+<script>
+  // The same glitch as in the videos. Each picture moves some rows: from, to (percent of the height), pixels
+  const PICTURES = [
+    [[10, 24, 9], [55, 68, -12]],
+    [[0, 12, -8], [35, 52, 10], [80, 92, 7]],
+    [[22, 34, 14], [60, 76, -8]],
+    [[8, 20, -5], [48, 60, 15], [84, 100, -7]],
+    [[40, 56, -10], [70, 88, 8]],
+  ];
+  const logo = document.querySelector(".logo")!;
+
+  function glitch(step = 0) {
+    const rows = (PICTURES[step] ?? []).flatMap(([from, to, move]) =>
+      [["background", 0], ["red", move + 2], ["teal", move - 2], ["main", move]].map(([color, x]) => {
+        const row = document.createElement("div");
+        row.style.cssText = `background: var(--${color}, var(--yellow)); clip-path: inset(${from}% -5% ${100 - to}% -5%);
+          transform: translateX(${x}px); ${color === "background" ? "mask: none" : ""}`;
+        return row;
+      }));
+    logo.replaceChildren(logo.firstElementChild!, ...rows);
+    if (step < PICTURES.length) setTimeout(glitch, 70, step + 1);
+  }
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(glitch, 500);
+</script>

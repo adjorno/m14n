@@ -1,0 +1,10 @@
+---
+const { number, title, href, id } = Astro.props;
+---
+<li id={id}>
+  <span class="number">{number}</span>
+  <div>
+    {href ? <a href={href}>{title}</a> : <b>{title}</b>}
+    <p><slot /></p>
+  </div>
+</li>

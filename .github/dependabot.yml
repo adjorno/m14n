@@ -38,7 +38,9 @@ updates:
       prefix: CI
 
   - package-ecosystem: npm
-    directory: /developer-site
+    directories:
+      - /developer-site
+      - /website
     schedule:
       interval: weekly
     open-pull-requests-limit: 1
