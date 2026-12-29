@@ -176,12 +176,14 @@ fun DateRangeModeSwitcher(
                         OutlinedButton(
                             onClick = { showFromPicker = true },
                             modifier = Modifier.padding(vertical = 4.dp),
+                            shape = MaterialTheme.shapes.small,
                         ) { Text("From: ${range.from ?: "Any"}") }
                     }
                     item(key = "to") {
                         OutlinedButton(
                             onClick = { showToPicker = true },
                             modifier = Modifier.padding(vertical = 4.dp),
+                            shape = MaterialTheme.shapes.small,
                         ) { Text("To: ${range.to ?: "Any"}") }
                     }
                 }
@@ -261,6 +263,7 @@ private fun SinceCustomDialog(
                 OutlinedButton(
                     onClick = { showDatePicker = true },
                     modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.small,
                 ) { Text("From: $fromDate") }
                 Text(text = "Duration", style = MaterialTheme.typography.labelMedium)
                 Row(

@@ -3,7 +3,6 @@ package com.ifochka.m14n.ui.chart.components
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -17,8 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ifochka.m14n.ui.theme.RankDownRed
-import com.ifochka.m14n.ui.theme.RankUpGreen
+import com.ifochka.m14n.ui.theme.DesignColors
 
 @Composable
 fun RankChangeIndicator(
@@ -29,7 +27,7 @@ fun RankChangeIndicator(
         is PositionBadge.New -> {
             Surface(
                 color = MaterialTheme.colorScheme.primary,
-                shape = CircleShape,
+                shape = MaterialTheme.shapes.small,
                 modifier = modifier,
             ) {
                 Text(
@@ -51,13 +49,13 @@ fun RankChangeIndicator(
                 Icon(
                     imageVector = Icons.Default.ArrowUpward,
                     contentDescription = "Up",
-                    tint = RankUpGreen,
+                    tint = DesignColors.RankUp,
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
                     text = badge.change.toString(),
                     fontSize = 12.sp,
-                    color = RankUpGreen,
+                    color = DesignColors.RankUp,
                     fontWeight = FontWeight.Medium,
                 )
             }
@@ -70,13 +68,13 @@ fun RankChangeIndicator(
                 Icon(
                     imageVector = Icons.Default.ArrowDownward,
                     contentDescription = "Down",
-                    tint = RankDownRed,
+                    tint = DesignColors.RankDown,
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
                     text = badge.change.toString(),
                     fontSize = 12.sp,
-                    color = RankDownRed,
+                    color = DesignColors.RankDown,
                     fontWeight = FontWeight.Medium,
                 )
             }

@@ -176,7 +176,7 @@ fun ChartScreen(
                             textAlign = TextAlign.Center,
                             modifier = Modifier.padding(16.dp),
                         )
-                        Button(onClick = { viewModel.retry() }) {
+                        Button(onClick = { viewModel.retry() }, shape = MaterialTheme.shapes.small) {
                             Text("Retry")
                         }
                     }

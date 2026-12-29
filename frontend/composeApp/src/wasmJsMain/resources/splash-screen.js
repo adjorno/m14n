@@ -10,13 +10,13 @@
             overflow: hidden;
         }
         .glitch-text {
-            text-shadow: 2px 0 #7c4dff, -2px 0 #ff4db8;
+            text-shadow: 2px 0 #23c7d9, -2px 0 #ff4b33;
         }
         .bg-gradient-mesh {
-            background-color: #140f23;
+            background-color: #15100a;
             background-image:
-                radial-gradient(at 0% 0%, rgba(124, 77, 255, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(124, 77, 255, 0.1) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgba(255, 176, 0, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 176, 0, 0.1) 0px, transparent 50%);
         }
         @keyframes typewriter {
             from { width: 0; }
@@ -26,7 +26,7 @@
             display: inline-block;
             overflow: hidden;
             white-space: nowrap;
-            border-right: 2px solid #7c4dff;
+            border-right: 2px solid #ffb000;
             animation: typewriter 3s steps(20, end) infinite;
         }
     `;
@@ -64,7 +64,7 @@
             <!-- Bottom branding -->
             <div class="absolute bottom-12 flex flex-col items-center gap-2">
                 <p class="text-primary/60 text-[10px] uppercase tracking-[0.3em] mb-1">Created by</p>
-                <p class="text-slate-100 text-lg font-medium tracking-wide typewriter-text">
+                <p class="text-text text-lg font-medium tracking-wide typewriter-text">
                     Mykhailo Dorokhin
                 </p>
                 <div class="flex items-center gap-3 mt-4">

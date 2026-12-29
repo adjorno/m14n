@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -102,7 +101,7 @@ fun WeekPicker(
             if (isLatest || isFirst) {
                 Surface(
                     color = if (isLatest) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
-                    shape = CircleShape,
+                    shape = MaterialTheme.shapes.small,
                     modifier = Modifier
                         .offset(x = (-8).dp, y = (-2).dp),
                 ) {

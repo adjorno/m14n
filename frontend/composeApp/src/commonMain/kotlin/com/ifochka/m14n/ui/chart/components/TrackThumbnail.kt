@@ -3,7 +3,6 @@ package com.ifochka.m14n.ui.chart.components
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.Icon
@@ -27,7 +26,7 @@ fun TrackThumbnail(
 
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         if (!artworkUrl.isNullOrBlank()) {
@@ -35,7 +34,7 @@ fun TrackThumbnail(
             AsyncImage(
                 model = artworkUrl,
                 contentDescription = "${track.artistName} - ${track.title}",
-                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp)),
+                modifier = Modifier.fillMaxSize().clip(MaterialTheme.shapes.medium),
                 contentScale = ContentScale.Crop,
             )
         } else {

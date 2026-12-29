@@ -8,6 +8,7 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -51,13 +52,21 @@ fun BestSongsFilterBar(
             SegmentedButton(
                 selected = selectedStyle == 0,
                 onClick = { selectedStyle = 0 },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = STYLE_COUNT),
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = 0,
+                    count = STYLE_COUNT,
+                    baseShape = MaterialTheme.shapes.small,
+                ),
                 label = { Text("A") },
             )
             SegmentedButton(
                 selected = selectedStyle == 1,
                 onClick = { selectedStyle = 1 },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = STYLE_COUNT),
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = 1,
+                    count = STYLE_COUNT,
+                    baseShape = MaterialTheme.shapes.small,
+                ),
                 label = { Text("B") },
             )
         }
