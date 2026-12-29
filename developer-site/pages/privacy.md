@@ -4,7 +4,7 @@ title: Privacy notice
 
 Version 2026-12-26
 
-This notice applies to this website and to the M14N API for developers. If you have a question about your data, write to [adjorno@gmail.com](mailto:adjorno@gmail.com).
+This notice applies to this website and to the M14N API for developers. If you have a question about your data, write to [contact@m14n.com](mailto:contact@m14n.com).
 
 ## What we store
 
