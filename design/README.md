@@ -10,6 +10,7 @@ New products and videos take their values from here. The exact colors, fonts and
 |---|---|---|
 | Name | M14N | M14N |
 | Slogan | Music Malfunction | Music Malfunction |
+| Slogan for music fans | Good music your feed forgot | Not decided yet |
 | One sentence | Music charts since 1958 | Музыкальные чарты с 1958 года |
 | Headline for landing pages | Hidden gems your feed won't show you. | Not decided yet |
 
