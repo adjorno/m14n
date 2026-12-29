@@ -1,0 +1,84 @@
+@font-face {
+    font-family: "Plex Mono";
+    font-weight: 700;
+    src: url("fonts/plex-mono-bold.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Plex Sans";
+    font-weight: 100 700;
+    src: url("fonts/plex-sans.woff2") format("woff2");
+}
+
+/* The colors of design/tokens.json */
+:root {
+    --background: #f4ead5;
+    --line: #d9cbae;
+    --text: #1d1a16;
+    --text-dim: #5e5546;
+    --main: #bf3318;
+    --glitch-left: #b87800;
+    --glitch-right: #0b727b;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #15100a;
+        --line: #3a2e1c;
+        --text: #fff3dc;
+        --text-dim: #cdbfa6;
+        --main: #ffb000;
+        --glitch-left: #ff4b33;
+        --glitch-right: #23c7d9;
+    }
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
+}
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    background: var(--background);
+    transition: opacity 0.25s;
+}
+#loading-screen.done { opacity: 0; }
+
+.loading-logo {
+    position: relative;
+    width: min(72vw, 360px);
+    aspect-ratio: 296 / 68;
+}
+.loading-logo div {
+    position: absolute;
+    inset: 0;
+    background: var(--main);
+    mask: url("long-black.svg") center / contain no-repeat;
+}
+.loading-sentence {
+    margin: 24px 0 56px;
+    color: var(--text-dim);
+    font: 400 16px "Plex Sans", sans-serif;
+}
+.loading-decades {
+    display: flex;
+    gap: 3px;
+    width: min(72vw, 360px);
+}
+.loading-decades div {
+    height: 8px;
+    border-radius: 2px;
+    background: linear-gradient(var(--decade) 0 0) no-repeat left / calc(var(--filled, 0) * 100%) 100% var(--line);
+}
+.loading-year {
+    margin-top: 16px;
+    color: var(--text);
+    font: 700 40px "Plex Mono", monospace;
+}

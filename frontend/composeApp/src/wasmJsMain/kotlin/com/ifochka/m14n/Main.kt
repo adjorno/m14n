@@ -1,5 +1,7 @@
 package com.ifochka.m14n
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
 import com.ifochka.auth.AuthRepository
@@ -11,6 +13,10 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
+import kotlin.js.ExperimentalWasmJsInterop
+
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun finishLoadingScreen(): Unit = js("window.finishLoadingScreen()")
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
@@ -37,6 +43,10 @@ fun main() {
 
         ComposeViewport {
             App()
+            LaunchedEffect(Unit) {
+                withFrameNanos { }
+                finishLoadingScreen()
+            }
         }
     }
 }

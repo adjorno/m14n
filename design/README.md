@@ -113,7 +113,7 @@ The videos and the developer site use this design. The app has its colors and co
 
 | Product | Name and texts | Logo | Colors and fonts |
 |---|---|---|---|
-| App | `index.html`, `splash-screen.js`, `strings.xml`, `Config.xcconfig` | `composeApp/icons/`, Android `mipmap-*` and `ic_launcher_*`, iOS icon (missing), icon of the browser tab (missing) | `ui/theme/DesignColors.kt`, `Theme.kt`, `index.html`, `splash-screen.js`, Android `colors.xml` |
+| App | `index.html`, `loading-screen.css`, `strings.xml`, `Config.xcconfig` | `composeApp/icons/`, Android `mipmap-*` and `ic_launcher_*`, iOS icon (missing), icon of the browser tab (missing) | `ui/theme/DesignColors.kt`, `Theme.kt`, `index.html`, `loading-screen.css`, Android `colors.xml` |
 | Developer site | `zudoku.config.tsx` | Copied from `design/logo` by every build | Read from `tokens.json` by `src/theme.ts` |
 | API description | `OpenApiConfig.kt` | – | – |
 | Videos | `rankings/src/Portrait.jsx`, `Landscape.jsx`, `Outro.jsx` | `rankings/src/Logo.jsx`, `Glitch.jsx` | `rankings/src/theme.js` |
