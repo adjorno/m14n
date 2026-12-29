@@ -1,0 +1,12 @@
+# Website
+
+The start page for `m14n.com`, made with [Astro](https://astro.build). It becomes plain HTML, so that search engines and AI assistants can read it.
+
+Colors, corners and the logo come from [`design/`](../design/README.md). Do not copy them into this folder.
+
+```shell
+npm ci
+npm run dev
+```
+
+`npm run build` writes the finished page into `dist/`. It is not deployed yet.

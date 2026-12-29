@@ -1,0 +1,31 @@
+---
+import "@fontsource/ibm-plex-mono/latin-700.css";
+import "@fontsource-variable/ibm-plex-sans/index.css";
+import "../styles/page.css";
+import icon from "../../../design/logo/logo-small.svg?url";
+import tokens from "../../../design/tokens.json";
+
+const { title, description } = Astro.props;
+const { light, dark } = tokens.color;
+
+const variables = (side: typeof light | typeof dark) =>
+  Object.entries(side).map(([name, color]) => `--${name}:${color.$value}`).join(";");
+
+const colors = `:root{${variables(light)};--small:${tokens.corner.small.$value};--card:${tokens.corner.card.$value}}
+@media(prefers-color-scheme:dark){:root{${variables(dark)}}}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={icon} />
+    <style is:inline set:html={colors}></style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
