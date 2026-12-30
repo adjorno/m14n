@@ -21,6 +21,13 @@ class CachedForgottenSongCatalog(
 
     override fun songsOf(genre: String): List<ForgottenSong> = songs.get(genre)
 
+    // The old songs stay until the new ones are here, so nobody waits for the database.
+    fun refresh() {
+        val names = source.genres()
+        genres.put(Unit, names)
+        names.forEach { songs.put(it, source.songsOf(it)) }
+    }
+
     private fun <K : Any, V : Any> cache(load: (K) -> V) =
         Caffeine.newBuilder().expireAfterWrite(LIFETIME).build<K, V>(load)
 }
