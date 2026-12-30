@@ -59,6 +59,33 @@ Each channel is shown separately and never as one sum, because a like is easier 
 - Which number was higher or lower than on every one of the last 7 days, by at least 10?
 - Did we do something that explains it, such as a new article, video or feature?
 
+## How We Answer the Questions
+
+| Question | Where the answer comes from | |
+|---|---|---|
+| 1. Is everything okay? | A daily message in a private Discord channel, and a check from outside every hour (#462). Not urgent | C |
+| 2. What did real people do? | **PostHog, the one place for product usage.** All channels send their events there | C |
+| 3. Was yesterday unusual? | PostHog, because it has the days before | P |
+
+Grafana stays the place for technical questions, such as errors and speed. (C)
+
+### Product usage in PostHog
+Every channel sends the same kind of event when someone really uses something: what happened, on which channel, where the person came from, and whether it was one of us. (C) How each channel does it: (P)
+
+| Channel | Event | Sent by |
+|---|---|---|
+| Blog | Click on a song or a channel (#425) | The website |
+| App | Song or list opened | The backend |
+| Developers | Real API request, once a day per developer | The backend |
+| Telegram bot | Question | The backend, without any information about the person |
+| AI assistants | Function used | The backend, without any information about the person |
+| Instagram, YouTube, TikTok | Totals of each week | By hand at first |
+
+- **Why PostHog:** it shows new and returning people, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
+- **Recognized people** get a scrambled ID, never a name or an email address. The privacy notice has to describe this before the first event is sent.
+- **We can leave:** the code that sends events knows PostHog in only one place, so that another tool can replace it.
+- **Start:** 2027-01-01, when the maintainer can create the new project.
+
 ## Only Real People
 We want to know how people use M14N, also when they use it through an AI assistant. (C) The result is never exact, but good enough to compare channels and weeks.
 
@@ -69,13 +96,12 @@ We want to know how people use M14N, also when they use it through an AI assista
 | Our own tests | They are marked as `internal` |
 
 ## Privacy
-- We store totals, never what a single person did.
+- For anonymous people, we only store what happened, never who did it.
 - We do not count texts, search words or dates that someone sends us.
 - We do not recognize people where our [privacy notice](../developer-site/pages/privacy.md) says that we do not. If we want to change that, the notice changes first.
 
 ## Later
 - Questions of every week, such as which channel brings the most for an hour or a euro.
 - What a feature or a campaign costs, and what it brings.
-- Where the numbers are stored. Grafana keeps them for 14 days, so totals that we want to compare later need another place.
 
 The discussion and the open decisions are in #335.
