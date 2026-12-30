@@ -98,7 +98,7 @@ We do not know the right length for our videos yet, so we measure it. We publish
 
 After 5 videos of each length we keep the better one.
 
-**Suggestions for the page, not decided yet:** plain HTML, because search engines and AI assistants can hardly read the web app. Articles under `m14n.com/rankings`, the web app later under `app.m14n.com`. Cloudflare blocks some AI crawlers on our sites today, so the maintainer has to decide whether they may read the articles.
+**Suggestions for the page, not decided yet:** plain HTML, because search engines and AI assistants can hardly read the web app. Articles under `m14n.com/blog`, the web app later under `app.m14n.com`. Cloudflare blocks some AI crawlers on our sites today, so the maintainer has to decide whether they may read the articles.
 
 ## What We Measure
 Before a step starts, we write down **the number, where it comes from, and what we compare it with**. If something cannot be measured yet, making it visible is part of the step. All limits are open, see #335.
@@ -220,7 +220,7 @@ These come first, because we want the channels to lead to the website.
 | | Task | Who | Issue |
 |---|---|---|---|
 | 1 | `m14n.com`: a fast page in plain HTML with the headline, one video and links to all channels. The web app moves to `app.m14n.com` when it is ready for users | Agent | #359 |
-| 2 | Articles under `m14n.com/rankings`, not under a separate address | Agent | #388, #383 |
+| 2 | Articles under `m14n.com/blog`, not under a separate address | Agent | #388, #383 |
 | 3 | Profiles: the same name, picture and text everywhere, with a link to `m14n.com` | Maintainer | #360 |
 | 4 | Search: sitemap, a title and a description for every page, Google Search Console | Both | None yet |
 | 5 | Decide whether AI crawlers may read our pages. Cloudflare blocks several of them today, for example GPTBot and ClaudeBot | Maintainer | None yet |

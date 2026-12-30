@@ -1,32 +1,26 @@
 ---
-import Channels from "../components/Channels.astro";
-import Logo from "../components/Logo.astro";
+import Header from "../components/Header.astro";
 import Track from "../components/Track.astro";
 import Page from "../layouts/Page.astro";
-
-const firstArticle = "/rankings/hidden-rock-gems-of-the-2000s/";
 ---
 <Page title="M14N – Good music your feed forgot" description="Great songs that never made it to the top, or that nobody plays any more. Articles you can listen to while you read.">
-  <header>
-    <Logo />
-    <nav><a href="#articles">Articles</a><a href="https://dev.m14n.com">Developers</a><Channels /></nav>
-  </header>
+  <Header />
   <main>
     <h1>Good music your feed forgot</h1>
     <p class="lead">Some great songs never made it to the top. Others were everywhere for a summer, and then nobody played them again. I dig them out and share the good ones here.</p>
-    <a class="button" href={firstArticle}>Read the first article</a>
+    <a class="button" href="/blog/">Read our blog</a>
     <div class="columns">
-      <section id="articles">
+      <section>
         <h2>Right now</h2>
         <ol>
-          <Track number="A1" title="Hidden rock gems of the 2000s that the big chart never saw" href={firstArticle}>Ten songs, one for each year. Listen to them while you read.</Track>
+          <Track number="A1" title="Blog" href="/blog/">Songs you missed and songs you forgot. Listen while you read.</Track>
           <Track number="A2" title="An API for developers" href="https://dev.m14n.com">Best songs by genre and period, trends, and who worked with whom. Free to try.</Track>
         </ol>
       </section>
       <section>
         <h2>Coming soon</h2>
         <ol>
-          <Track number="B1" title="Videos">Short ones, for the way home. Follow along on <a href="https://www.instagram.com/m14n_music/">Instagram</a> or <a href="https://www.youtube.com/@m14n_music">YouTube</a>, and you won't miss the first one.</Track>
+          <Track number="B1" title="Videos">Short ones, for the way home. On <a href="https://www.instagram.com/m14n_music/">Instagram</a> and <a href="https://www.youtube.com/@m14n_music">YouTube</a>.</Track>
           <Track number="B2" title="An app">Pick a genre and a few years, and get your list. An early version is already running.</Track>
         </ol>
       </section>
