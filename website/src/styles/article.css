@@ -1,0 +1,28 @@
+.article h1 { max-width: 20ch; font-size: clamp(34px, 5vw, 52px); }
+.article h2 { margin-top: 56px; }
+.article p, .article li { max-width: 62ch; }
+.article ul { margin: 0; padding: 0; list-style: none; }
+.article li { display: block; }
+
+.article table { width: 100%; margin: 40px 0; border-collapse: collapse; }
+.article th { color: var(--textDim); font-size: 15px; font-weight: 400; text-align: left; }
+.article th, .article td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.article td:first-child, .article .count { font-family: "IBM Plex Mono", monospace; font-weight: 700; }
+.article .listen { display: flex; gap: 4px; margin: 4px 0 0 -10px; }
+.article .listen a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--small); }
+.article .listen a:hover { background: var(--surface); }
+.article .listen svg { width: 24px; height: 24px; fill: currentColor; }
+.article .inline { margin-bottom: 32px; }
+.article tr:not(.why) td { padding-bottom: 4px; border-bottom: 0; }
+.article tr.why td { padding: 0 0 16px; font: inherit; }
+.article tr.why p { margin: 0; }
+
+@media (max-width: 700px) {
+  .article .chart { display: none; }
+  .article th, .article td { padding-right: 8px; }
+  .article th:last-child, .article td:last-child, .article th:nth-child(5), .article td:nth-child(5) { padding-right: 0; }
+  .article th { font-size: 13px; vertical-align: bottom; }
+  .article td { font-size: 16px; }
+  .article tr:not(.why) td:first-child { font-size: 14px; }
+  .article tr.why td { font-size: 16px; }
+}
