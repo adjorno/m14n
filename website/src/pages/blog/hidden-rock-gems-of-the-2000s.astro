@@ -1,11 +1,16 @@
 ---
-import Channels from "../../components/Channels.astro";
+import Header from "../../components/Header.astro";
 import Listen from "../../components/Listen.astro";
-import Logo from "../../components/Logo.astro";
 import Play from "../../components/Play.astro";
 import Player from "../../components/Player.astro";
 import Page from "../../layouts/Page.astro";
 import "../../styles/article.css";
+
+export const article = {
+  title: "Hidden rock gems of the 2000s that the big chart never saw",
+  description: "Ten rock songs you might never have heard, one for each year from 2000 to 2009. None of them ever entered the Hot 100.",
+  date: "2026-12-30",
+};
 
 // The address of our post on X about this article. The button "Tell me on X" appears once it is filled in.
 const postOnX = "";
@@ -30,13 +35,10 @@ const savior = songs.find(({ title }) => title === "Savior")!;
 const notFalling = songs.find(({ title }) => title === "Not Falling")!;
 const name = ({ title, artist }: { title: string; artist: string }) => `${title} – ${artist}`;
 ---
-<Page title="Hidden rock gems of the 2000s that the big chart never saw" description="Ten rock songs you might never have heard, one for each year from 2000 to 2009. None of them ever entered the Hot 100.">
-  <header>
-    <a href="/" aria-label="M14N, start page"><Logo /></a>
-    <nav><Channels /></nav>
-  </header>
+<Page title={article.title} description={article.description}>
+  <Header />
   <main class="article">
-    <h1>Hidden rock gems of the 2000s that the big chart never saw</h1>
+    <h1>{article.title}</h1>
     <p>"Savior" by Rise Against stayed in the alternative chart for 65 weeks. It never entered the Hot 100, not even for one week.</p>
     <div class="inline"><Play video={savior.audio} song={name(savior)} wide /></div>
     <p>So here is my claim: if you followed only the Hot 100, you missed most of the rock hits of the 2000s. Between 2000 and 2009, 1,881 songs entered the alternative or the mainstream rock chart. Almost four out of five never got into the Hot 100, and none of the 1,881 stayed longer in either rock chart than "Savior".</p>

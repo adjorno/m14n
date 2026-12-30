@@ -1,0 +1,23 @@
+---
+import Header from "../../components/Header.astro";
+import Page from "../../layouts/Page.astro";
+
+type Article = { url: string; article: { title: string; description: string; date: string } };
+
+const articles = Object.values(import.meta.glob<Article>(["./*.astro", "!./index.astro"], { eager: true }))
+  .sort((a, b) => b.article.date.localeCompare(a.article.date));
+---
+<Page title="Blog – M14N" description="Songs you missed and songs you forgot. Listen while you read.">
+  <Header />
+  <main>
+    <h1>Blog</h1>
+    <p class="lead">Songs you missed and songs you forgot. Listen while you read.</p>
+    {articles.map(({ url, article }) => (
+      <article>
+        <h2><a href={`${url}/`}>{article.title}</a></h2>
+        <p>{article.description}</p>
+      </article>
+    ))}
+  </main>
+  <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
+</Page>
