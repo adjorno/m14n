@@ -1,0 +1,85 @@
+---
+import "../styles/player.css";
+---
+<aside id="player" aria-label="Player" hidden>
+  <div class="bar"><b></b><button type="button" aria-label="Close the player">✕</button></div>
+  <p hidden>This one doesn't play here. <a target="_blank" rel="noopener">Open it on YouTube</a></p>
+  <div class="screen"><div></div></div>
+</aside>
+<script>
+  const box = document.querySelector<HTMLElement>("#player")!;
+  const title = box.querySelector("b")!;
+  const problem = box.querySelector("p")!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-video]")];
+  let api: Promise<any> | undefined;
+  let player: any;
+  let ready = false;
+  let current = "";
+
+  // Nothing comes from YouTube before the first click.
+  const loadApi = () =>
+    (api ??= new Promise((resolve, reject) => {
+      const page = window as any;
+      page.onYouTubeIframeAPIReady = () => resolve(page.YT);
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.onerror = () => {
+        api = undefined;
+        reject();
+      };
+      document.head.append(script);
+    }));
+
+  const markPlaying = (playing: boolean) =>
+    buttons.forEach((button) => button.classList.toggle("playing", playing && button.dataset.video === current));
+
+  const showProblem = () => {
+    problem.querySelector("a")!.href = `https://www.youtube.com/watch?v=${current}`;
+    problem.hidden = false;
+    markPlaying(false);
+  };
+
+  async function play({ video = "", song = "" }: DOMStringMap) {
+    if (video === current && ready && problem.hidden) {
+      return player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+    }
+    current = video;
+    title.textContent = song;
+    problem.hidden = true;
+    box.hidden = false;
+    document.body.classList.add("with-player");
+    if (ready) return player.loadVideoById(video);
+    try {
+      const YT = await loadApi();
+      player ??= new YT.Player(box.querySelector(".screen div"), {
+        host: "https://www.youtube-nocookie.com",
+        videoId: video,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => {
+            ready = true;
+            if (current && current !== video) player.loadVideoById(current);
+            if (!current) player.stopVideo();
+          },
+          onStateChange: ({ data }: { data: number }) => markPlaying(data === 1 || data === 3),
+          onError: showProblem,
+        },
+      });
+    } catch {
+      showProblem();
+    }
+  }
+
+  function close() {
+    const last = buttons.find((button) => button.dataset.video === current);
+    if (ready) player.stopVideo();
+    markPlaying(false);
+    current = "";
+    box.hidden = true;
+    document.body.classList.remove("with-player");
+    last?.focus({ preventScroll: true });
+  }
+
+  buttons.forEach((button) => button.addEventListener("click", () => play(button.dataset)));
+  box.querySelector("button")!.addEventListener("click", close);
+</script>
