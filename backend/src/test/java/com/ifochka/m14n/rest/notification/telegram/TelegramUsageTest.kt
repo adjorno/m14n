@@ -1,12 +1,18 @@
 package com.ifochka.m14n.rest.notification.telegram
 
+import com.ifochka.m14n.rest.usage.ProductUsage
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.mock
 
 class TelegramUsageTest {
     private val registry = SimpleMeterRegistry()
-    private val usage = TelegramUsage(registry, knownSources = setOf("blog"))
+    private val usage = TelegramUsage(
+        registry = registry,
+        usage = mock(ProductUsage::class.java),
+        knownSources = setOf("blog"),
+    )
 
     @Test
     fun `starts are counted with the link they came from`() {
