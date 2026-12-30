@@ -9,5 +9,5 @@ interface ProductUsage {
 data class UsageEvent(
     val name: String,
     val channel: String,
-    val details: Map<String, String> = emptyMap(),
+    val details: Map<String, Any> = emptyMap(),
 )
