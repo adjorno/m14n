@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController
 class TelegramWebhookController(
     private val webhook: TelegramWebhook,
     private val bot: TelegramBot,
+    private val usage: TelegramUsage,
 ) {
     private val logger = LoggerFactory.getLogger(TelegramWebhookController::class.java)
 
@@ -27,7 +28,10 @@ class TelegramWebhookController(
     }
 
     private fun reply(message: TelegramMessage) =
-        message.text?.let { TelegramReply(message.chat.id, bot.answer(it, message.from?.languageCode)) }
+        message.text?.let {
+            usage.countMessage(it)
+            TelegramReply(message.chat.id, bot.answer(it, message.from?.languageCode))
+        }
 
     // Telegram sends a message again and again until it is accepted, which would hold up all other messages.
     @ExceptionHandler(Exception::class)
