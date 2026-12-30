@@ -1,5 +1,7 @@
 package com.ifochka.m14n.rest.notification.telegram
 
+import com.ifochka.m14n.rest.usage.ProductUsage
+import com.ifochka.m14n.rest.usage.UsageEvent
 import io.micrometer.core.instrument.MeterRegistry
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
@@ -8,6 +10,7 @@ import org.springframework.stereotype.Component
 @Component
 class TelegramUsage(
     private val registry: MeterRegistry,
+    private val usage: ProductUsage,
     @param:Value("\${m14n.traffic-sources}") private val knownSources: Set<String>,
 ) {
     fun countMessage(text: String) {
@@ -17,6 +20,9 @@ class TelegramUsage(
             else -> "not-understood"
         }
         registry.counter("m14n.telegram.messages", "kind", kind, "source", sourceOf(text)).increment()
+        val name = if (kind == "start") "bot started" else "question asked"
+        val details = mapOf("kind" to kind, "source" to sourceOf(text))
+        usage.record(UsageEvent(name = name, channel = "telegram", details = details))
     }
 
     // A link such as t.me/M14N_Bot?start=blog arrives as "/start blog". Anyone can write anything there.
