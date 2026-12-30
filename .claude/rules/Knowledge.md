@@ -8,7 +8,8 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 
 | Part | Address | How it is deployed | |
 |---|---|---|---|
-| Backend and API | `api.m14n.com` | Railway, automatically after every merge into `main` | C |
+| Backend and API | `api.m14n.com` | Railway, automatically after every merge into `main`. The start command is in the settings of the service `m14n` at Railway, the build command is chosen by Railway | C |
+| Functions for AI assistants (MCP) | `api.m14n.com/mcp`, no login | Part of the backend. `MCP_ENABLED` in Railway switches it on and off | C |
 | Database | PostgreSQL on Railway, no public address | Scripts are run by hand, see below | C |
 | Web app (test) | `test.m14n.com`, Cloudflare Pages project `m14n-test` | `deploy-web-test.yml`: a merge that touches the web app, or by hand | C |
 | Developer site | `dev.m14n.com`, Cloudflare Pages project `m14n-developers-test` | `deploy-developer-site-test.yml`: a merge that touches `developer-site/`, every night, or by hand | C |
@@ -120,6 +121,7 @@ Only names, never values.
 - Firebase: `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT_JSON`, `FB_WEB_API_KEY`
 - Grafana: `OTLP_METRICS_ENABLED`, `OTLP_METRICS_URL`, `OTLP_METRICS_AUTHORIZATION`
 - Telegram: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL`, `TELEGRAM_CHANNEL_RU`
+- MCP: `MCP_ENABLED`, and optional and not set `MCP_REQUESTS_PER_MINUTE` (600 without it)
 - Others: `SPRING_PROFILES_ACTIVE`, `PLAY_INTEGRITY_ALLOWED_PACKAGES`, `RAILPACK_JDK_VERSION`, `RAILPACK_GRADLE_VERSION`
 - Optional and not set: `ACCESS_TOKEN_LIFETIME` (7 days without it)
 
