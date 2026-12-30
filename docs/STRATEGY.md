@@ -240,6 +240,17 @@ Each article answers one question with a short answer, a table, the rule behind 
 | 5 | The 90s in a nutshell, and the 2000s in a nutshell | Many will miss a song | Need their own count, see above |
 | 6 | The hits that stayed the longest | "Lose Control" leads with 112 weeks in the Hot 100, and only one song of the first 10 is from before 2000 | Ready, `rankings/src/data/songs.json` |
 
+### How We Choose the Songs
+**Compare several rules and several data sets before we choose a list.** (C, 2026-12-30) The first rule that comes to mind is only one way to look at the data.
+
+1. **Try different limits.** Example "forgotten": never in the Hot 100, never in its top 40, never in its top 20, never in its top 10. Someone who only knew the top of the chart may have missed all of these songs.
+2. **Try different data,** for example another genre chart, two charts together, or other years.
+3. **Compare the lists:** how many songs, which ones are new, and does the list surprise a person who reads it?
+4. **The maintainer chooses** the rule and the songs.
+5. **The article names the rule we used** and claims only what it proves. A song that never reached the top 10 may still have been in the Hot 100.
+
+Do not change a rule until a certain song appears. Write down all rules that were tried, so that nobody has to try them again.
+
 ### How We Write
 **Data with a personal voice.** (C, 2026-12-29) We write for people. What helps readers, such as a clear answer and a table, probably helps AI assistants too.
 
