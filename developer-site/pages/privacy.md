@@ -2,7 +2,7 @@
 title: Privacy notice
 ---
 
-Version 2026-12-29
+Version 2026-12-30
 
 This notice applies to m14n.com, to this website for developers (dev.m14n.com) and to the M14N API. If you have a question about your data, write to [contact@m14n.com](mailto:contact@m14n.com).
 
@@ -11,6 +11,10 @@ This notice applies to m14n.com, to this website for developers (dev.m14n.com) a
 We count visits to m14n.com and dev.m14n.com with Cloudflare Web Analytics: which page was opened, which website the visit came from, the country, the browser, the kind of device, and how fast the page loaded. We only see totals. This uses no cookies and does not recognize you when you come back.
 
 On m14n.com you do not need an account.
+
+## Songs in our articles
+
+When you press a play button on m14n.com, the song loads from YouTube, a service of Google. Google then receives your IP address and can store data in your browser. More in the [privacy policy of Google](https://policies.google.com/privacy).
 
 ## What we store when you use the API
 
