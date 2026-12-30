@@ -53,7 +53,7 @@ graph TD
 | `libraries` | Models shared by the backend and the app, and the import of chart files |
 | `products/social-videos` | Animated rankings for YouTube, TikTok and Instagram |
 | `design` | Logo, colors, fonts and texts |
-| `scripts` | Changes to the data |
+| `scripts` | Changes to the data, and `numbers.mjs` with our own numbers |
 
 A merge into `main` deploys the backend to Railway, and the web app and the developer site to Cloudflare Pages.
 

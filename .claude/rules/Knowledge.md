@@ -21,6 +21,12 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 - No mobile or desktop app has been published. (C)
 - The developer site reads the live API description when it is built. The nightly deployment picks up API changes. (C)
 
+### Our numbers (C, 2026-12-30)
+- `node scripts/numbers.mjs` shows users, developers, access tokens, backend requests and messages to the bot of the last 24 hours. `7d` or `30d` changes the period, `--json` the format. The plan for more numbers and a page in the browser is in #429.
+- It needs Node.js, `psql` and the Railway command line tool, signed in and with an SSH key registered at Railway. It was tested on the Mac, not yet on the Windows PC.
+- Our own accounts are counted separately. Their emails are in `.m14n/own-accounts.txt` in the home folder of each machine, never in this repository.
+- The session in the database is read-only, but the login has full rights. A login that can only read does not exist yet. Creating it restarts the database once.
+
 ### API and access tokens (C)
 - One API under `/v1/` for the app, the bot and developers. The description is at `api.m14n.com/v3/api-docs`.
 - Developers sign in with Google or GitHub (Firebase project `m14n-41a5a`), accept the terms and create one access token. It is valid for 7 days and has scopes. Only a hash is stored.
