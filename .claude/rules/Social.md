@@ -285,6 +285,20 @@ Present the **final draft** to the user with:
 - Adjust fact collection and writing style accordingly
 - Update voice guidelines based on approved posts
 
+## Check Every Public Text for Signs of AI Writing
+Decided by the maintainer on 2026-12-29. This applies to articles, posts, video texts and the texts of the channels, not only to X.
+
+**Reference:** [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) on Wikipedia. It changes often, so read the current version for every check. The lists in Step 3 are an older copy. Where they disagree, the current article is right.
+
+1. Before a text is published, a second agent compares it with the article.
+2. It lists the sentences that sound like AI and says why. It does not rewrite the personal sentences of the maintainer.
+3. For every sentence it asks: could this be about any other song or website? If yes, add a fact or delete the sentence.
+4. The maintainer reads the text last and decides.
+
+- The signs are hints, not proof. People write like this too, so a single normal word such as "because" or "while" is no reason to reject a text.
+- Removing the signs is not the goal. A text needs true facts and a real voice. Wikipedia warns that fixing only the signs can hide the real problem.
+- Some signs are only about Wikipedia, for example its citations and edit summaries. Skip them.
+
 ## Output Format
 
 ```markdown

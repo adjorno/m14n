@@ -10,6 +10,7 @@ M14N is an API for developers, an app, a Telegram bot, and videos made from the 
 | **Web app** | [test.m14n.com](https://test.m14n.com) | Test version |
 | **Telegram bot** | [@M14N_Bot](https://t.me/M14N_Bot) | Send a date and get the top 3 songs of that week |
 | **Telegram channels** | [English](https://t.me/m14n_music), [Russian](https://t.me/m14n_music_ru) | A song every day |
+| **Community** | [Discord](https://discord.gg/VXXsFqQPmK) | For engineers who love music: questions, ideas and feedback |
 | **Android and iOS** | | Not published yet |
 
 ## Use the API
@@ -53,7 +54,7 @@ graph TD
 | `libraries` | Models shared by the backend and the app, and the import of chart files |
 | `products/social-videos` | Animated rankings for YouTube, TikTok and Instagram |
 | `design` | Logo, colors, fonts and texts |
-| `scripts` | Changes to the data |
+| `scripts` | Changes to the data, and `numbers.mjs` with our own numbers |
 
 A merge into `main` deploys the backend to Railway, and the web app and the developer site to Cloudflare Pages.
 

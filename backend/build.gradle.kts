@@ -40,6 +40,9 @@ dependencies {
     implementation(libs.spring.boot.starter.data.jpa)
     implementation(libs.postgresql)
     implementation(libs.jsoup)
+    implementation(libs.caffeine)
+    implementation(libs.bucket4j)
+    implementation(libs.spring.ai.starter.mcp.server.webmvc)
 
     implementation(libs.firebase.admin)
     implementation(libs.kotlinx.serialization.json)

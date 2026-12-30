@@ -1,0 +1,4 @@
+---
+const { video, song, wide = false } = Astro.props;
+---
+<button class:list={["play", { wide }]} type="button" data-video={video} data-song={song} aria-label={`Play ${song}`}><span class="icon"></span>{wide && song}</button>

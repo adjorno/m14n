@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ifochka.m14n.data.model.ChartTrack
 import com.ifochka.m14n.ui.chart.components.ChartTrackList
+import com.ifochka.m14n.ui.chart.components.PositionBadge
 import com.ifochka.m14n.ui.chart.components.SkeletonChartTrackItem
 import com.ifochka.m14n.ui.search.components.SearchTextField
 import com.ifochka.m14n.ui.shared.ArtistChip
@@ -156,6 +157,7 @@ fun SearchScreen(
                                 }
                             },
                             onTrackShare = null,
+                            badgeFor = { PositionBadge.None },
                         )
                     }
                 }

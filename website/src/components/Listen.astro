@@ -1,0 +1,16 @@
+---
+import { siApplemusic, siSpotify, siYoutubemusic } from "simple-icons";
+
+const { song, links } = Astro.props;
+const services = [
+  { name: "YouTube Music", icon: siYoutubemusic, href: links.youtube && `https://music.youtube.com/watch?v=${links.youtube}` },
+  { name: "Spotify", icon: siSpotify, href: links.spotify && `https://open.spotify.com/track/${links.spotify}` },
+  // This address opens the shop of the reader's own country.
+  { name: "Apple Music", icon: siApplemusic, href: links.apple && `https://geo.music.apple.com/album/${links.apple}` },
+];
+---
+<div class="listen">
+  {services.filter(({ href }) => href).map(({ name, icon, href }) => (
+    <a href={href} target="_blank" rel="noopener" aria-label={`${song} on ${name}`} title={name} set:html={icon.svg.replace(/ role="img"|<title>.*?<\/title>/g, "")} />
+  ))}
+</div>

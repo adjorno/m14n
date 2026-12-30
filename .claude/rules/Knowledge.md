@@ -8,11 +8,13 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 
 | Part | Address | How it is deployed | |
 |---|---|---|---|
-| Backend and API | `api.m14n.com` | Railway, automatically after every merge into `main` | C |
+| Backend and API | `api.m14n.com` | Railway, automatically after every merge into `main`. The start command is in the settings of the service `m14n` at Railway, the build command is chosen by Railway | C |
+| Functions for AI assistants (MCP) | `api.m14n.com/mcp`, no login | Part of the backend. `MCP_ENABLED` in Railway switches it on and off | C |
 | Database | PostgreSQL on Railway, no public address | Scripts are run by hand, see below | C |
 | Web app (test) | `test.m14n.com`, Cloudflare Pages project `m14n-test` | `deploy-web-test.yml`: a merge that touches the web app, or by hand | C |
 | Developer site | `dev.m14n.com`, Cloudflare Pages project `m14n-developers-test` | `deploy-developer-site-test.yml`: a merge that touches `developer-site/`, every night, or by hand | C |
 | Telegram bot | [@M14N_Bot](https://t.me/M14N_Bot) | Part of the backend | C |
+| Discord server | [M14N](https://discord.gg/VXXsFqQPmK), for engineers who love music. The link never expires | By hand (2026-12-30) | C |
 | Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend | C |
 | Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. Nothing is published yet | By hand (2026-12-28) | C |
 | Request numbers | Grafana Cloud, dashboard `m14n-api` | Edited in Grafana, not in the repository yet (#281) | C |
@@ -20,6 +22,12 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 - There is no production environment. `m14n.com` does not resolve, although `Project.md` lists it. `api.m14n.com` is the only backend. (C)
 - No mobile or desktop app has been published. (C)
 - The developer site reads the live API description when it is built. The nightly deployment picks up API changes. (C)
+
+### Our numbers (C, 2026-12-30)
+- `node scripts/numbers.mjs` shows users, developers, access tokens, backend requests and messages to the bot of the last 24 hours. `7d` or `30d` changes the period, `--json` the format. The plan for more numbers and a page in the browser is in #429.
+- It needs Node.js, `psql` and the Railway command line tool, signed in and with an SSH key registered at Railway. It was tested on the Mac, not yet on the Windows PC.
+- Our own accounts are counted separately. Their emails are in `.m14n/own-accounts.txt` in the home folder of each machine, never in this repository.
+- The session in the database is read-only, but the login has full rights. A login that can only read does not exist yet. Creating it restarts the database once.
 
 ### API and access tokens (C)
 - One API under `/v1/` for the app, the bot and developers. The description is at `api.m14n.com/v3/api-docs`.
@@ -114,6 +122,7 @@ Only names, never values.
 - Firebase: `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT_JSON`, `FB_WEB_API_KEY`
 - Grafana: `OTLP_METRICS_ENABLED`, `OTLP_METRICS_URL`, `OTLP_METRICS_AUTHORIZATION`
 - Telegram: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL`, `TELEGRAM_CHANNEL_RU`
+- MCP: `MCP_ENABLED`, and optional and not set `MCP_REQUESTS_PER_MINUTE` (600 without it)
 - Others: `SPRING_PROFILES_ACTIVE`, `PLAY_INTEGRITY_ALLOWED_PACKAGES`, `RAILPACK_JDK_VERSION`, `RAILPACK_GRADLE_VERSION`
 - Optional and not set: `ACCESS_TOKEN_LIFETIME` (7 days without it)
 
@@ -139,6 +148,7 @@ Only names, never values.
 | Two versions of a model: database and `libraries/m14n-api` | No more copied models | 2026-12-26 |
 | Telegram first for music fans, then X, then perhaps WhatsApp | Telegram is free. X reaches Western Europe and North America | 2026-12-26 |
 | Bot and channels in English and Russian | A large part of the Telegram audience does not speak English | 2026-12-26 |
+| The Russian Telegram channel stands on its own. Texts for music fans in English do not mention it, and it does not link to the English channel | It is only there for the Russian-speaking people on Telegram. English readers have no use for it | 2026-12-30 |
 | The bot runs inside the backend | The cheapest way that goes live fastest | 2026-12-26 |
 | Public texts never name the source of the chart data. "Hot 100" is fine | The source may change | 2026-12-26 |
 | Regular jobs run on GitHub Actions, the backup on the Windows PC | The logs there are public, and backups contain personal data | 2026-12-25 |
@@ -192,7 +202,7 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 1. **Telegram**, all issues with the label `telegram`. The posts of the channels have a new look (PR #353). Next: #323, #324 and the rest of #328.
 2. **What the MVP has to reach:** #335.
 3. **Developer site:** show what people can build (#330).
-4. **Waiting for the maintainer:** create the Discord server (#179), finish the profiles of the channels (#360), get the developer access of X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
+4. **Waiting for the maintainer:** finish the profiles of the channels (#360), get the developer access of X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
 5. **Chart videos** (#224): the template is in `products/social-videos/rankings`. The maintainer renders and checks the videos. They are published only after `m14n.com` works.
 6. **Website and articles** on `m14n.com` (#359, #388, #383). The next steps are in `docs/STRATEGY.md`.
 7. **New design** (`design/`): use it on the developer site (#362) and in the app (#363, #364).
