@@ -13,6 +13,7 @@ class McpConfig {
         @Value("\${m14n.mcp.requests-per-minute}") requestsPerMinute: Long,
     ) = FilterRegistrationBean(RequestLimitFilter(requestsPerMinute)).apply {
         addUrlPatterns("/mcp")
-        order = Ordered.HIGHEST_PRECEDENCE
+        // After the filter that counts requests, so that refused requests are counted too.
+        order = Ordered.HIGHEST_PRECEDENCE + 2
     }
 }
