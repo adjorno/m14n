@@ -1,0 +1,91 @@
+---
+import Channels from "../../components/Channels.astro";
+import Listen from "../../components/Listen.astro";
+import Logo from "../../components/Logo.astro";
+import Play from "../../components/Play.astro";
+import Player from "../../components/Player.astro";
+import Page from "../../layouts/Page.astro";
+import "../../styles/article.css";
+
+// The address of our post on X about this article. The button "Tell me on X" appears once it is filled in.
+const postOnX = "";
+const reply = postOnX && `https://x.com/intent/tweet?in_reply_to=${postOnX.match(/status\/(\d+)/)![1]}`;
+// SHOW_DRAFTS=1 shows the button without an address, to judge its look. Never set it for a published build.
+const showReply = reply || process.env.SHOW_DRAFTS === "1";
+
+const rock = "Mainstream rock";
+const songs: { year: number; title: string; artist: string; weeks: number; best: number; chart: string; audio: string; spotify?: string; apple?: string; why: string }[] = [
+  { year: 2000, title: "Awake", artist: "Godsmack", weeks: 53, best: 1, chart: rock, audio: "xGbGjKIVy9Q", spotify: "6xXlurslWqFuyqTCBlErzX", apple: "1743321866?i=1743321884", why: "53 weeks in the rock chart, and it was in the top 20 in every one of them." },
+  { year: 2001, title: "Down With The Sickness", artist: "Disturbed", weeks: 46, best: 5, chart: rock, audio: "Ea6JCPUfito", spotify: "40rvBMQizxkIqnjPdEWY1v", apple: "1030601019?i=1030601027", why: "It spent 20 weeks in the top 10, but only one at its best place, number 5." },
+  { year: 2002, title: "Not Falling", artist: "Mudvayne", weeks: 31, best: 11, chart: rock, audio: "u9KR6liceOM", spotify: "15TzkwxGNvM3RGib0YkH4T", apple: "250762823?i=250762894", why: "It got to number 11 three times and never into the top 10. \"I Stand Alone\" by Godsmack stayed for 43 weeks, 12 more, but Godsmack already had 2000." },
+  { year: 2003, title: "45", artist: "Shinedown", weeks: 42, best: 3, chart: rock, audio: "CFqoY4ff4Lo", spotify: "3yAv8odZcXu8yzKxYgeagf", apple: "321038193?i=321038527", why: "A slow one. It needed 27 weeks to climb to number 3." },
+  { year: 2004, title: "Duality", artist: "Slipknot", weeks: 35, best: 5, chart: rock, audio: "B2lmOei7qfk", spotify: "6tPFpKyig7HLqQe12tkHy6", apple: "926184050?i=926184068", why: "Four weeks at number 5. Slipknot had 20 songs in these two charts over the years, and none of them entered the Hot 100." },
+  { year: 2005, title: "Get Stoned", artist: "Hinder", weeks: 39, best: 4, chart: rock, audio: "iCNGmShaI-0", spotify: "24Pi0KCtYWtnKxxzopkcPG", apple: "1440750438?i=1440750457", why: "It was still climbing after seven months. In 2006, Hinder reached number 3 of the Hot 100 with another song, \"Lips Of An Angel\"." },
+  { year: 2006, title: "The Pot", artist: "Tool", weeks: 37, best: 1, chart: rock, audio: "civuoU_NE38", spotify: "1lATXTBJDHwawvT1UfxWu3", apple: "1474250650?i=1474250856", why: "Four weeks at number 1. It was a tie with \"Land Of Confusion\" by Disturbed, also 37 weeks and also number 1, but Disturbed already had 2001." },
+  { year: 2007, title: "Life Is Beautiful", artist: "Sixx: A.M.", weeks: 52, best: 2, chart: rock, audio: "Ua_x8a3FRt0", spotify: "3AoSuIey90cH9PI8HUoHOQ", apple: "1694758739?i=1694758742", why: "Eight weeks at number 2." },
+  { year: 2008, title: "Feel Good Drag", artist: "Anberlin", weeks: 52, best: 1, chart: "Alternative", audio: "o7Sau4tLhLQ", spotify: "3EuiMoY8lTjAvIqNf8Uyr3", apple: "1440790204?i=1440791002", why: "It took 29 weeks to reach number 1, and it was there for one week." },
+  { year: 2009, title: "Savior", artist: "Rise Against", weeks: 65, best: 3, chart: "Alternative", audio: "vbMh38KGZMM", spotify: "3asFGFY3uLjMDmML1p0tYm", apple: "1440851524?i=1440852127", why: "58 of its 65 weeks were in the top 10, but it never got higher than number 3. It arrived in July 2009, and 39 of the weeks were in 2010." },
+];
+const savior = songs.find(({ title }) => title === "Savior")!;
+const notFalling = songs.find(({ title }) => title === "Not Falling")!;
+const name = ({ title, artist }: { title: string; artist: string }) => `${title} – ${artist}`;
+---
+<Page title="Hidden rock gems of the 2000s that the big chart never saw" description="Ten rock songs you might never have heard, one for each year from 2000 to 2009. None of them ever entered the Hot 100.">
+  <header>
+    <a href="/" aria-label="M14N, start page"><Logo /></a>
+    <nav><Channels /></nav>
+  </header>
+  <main class="article">
+    <h1>Hidden rock gems of the 2000s that the big chart never saw</h1>
+    <p>"Savior" by Rise Against stayed in the alternative chart for 65 weeks. It never entered the Hot 100, not even for one week.</p>
+    <div class="inline"><Play video={savior.audio} song={name(savior)} wide /></div>
+    <p>So here is my claim: if you followed only the Hot 100, you missed most of the rock hits of the 2000s. Between 2000 and 2009, 1,881 songs entered the alternative or the mainstream rock chart. Almost four out of five never got into the Hot 100, and none of the 1,881 stayed longer in either rock chart than "Savior".</p>
+
+    <p>Seeing "Not Falling" by Mudvayne on this list is insane for me. In high school, a close friend from my class showed me this band. Nobody around us was listening to music like that, and we felt unique, as if we had found something secret and good. And now a simple rule finds it by itself.</p>
+    <div class="inline"><Play video={notFalling.audio} song={name(notFalling)} wide /></div>
+
+    <h2>One song for each year</h2>
+    <p>For each year, this is the longest-running song that never entered the Hot 100, with one song per artist.</p>
+    <table>
+      <thead><tr><th>Year</th><th>Listen</th><th>Song</th><th>Weeks</th><th>Best place</th><th class="chart">Chart</th></tr></thead>
+      <tbody>
+        {songs.map((song) => (
+          <Fragment>
+            <tr>
+              <td>{song.year}</td>
+              <td><Play video={song.audio} song={name(song)} /></td>
+              <td>
+                <b>{song.title}</b>
+                <div class="artist">{song.artist}</div>
+              </td>
+              <td class="count">{song.weeks}</td>
+              <td class="count">{song.best}</td>
+              <td class="chart">{song.chart}</td>
+            </tr>
+            <tr class="why">
+              <td colspan="6">
+                <p>{song.why}</p>
+                <Listen song={name(song)} links={{ youtube: song.audio, spotify: song.spotify, apple: song.apple }} />
+              </td>
+            </tr>
+          </Fragment>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Your turn</h2>
+    <p>Which of these ten would you throw out, and which song should have that year?</p>
+    {showReply && <a class="button" href={reply || undefined} target="_blank" rel="noopener">Tell me on X</a>}
+
+    <h2>How I counted</h2>
+    <ul>
+      <li>A song belongs to the year in which it first entered one of the two rock charts. All its later weeks count too.</li>
+      <li>I took the song that stayed longest in one of the two charts. I did not add the weeks of both together.</li>
+      <li>Each artist appears once. I started with 2000 and skipped artists who already had a year.</li>
+      <li>"Never entered the Hot 100" means not a single week in any year, up to the day I wrote this. I also looked for other spellings and live versions.</li>
+      <li>Eight of the ten songs come from the mainstream rock chart. With only the alternative chart, seven of the ten songs would be different.</li>
+    </ul>
+  </main>
+  <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
+  <Player />
+</Page>
