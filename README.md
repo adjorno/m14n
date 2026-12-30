@@ -10,6 +10,7 @@ M14N is an API for developers, an app, a Telegram bot, and videos made from the 
 | **Web app** | [test.m14n.com](https://test.m14n.com) | Test version |
 | **Telegram bot** | [@M14N_Bot](https://t.me/M14N_Bot) | Send a date and get the top 3 songs of that week |
 | **Telegram channels** | [English](https://t.me/m14n_music), [Russian](https://t.me/m14n_music_ru) | A song every day |
+| **Community** | [Discord](https://discord.gg/VXXsFqQPmK) | For engineers who love music: questions, ideas and feedback |
 | **Android and iOS** | | Not published yet |
 
 ## Use the API

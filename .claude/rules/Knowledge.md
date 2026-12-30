@@ -14,6 +14,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 | Web app (test) | `test.m14n.com`, Cloudflare Pages project `m14n-test` | `deploy-web-test.yml`: a merge that touches the web app, or by hand | C |
 | Developer site | `dev.m14n.com`, Cloudflare Pages project `m14n-developers-test` | `deploy-developer-site-test.yml`: a merge that touches `developer-site/`, every night, or by hand | C |
 | Telegram bot | [@M14N_Bot](https://t.me/M14N_Bot) | Part of the backend | C |
+| Discord server | [M14N](https://discord.gg/VXXsFqQPmK), for engineers who love music. The link never expires | By hand (2026-12-30) | C |
 | Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend | C |
 | Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. Nothing is published yet | By hand (2026-12-28) | C |
 | Request numbers | Grafana Cloud, dashboard `m14n-api` | Edited in Grafana, not in the repository yet (#281) | C |
@@ -201,7 +202,7 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 1. **Telegram**, all issues with the label `telegram`. The posts of the channels have a new look (PR #353). Next: #323, #324 and the rest of #328.
 2. **What the MVP has to reach:** #335.
 3. **Developer site:** show what people can build (#330).
-4. **Waiting for the maintainer:** create the Discord server (#179), finish the profiles of the channels (#360), get the developer access of X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
+4. **Waiting for the maintainer:** finish the profiles of the channels (#360), get the developer access of X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
 5. **Chart videos** (#224): the template is in `products/social-videos/rankings`. The maintainer renders and checks the videos. They are published only after `m14n.com` works.
 6. **Website and articles** on `m14n.com` (#359, #388, #383). The next steps are in `docs/STRATEGY.md`.
 7. **New design** (`design/`): use it on the developer site (#362) and in the app (#363, #364).

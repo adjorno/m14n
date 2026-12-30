@@ -299,7 +299,7 @@ One topic a week. (P)
 
 - First guess for the time: Tuesday, Thursday or Sunday at 20:00 in Central Europe, which is early afternoon in New York. Studies disagree, so our own numbers decide.
 - Answer comments, above all those that disagree.
-- For developers, add how it was made, first on X and later on Discord (#179). Open Discord when two or three examples can be tried out.
+- For developers, add how it was made, first on X and later on Discord (#179). Discord is open since 2026-12-30.
 
 ## When to Continue or Stop
 Proposals for #335, about 6 weeks after the start. (P)
