@@ -17,10 +17,9 @@ We try many things at the same time and will have to focus on what works. We spe
 |---|---|---|
 | **Reached** | Someone saw or opened something: a video, an article, the app | C |
 | **Real use** | Someone did something with our music content, wherever it is, also on Instagram, YouTube or TikTok | C |
-| **Registered** | Someone with an account, in the app or on the developer site | C |
-| **Recognized** | Someone without an account whom we still know, such as an app user with an anonymous ID | C |
-| **Anonymous** | Everyone else. Possibly new, but we cannot know | C |
-| **New or returning** | We tell this apart only for registered and recognized people | C |
+| **Registered** | Someone who signed in, in the app or on the developer site | C |
+| **Anonymous** | Everyone else, also in the app. Possibly new, but we do not know | C |
+| **New or returning** | We tell this apart only for registered people | C |
 
 ## The Three Questions of Every Day
 
@@ -47,8 +46,8 @@ Each channel is shown separately and never as one sum, because a like is easier 
 
 | Channel | Real use | New and returning people |
 |---|---|---|
-| App | A song or list opened | Yes |
-| Developers | Real API requests | Yes |
+| App | A song or list opened | Registered only |
+| Developers | Real API requests | Yes, all are registered |
 | Blog | Clicks on a song or on one of our channels | No |
 | Telegram bot | Questions | No |
 | Telegram channels | Reactions, forwards, new followers | No |
@@ -76,13 +75,14 @@ Every channel sends the same kind of event when someone really uses something: w
 |---|---|---|
 | Blog | Click on a song or a channel (#425) | The website |
 | App | Song or list opened | The backend |
-| Developers | Real API request, once a day per developer | The backend |
+| Developers | How many used the API, as a total of each day | The backend |
+| Registered people | How many are new and how many returned, as a total of each day | The backend |
 | Telegram bot | Question | The backend, without any information about the person |
 | AI assistants | Function used | The backend, without any information about the person |
 | Instagram, YouTube, TikTok | Totals of each week | By hand at first |
 
-- **Why PostHog:** it shows new and returning people, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
-- **Recognized people** get a scrambled ID, never a name or an email address. The privacy notice has to describe this before the first event is sent.
+- **Why PostHog:** it compares all channels in one place, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
+- **Everything in PostHog is anonymous.** (C) It never gets an ID of a person, not even a scrambled one. New and returning people are counted in our own database, and PostHog only gets the totals.
 - **We can leave:** the code that sends events knows PostHog in only one place, so that another tool can replace it.
 - **Start:** 2027-01-01, when the maintainer can create the new project.
 
@@ -96,7 +96,7 @@ We want to know how people use M14N, also when they use it through an AI assista
 | Our own tests | They are marked as `internal` |
 
 ## Privacy
-- For anonymous people, we only store what happened, never who did it.
+- We never connect usage data with a single person. (C)
 - We do not count texts, search words or dates that someone sends us.
 - We do not recognize people where our [privacy notice](../developer-site/pages/privacy.md) says that we do not. If we want to change that, the notice changes first.
 
