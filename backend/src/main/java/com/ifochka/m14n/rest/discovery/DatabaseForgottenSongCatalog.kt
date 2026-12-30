@@ -10,11 +10,14 @@ class DatabaseForgottenSongCatalog(
 ) : ForgottenSongCatalog {
     private val sql = ClassPathResource("sql/forgotten-songs.sql").getContentAsString(Charsets.UTF_8)
 
-    override fun songsOf(genre: Genre): List<ForgottenSong> =
+    override fun genres(): List<String> =
+        jdbcClient.sql("SELECT name FROM genre ORDER BY name").query { row, _ -> row.getString("name") }.list()
+
+    override fun songsOf(genre: String): List<ForgottenSong> =
         jdbcClient
             .sql(sql)
             .withQueryTimeout(QUERY_TIMEOUT_SECONDS)
-            .param("charts", genre.charts)
+            .param("genre", genre)
             .query { row, _ ->
                 ForgottenSong(
                     title = row.getString("title"),

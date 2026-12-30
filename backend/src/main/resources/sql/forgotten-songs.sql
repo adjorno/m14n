@@ -1,25 +1,32 @@
 -- Known once: top 10 of the genre, or top 20 there and also in the Hot 100, but no top 10 hit in the Hot 100.
 -- Forgotten: the artist had at most 5 songs, duets included, and was gone about 6 years later.
-WITH per_chart AS (
-    SELECT chart_track.track_id, chart.name AS chart, MIN(chart_track._rank) AS best, COUNT(*) AS weeks, MIN(week.date) AS first_date
+WITH genre_chart AS (
+    SELECT chart_genre.chart_id, COALESCE(CAST(chart_genre.first_date AS TEXT), '') AS first_date
+    FROM chart_genre
+    JOIN genre ON genre._id = chart_genre.genre_id
+    WHERE genre.name = :genre
+), per_chart AS (
+    SELECT chart_track.track_id, chart.name AS chart, COALESCE(week.date >= genre_chart.first_date, FALSE) AS in_genre,
+        MIN(chart_track._rank) AS best, COUNT(*) AS weeks, MIN(week.date) AS first_date
     FROM chart_track
     JOIN chart_list ON chart_list._id = chart_track.chart_list_id
     JOIN chart ON chart._id = chart_list.chart_id
     JOIN week ON week.week_id = chart_list.week_id
+    LEFT JOIN genre_chart ON genre_chart.chart_id = chart_list.chart_id
     WHERE chart_track.track_id IN (
         SELECT genre_track.track_id
         FROM chart_track genre_track
         JOIN chart_list genre_list ON genre_list._id = genre_track.chart_list_id
-        JOIN chart genre_chart ON genre_chart._id = genre_list.chart_id
-        WHERE genre_chart.name IN (:charts) AND genre_track._rank <= 20
+        JOIN genre_chart ON genre_chart.chart_id = genre_list.chart_id
+        WHERE genre_track._rank <= 20
     )
-    GROUP BY chart_track.track_id, chart.name
+    GROUP BY chart_track.track_id, chart.name, in_genre
 ), song AS (
     SELECT track_id,
         MIN(first_date) AS first_date,
         MIN(best) FILTER (WHERE chart = 'Hot 100') AS hot_100,
-        (ARRAY_AGG(best ORDER BY weeks DESC, best) FILTER (WHERE chart IN (:charts) AND best <= 20 AND weeks >= 10))[1] AS best,
-        MAX(weeks) FILTER (WHERE chart IN (:charts) AND best <= 20 AND weeks >= 10) AS weeks
+        (ARRAY_AGG(best ORDER BY weeks DESC, best) FILTER (WHERE in_genre AND best <= 20 AND weeks >= 10))[1] AS best,
+        MAX(weeks) FILTER (WHERE in_genre AND best <= 20 AND weeks >= 10) AS weeks
     FROM per_chart
     GROUP BY track_id
 ), known AS (
