@@ -19,7 +19,7 @@ We try many things at the same time and will have to focus on what works. We spe
 | **Real use** | Someone did something with our music content, wherever it is, also on Instagram, YouTube or TikTok | C |
 | **Registered** | Someone who signed in, in the app or on the developer site | C |
 | **Anonymous** | Everyone else, also in the app. Possibly new, but we do not know | C |
-| **New or returning** | We tell this apart only for registered people | C |
+| **New or returning** | Whether the same ID of a registered person was there before. We never look at who it is | C |
 
 ## The Three Questions of Every Day
 
@@ -82,7 +82,7 @@ Every channel sends the same kind of event when someone really uses something: w
 | Instagram, YouTube, TikTok | Totals of each week | By hand at first |
 
 - **Why PostHog:** it compares all channels in one place, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
-- **Everything in PostHog is anonymous.** (C) It never gets an ID of a person, not even a scrambled one. New and returning people are counted in our own database, and PostHog only gets the totals.
+- **Everything in PostHog is anonymous.** (C) We compare the IDs in our own database, where they already are, and PostHog only gets the totals of new and returning people. (P)
 - **We can leave:** the code that sends events knows PostHog in only one place, so that another tool can replace it.
 - **Start:** 2027-01-01, when the maintainer can create the new project.
 
