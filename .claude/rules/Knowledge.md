@@ -50,13 +50,14 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 
 There is no Flyway. All scripts are run by hand with `psql`, only with the approval of the maintainer.
 
-All migrations up to `V9` were run on the live database. Update this line only when a new migration was run.
+All migrations up to `V11` were run on the live database. Update this line only when a new migration was run.
 
 The scripts in `scripts/` can be run again at any time. Without `-v apply=yes`, they show what is still missing.
 
 - A song has exactly one performer. A duet is its own artist with its own songs.
 - A relation in `artist_relation` is only between two artists, the duet and one of its artists. It never contains a song.
 - Artists without a song are fine. The rankings only use chart positions.
+- A song of several artists counts for each of them in the artist ranking. The points are split by the number of linked artists, at least by 2. The joint name keeps its full points.
 
 No script in the repository is waiting to be run. What still has to be done:
 - The trends of the corrected weeks were not generated again, and the JSON files still contain the wrong values (#304). (C)
