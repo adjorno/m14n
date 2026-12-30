@@ -101,6 +101,8 @@ After 5 videos of each length we keep the better one.
 **Suggestions for the page, not decided yet:** plain HTML, because search engines and AI assistants can hardly read the web app. Articles under `m14n.com/blog`, the web app later under `app.m14n.com`. Cloudflare blocks some AI crawlers on our sites today, so the maintainer has to decide whether they may read the articles.
 
 ## What We Measure
+What we want to know every day, and what our words mean, is in [`OBSERVABILITY.md`](OBSERVABILITY.md).
+
 Before a step starts, we write down **the number, where it comes from, and what we compare it with**. If something cannot be measured yet, making it visible is part of the step. All limits are open, see #335.
 
 | Step | Number | Where it comes from | Compared with |

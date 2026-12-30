@@ -1,0 +1,81 @@
+# Observability
+
+What we want to know about M14N, and why. Started on 2026-12-30. **C** means decided by the maintainer, **P** means proposed and not decided yet.
+
+This is a start. We answer a few questions well and add more step by step. (C)
+
+## Why We Measure
+We try many things at the same time and will have to focus on what works. We spend time and money on features, content and campaigns, so we need to see whether it was worth it. (C)
+
+- **Top down:** first the question, then the number that answers it, then the place where it is stored. We do not collect a number that answers no question. (C)
+- **Before a feature or a campaign starts,** we know how we will recognize that it was good. (C)
+- **Every channel is measured,** because we do not know where people will come from, and they can move from one channel to another. (C)
+
+## Words We Use
+
+| Word | Meaning | |
+|---|---|---|
+| **Reached** | Someone saw or opened something: a video, an article, the app | C |
+| **Real use** | Someone did something with our music content, wherever it is, also on Instagram, YouTube or TikTok | C |
+| **Registered** | Someone with an account, in the app or on the developer site | C |
+| **Recognized** | Someone without an account whom we still know, such as an app user with an anonymous ID | C |
+| **Anonymous** | Everyone else. Possibly new, but we cannot know | C |
+| **New or returning** | We tell this apart only for registered and recognized people | C |
+
+## The Three Questions of Every Day
+
+### 1. Is everything okay? (C)
+
+| | Question | Good answer |
+|---|---|---|
+| a | Do the website, the API, the bot and the functions for AI assistants answer right now? | Yes, all four |
+| b | How many requests of real users failed because of us yesterday? | 0 |
+| c | Was the song of the day posted in both Telegram channels? | Yes |
+| d | Did all charts of this week arrive? | Yes, or which ones are missing |
+| e | Is the data right? | Yes, or what is wrong |
+
+Unit tests check the code. **The data check (e) is something else:** it checks the live database, which changes even when the code does not. It only reads. It consists of several checks, but the daily answer shows one line. The first ones: (P)
+
+1. Every new chart has as many songs as usual, and no place is missing or used twice.
+2. The position of last week fits the chart of the week before.
+3. The weekly lists and the rankings were calculated again after the last new charts.
+4. No song or artist has an empty or broken name.
+5. No possible duplicate, or duet without links, waits for a decision.
+
+### 2. What did real people do yesterday? (C)
+Each channel is shown separately and never as one sum, because a like is easier than a question. What we count first: (P)
+
+| Channel | Real use | New and returning people |
+|---|---|---|
+| App | A song or list opened | Yes |
+| Developers | Real API requests | Yes |
+| Blog | Clicks on a song or on one of our channels | No |
+| Telegram bot | Questions | No |
+| Telegram channels | Reactions, forwards, new followers | No |
+| AI assistants | Functions used | No |
+| Instagram, YouTube, TikTok | Likes, comments, saves, shares, new followers | No |
+
+### 3. Was yesterday unusual? (P)
+- Which number was higher or lower than on every one of the last 7 days, by at least 10?
+- Did we do something that explains it, such as a new article, video or feature?
+
+## Only Real People
+We want to know how people use M14N, also when they use it through an AI assistant. (C) The result is never exact, but good enough to compare channels and weeks.
+
+| Who | How we leave them out (P) |
+|---|---|
+| Scanners and crawlers | They mostly open pages or are refused. We count real use, not every request |
+| AI assistants that only connect | We count used functions, not connections |
+| Our own tests | They are marked as `internal` |
+
+## Privacy
+- We store totals, never what a single person did.
+- We do not count texts, search words or dates that someone sends us.
+- We do not recognize people where our [privacy notice](../developer-site/pages/privacy.md) says that we do not. If we want to change that, the notice changes first.
+
+## Later
+- Questions of every week, such as which channel brings the most for an hour or a euro.
+- What a feature or a campaign costs, and what it brings.
+- Where the numbers are stored. Grafana keeps them for 14 days, so totals that we want to compare later need another place.
+
+The discussion and the open decisions are in #335.
