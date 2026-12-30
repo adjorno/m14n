@@ -2,7 +2,6 @@ package com.ifochka.m14n.rest.mcp
 
 import com.ifochka.m14n.rest.discovery.ForgottenSong
 import com.ifochka.m14n.rest.discovery.ForgottenSongPicker
-import com.ifochka.m14n.rest.discovery.Genre
 import org.springframework.ai.mcp.annotation.McpTool
 import org.springframework.ai.mcp.annotation.McpToolParam
 import org.springframework.stereotype.Component
@@ -24,7 +23,8 @@ class McpTools(
         ),
     )
     fun findForgottenSongs(
-        @McpToolParam(description = "Genre of the songs") genre: Genre,
+        @McpToolParam(description = "For example Rock or Dance. An unknown genre is answered with the full list")
+        genre: String,
         @McpToolParam(description = "First year in which the songs came out, for example 1998") fromYear: Int,
         @McpToolParam(description = "Last year in which the songs came out, for example 2003") toYear: Int,
         @McpToolParam(description = "How many songs, 1 to 30. 10 without it", required = false) size: Int?,
