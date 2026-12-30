@@ -49,6 +49,7 @@ class SecurityConfig(
                 "/auth/apple/callback",
                 "/integrity/verify",
                 "/telegram/webhook",
+                "/mcp",
             )
             .cors { it.configurationSource(corsSource()) }
             .csrf { it.disable() }
