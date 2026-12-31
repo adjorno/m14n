@@ -1,4 +1,4 @@
-import { tagsOf, type Article } from "./tags";
+import type { Article, Filter } from "./tags";
 
 const files = import.meta.glob<{ url: string; article: Article }>("./pages/blog/[a-z0-9]*.astro", { eager: true });
 
@@ -13,4 +13,8 @@ export const articles = Object.entries(files)
 
 export const genres = [...new Set(articles.map(({ genre }) => genre))].sort();
 export const decades = [...new Set(articles.map(({ decade }) => decade))].sort();
-export const articlesWith = (tag?: string) => articles.filter((article) => !tag || tagsOf(article).includes(tag));
+export const articlesWith = ({ genre, decade }: Filter) =>
+  articles.filter((article) => (!genre || article.genre === genre) && (!decade || article.decade === decade));
+export const filters: Filter[] = [undefined, ...genres]
+  .flatMap((genre) => [undefined, ...decades].map((decade) => ({ genre, decade })))
+  .filter((filter) => articlesWith(filter).length > 0);

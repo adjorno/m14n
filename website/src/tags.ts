@@ -8,5 +8,8 @@ export type Article = {
   postOnX?: string;
 };
 
-export const tagsOf = ({ genre, decade }: Article) => [genre, decade];
-export const tagUrl = (tag: string) => `/blog/${tag.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
+export type Filter = { genre?: string; decade?: string };
+
+const slug = (tag: string) => tag.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+export const filterPath = ({ genre, decade }: Filter) => [genre, decade].flatMap((tag) => (tag ? [slug(tag)] : [])).join("/");
+export const filterUrl = (filter: Filter) => (filterPath(filter) ? `/blog/${filterPath(filter)}/` : "/blog/");

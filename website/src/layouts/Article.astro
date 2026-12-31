@@ -1,8 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Player from "../components/Player.astro";
-import Tags from "../components/Tags.astro";
-import { tagsOf } from "../tags";
+import { filterUrl } from "../tags";
 import Page from "./Page.astro";
 import "../styles/article.css";
 
@@ -12,7 +11,10 @@ const { article } = Astro.props;
   <Header />
   <main class="article">
     <h1>{article.title}</h1>
-    <Tags tags={tagsOf(article)} />
+    <p class="tags">
+      <a href={filterUrl({ genre: article.genre })}>{article.genre}</a>
+      <a href={filterUrl({ decade: article.decade })}>{article.decade}</a>
+    </p>
     <slot />
   </main>
   <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
