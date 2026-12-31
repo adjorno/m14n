@@ -12,4 +12,4 @@ export type Song = {
   why: string;
 };
 
-export const songName = ({ title, artist }: Pick<Song, "title" | "artist">) => `${title} – ${artist}`;
+export const songName = ({ artist, title }: Pick<Song, "artist" | "title">) => `${artist} – ${title}`;
