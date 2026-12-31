@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { Glitch } from './Glitch';
 import { Logo } from './Logo';
-import { COLOR, heading } from './theme';
+import { COLOR, heading, titleSize } from './theme';
 import { MUSIC } from './timing';
 
 // The first picture is calm, because the apps use it as the preview
@@ -25,7 +25,15 @@ export const Intro = ({ second, title }) => {
                 color={COLOR.text}
                 draw={(color) => (
                     <div
-                        style={{ ...heading, width: 960, textAlign: 'center', fontSize: 134, lineHeight: 1.08, letterSpacing: -4, color }}
+                        style={{
+                            ...heading,
+                            width: 960,
+                            textAlign: 'center',
+                            fontSize: titleSize(title, { normal: 134, long: 100 }),
+                            lineHeight: 1.08,
+                            letterSpacing: -4,
+                            color,
+                        }}
                     >
                         {title}
                     </div>

@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCo
 import photos from './data/photos.json';
 import { Intro } from './Intro';
 import { Logo } from './Logo';
-import { COLOR, DECADE, fontFamily, heading, numbers, shorten } from './theme';
+import { COLOR, DECADE, fontFamily, heading, numbers, shorten, titleSize } from './theme';
 import { Outro } from './Outro';
 import { FPS, INTRO, OUTRO, partAt, rowsAt, TITLE, weekAt } from './timing';
 
@@ -123,7 +123,7 @@ export const Portrait = ({ data, title, places = 10 }) => {
                 <div
                     style={{
                         ...heading,
-                        fontSize: 72,
+                        fontSize: titleSize(title, { normal: 72, long: 62 }),
                         lineHeight: 1.08,
                         letterSpacing: -2,
                     }}

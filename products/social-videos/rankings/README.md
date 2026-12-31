@@ -10,7 +10,7 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 | `alternative-portrait`, `rap-portrait`, `electronic-portrait`, `rock-portrait`, `dance-portrait` | 1080 x 1920 | 1 to 3 min | The greatest hits of one genre |
 | `alternative-crossover-portrait`, `rap-crossover-portrait`, `dance-crossover-portrait` | 1080 x 1920 | 2 min | Number 1s of a genre that conquered the Hot 100 |
 | `eighties-portrait`, `nineties-portrait`, `noughties-portrait` | 1080 x 1920 | 2 to 3 min | The greatest hits of a decade |
-| `eras-portrait` | 1080 x 1920 | 2 min | The biggest artist of every era |
+| `eras-portrait` | 1080 x 1920 | 2 min | The greatest artists of every era |
 | `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
 
 ## Make a video
