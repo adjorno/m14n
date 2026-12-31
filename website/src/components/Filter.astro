@@ -1,0 +1,14 @@
+---
+import { articlesWith } from "../articles";
+import { filterUrl, type Filter } from "../tags";
+
+type Props = { name: "genre" | "decade"; options: string[]; filter: Filter };
+const { name, options, filter } = Astro.props;
+const choices = [undefined, ...options].map((value) => ({ value, target: { ...filter, [name]: value } }));
+---
+<div class="tags" role="group" aria-label={`Choose a ${name}`}>
+  <span class="name">{name}</span>
+  {choices.map(({ value, target }) => articlesWith(target).length
+    ? <a href={filterUrl(target)} aria-current={value === filter[name] ? "page" : undefined}>{value ?? "All"}</a>
+    : <span class="empty" title="No articles yet">{value}</span>)}
+</div>
