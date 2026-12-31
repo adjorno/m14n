@@ -34,8 +34,10 @@ class McpTools(
         @McpToolParam(description = "Last year in which the songs came out, for example 2003") toYear: Int,
         @McpToolParam(description = "How many songs, 1 to 30. 10 without it", required = false) size: Int?,
     ): List<ForgottenSong> =
-        calls.count("find_forgotten_songs") {
-            calls.countTopic(genre = genre, fromYear = fromYear, knownGenres = forgottenSongs.genres())
+        calls.count(
+            function = "find_forgotten_songs",
+            topic = calls.topicOf(genre = genre, fromYear = fromYear, knownGenres = forgottenSongs.genres()),
+        ) {
             forgottenSongs.pick(
                 genre = genre,
                 years = fromYear..toYear,

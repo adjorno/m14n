@@ -84,6 +84,18 @@ No script in the repository is waiting to be run. What still has to be done:
 | `artist_relation` | Connects a duet with its artists. Without it, nobody could tell that "Drake & Future" has something to do with Drake. Each pair is stored once, without songs |
 | `duplicate_track`, `duplicate_artist` | Other spellings of a song or artist, so that new charts do not create a duplicate again |
 
+**People behind the artists**
+
+| Table | Why it exists |
+|---|---|
+| `person` | A real person with first and last name and gender, as a source gives them. Without a real name, only the name they are known by |
+| `artist_person` | Connects a person with their artists, for example with a band and a solo career |
+| `artist_voice` | Whether the voice is female, male, both, or depends on the song (`varies`). No row means unknown. A duet has the voices of its artists |
+
+- Voice and gender are separate: a male DJ often has women singing on his songs.
+- Only the voice is public. Real names and gender stay out of the API and of public repositories.
+- The files for the import are private, next to the backups on the Windows PC. (C, 2026-12-31)
+
 **Calculated, can be created again**
 
 | Table | Why it exists |
