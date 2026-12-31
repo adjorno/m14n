@@ -287,7 +287,7 @@ An article usually has these parts. Their order is not a rule, each article can 
 
 **Example, the order of the first article (#388):** one song as the hook, the claim, the personal story, one sentence on how the songs were chosen, the songs, how we counted in detail, what is unfair about it, and the question. To test: whether the details of the counting belong after the songs or before them.
 
-- **Song names:** the artist comes first, "Darude – Sandstorm", as in our Telegram posts. Inside a sentence, "Sandstorm" by Darude is fine too. (C, 2026-12-31)
+- **Song names:** the artist comes first, "Darude – Sandstorm", as in our Telegram posts. Inside a sentence, "Sandstorm" by Darude is fine too. If several artists share a song, a sentence names only the first one: "Let Me Think About It" by Ida Corr. The table and the play button keep the full name. (C, 2026-12-31)
 - No full name, family or private stories, unless the maintainer decides otherwise. The years may show which generation the author belongs to, but the text does not state an age.
 - No introduction of the author at the beginning, a reader comes for the topic. Where we introduce the person instead: #440.
 - Check every text for signs of AI writing before it is published, see `.claude/rules/Social.md`.
