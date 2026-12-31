@@ -253,6 +253,17 @@ Each article answers one question with a short answer, a table, the rule behind 
 
 Do not change a rule until a certain song appears. Write down all rules that were tried, so that nobody has to try them again.
 
+**Rules we compared for the dance songs of the 2000s** (C, 2026-12-31). Club and dance radio chart together, for each year the song with the most weeks in one of them, one song per artist:
+
+| Limit | Songs left of 2,864 | Difference |
+|---|---|---|
+| Never in the Hot 100 | 2,348 | The list of the article |
+| Never in its top 40 | 2,507 | Three other songs: "Sandstorm" (2000), "Rapture" (2001), "How Did You Know?" (2004) |
+| Never in its top 20 | 2,576 | The same songs as with the top 40 |
+| Never in its top 10 | 2,653 | The same songs as with the top 40 |
+
+The maintainer chose the first one. The remix of "I Remember" from 2023 does not count for 2009.
+
 **Different angles are worth a test.** (C, 2026-12-30) The data and the claim can be provocative, while the text stays calm. We do not know yet which angle brings readers:
 
 | Angle | Example |
@@ -276,6 +287,7 @@ An article usually has these parts. Their order is not a rule, each article can 
 
 **Example, the order of the first article (#388):** one song as the hook, the claim, the personal story, one sentence on how the songs were chosen, the songs, how we counted in detail, what is unfair about it, and the question. To test: whether the details of the counting belong after the songs or before them.
 
+- **Song names:** the artist comes first, "Darude – Sandstorm", as in our Telegram posts. Inside a sentence, "Sandstorm" by Darude is fine too. (C, 2026-12-31)
 - No full name, family or private stories, unless the maintainer decides otherwise. The years may show which generation the author belongs to, but the text does not state an age.
 - No introduction of the author at the beginning, a reader comes for the topic. Where we introduce the person instead: #440.
 - Check every text for signs of AI writing before it is published, see `.claude/rules/Social.md`.

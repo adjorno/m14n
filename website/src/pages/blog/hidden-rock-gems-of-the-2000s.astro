@@ -1,25 +1,20 @@
 ---
-import Header from "../../components/Header.astro";
-import Listen from "../../components/Listen.astro";
 import Play from "../../components/Play.astro";
-import Player from "../../components/Player.astro";
-import Page from "../../layouts/Page.astro";
-import "../../styles/article.css";
+import Reply from "../../components/Reply.astro";
+import Songs from "../../components/Songs.astro";
+import ArticlePage from "../../layouts/Article.astro";
+import { songName, type Song } from "../../songs";
 
 export const article = {
   title: "Hidden rock gems of the 2000s that the big chart never saw",
   description: "Ten rock songs you might never have heard, one for each year from 2000 to 2009. None of them ever entered the Hot 100.",
   date: "2026-12-30",
+  genre: "Rock",
+  decade: "2000s",
 };
 
-// The address of our post on X about this article. The button "Tell me on X" appears once it is filled in.
-const postOnX = "";
-const reply = postOnX && `https://x.com/intent/tweet?in_reply_to=${postOnX.match(/status\/(\d+)/)![1]}`;
-// SHOW_DRAFTS=1 shows the button without an address, to judge its look. Never set it for a published build.
-const showReply = reply || process.env.SHOW_DRAFTS === "1";
-
 const rock = "Mainstream rock";
-const songs: { year: number; title: string; artist: string; weeks: number; best: number; chart: string; audio: string; spotify?: string; apple?: string; why: string }[] = [
+const songs: Song[] = [
   { year: 2000, title: "Awake", artist: "Godsmack", weeks: 53, best: 1, chart: rock, audio: "xGbGjKIVy9Q", spotify: "6xXlurslWqFuyqTCBlErzX", apple: "1743321866?i=1743321884", why: "53 weeks in the rock chart, and it was in the top 20 in every one of them." },
   { year: 2001, title: "Down With The Sickness", artist: "Disturbed", weeks: 46, best: 5, chart: rock, audio: "Ea6JCPUfito", spotify: "40rvBMQizxkIqnjPdEWY1v", apple: "1030601019?i=1030601027", why: "It spent 20 weeks in the top 10, but only one at its best place, number 5." },
   { year: 2002, title: "Not Falling", artist: "Mudvayne", weeks: 31, best: 11, chart: rock, audio: "u9KR6liceOM", spotify: "15TzkwxGNvM3RGib0YkH4T", apple: "250762823?i=250762894", why: "It got to number 11 three times and never into the top 10. \"I Stand Alone\" by Godsmack stayed for 43 weeks, 12 more, but Godsmack already had 2000." },
@@ -33,61 +28,29 @@ const songs: { year: number; title: string; artist: string; weeks: number; best:
 ];
 const savior = songs.find(({ title }) => title === "Savior")!;
 const notFalling = songs.find(({ title }) => title === "Not Falling")!;
-const name = ({ title, artist }: { title: string; artist: string }) => `${title} – ${artist}`;
 ---
-<Page title={article.title} description={article.description}>
-  <Header />
-  <main class="article">
-    <h1>{article.title}</h1>
-    <p>"Savior" by Rise Against stayed in the alternative chart for 65 weeks. It never entered the Hot 100, not even for one week.</p>
-    <div class="inline"><Play video={savior.audio} song={name(savior)} wide /></div>
-    <p>So here is my claim: if you followed only the Hot 100, you missed most of the rock hits of the 2000s. Between 2000 and 2009, 1,881 songs entered the alternative or the mainstream rock chart. Almost four out of five never got into the Hot 100, and none of the 1,881 stayed longer in either rock chart than "Savior".</p>
+<ArticlePage article={article}>
+  <p>"Savior" by Rise Against stayed in the alternative chart for 65 weeks. It never entered the Hot 100, not even for one week.</p>
+  <div class="inline"><Play video={savior.audio} song={songName(savior)} wide /></div>
+  <p>So here is my claim: if you followed only the Hot 100, you missed most of the rock hits of the 2000s. Between 2000 and 2009, 1,881 songs entered the alternative or the mainstream rock chart. Almost four out of five never got into the Hot 100, and none of the 1,881 stayed longer in either rock chart than "Savior".</p>
 
-    <p>Seeing "Not Falling" by Mudvayne on this list is insane for me. In high school, a close friend from my class showed me this band. Nobody around us was listening to music like that, and we felt unique, as if we had found something secret and good. And now a simple rule finds it by itself.</p>
-    <div class="inline"><Play video={notFalling.audio} song={name(notFalling)} wide /></div>
+  <p>Seeing "Not Falling" by Mudvayne on this list is insane for me. In high school, a close friend from my class showed me this band. Nobody around us was listening to music like that, and we felt unique, as if we had found something secret and good. And now a simple rule finds it by itself.</p>
+  <div class="inline"><Play video={notFalling.audio} song={songName(notFalling)} wide /></div>
 
-    <h2>One song for each year</h2>
-    <p>For each year, this is the longest-running song that never entered the Hot 100, with one song per artist.</p>
-    <table>
-      <thead><tr><th>Year</th><th>Listen</th><th>Song</th><th>Weeks</th><th>Best place</th><th class="chart">Chart</th></tr></thead>
-      <tbody>
-        {songs.map((song) => (
-          <Fragment>
-            <tr>
-              <td>{song.year}</td>
-              <td><Play video={song.audio} song={name(song)} /></td>
-              <td>
-                <b>{song.title}</b>
-                <div class="artist">{song.artist}</div>
-              </td>
-              <td class="count">{song.weeks}</td>
-              <td class="count">{song.best}</td>
-              <td class="chart">{song.chart}</td>
-            </tr>
-            <tr class="why">
-              <td colspan="6">
-                <p>{song.why}</p>
-                <Listen song={name(song)} links={{ youtube: song.audio, spotify: song.spotify, apple: song.apple }} />
-              </td>
-            </tr>
-          </Fragment>
-        ))}
-      </tbody>
-    </table>
+  <h2>One song for each year</h2>
+  <p>For each year, this is the longest-running song that never entered the Hot 100, with one song per artist.</p>
+  <Songs songs={songs} />
 
-    <h2>Your turn</h2>
-    <p>Which of these ten would you throw out, and which song should have that year?</p>
-    {showReply && <a class="button" href={reply || undefined} target="_blank" rel="noopener">Tell me on X</a>}
+  <h2>Your turn</h2>
+  <p>Which of these ten would you throw out, and which song should have that year?</p>
+  <Reply {...article} />
 
-    <h2>How I counted</h2>
-    <ul>
-      <li>A song belongs to the year in which it first entered one of the two rock charts. All its later weeks count too.</li>
-      <li>I took the song that stayed longest in one of the two charts. I did not add the weeks of both together.</li>
-      <li>Each artist appears once. I started with 2000 and skipped artists who already had a year.</li>
-      <li>"Never entered the Hot 100" means not a single week in any year, up to the day I wrote this. I also looked for other spellings and live versions.</li>
-      <li>Eight of the ten songs come from the mainstream rock chart. With only the alternative chart, seven of the ten songs would be different.</li>
-    </ul>
-  </main>
-  <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
-  <Player />
-</Page>
+  <h2>How I counted</h2>
+  <ul>
+    <li>A song belongs to the year in which it first entered one of the two rock charts. All its later weeks count too.</li>
+    <li>I took the song that stayed longest in one of the two charts. I did not add the weeks of both together.</li>
+    <li>Each artist appears once. I started with 2000 and skipped artists who already had a year.</li>
+    <li>"Never entered the Hot 100" means not a single week in any year, up to the day I wrote this. I also looked for other spellings and live versions.</li>
+    <li>Eight of the ten songs come from the mainstream rock chart. With only the alternative chart, seven of the ten songs would be different.</li>
+  </ul>
+</ArticlePage>
