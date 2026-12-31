@@ -5,6 +5,9 @@ const subsets = ['latin', 'latin-ext'];
 export const { fontFamily } = loadText('normal', { weights: ['400', '600'], subsets });
 export const heading = { fontFamily: loadTitle('normal', { weights: ['700'], subsets }).fontFamily, fontWeight: 700 };
 
+// Long titles are smaller, so they fit in two lines
+export const titleSize = (title, { normal, long }) => (title.length > 25 ? long : normal);
+
 export const COLOR = { background: '#15100A', text: '#FFF3DC', dim: '#CDBFA6', grid: '#3A2E1C', accent: '#FFB000' };
 
 export const DECADE = {
