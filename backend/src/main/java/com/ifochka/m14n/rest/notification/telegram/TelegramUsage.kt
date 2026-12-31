@@ -13,7 +13,10 @@ class TelegramUsage(
     private val usage: ProductUsage,
     @param:Value("\${m14n.traffic-sources}") private val knownSources: Set<String>,
 ) {
-    fun countMessage(text: String) {
+    fun countMessage(
+        text: String,
+        internal: Boolean = false,
+    ) {
         val kind = when {
             text.startsWith(START) -> "start"
             RequestedDate.from(text) != null -> "date"
@@ -22,7 +25,7 @@ class TelegramUsage(
         registry.counter("m14n.telegram.messages", "kind", kind, "source", sourceOf(text)).increment()
         val name = if (kind == "start") "bot started" else "question asked"
         val details = mapOf("kind" to kind, "source" to sourceOf(text))
-        usage.record(UsageEvent(name = name, channel = "telegram", details = details))
+        usage.record(UsageEvent(name = name, channel = "telegram", details = details, internal = internal))
     }
 
     // A link such as t.me/M14N_Bot?start=blog arrives as "/start blog". Anyone can write anything there.

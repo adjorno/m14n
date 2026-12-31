@@ -1,5 +1,6 @@
 package com.ifochka.m14n.rest.mcp
 
+import com.ifochka.m14n.rest.usage.InternalUse
 import com.ifochka.m14n.rest.usage.ProductUsage
 import com.ifochka.m14n.rest.usage.UsageEvent
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry
@@ -17,6 +18,7 @@ class McpCallCounterTest {
                 events += event
             }
         },
+        internalUse = InternalUse(emptySet()),
     )
 
     @Test

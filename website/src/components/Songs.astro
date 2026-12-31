@@ -1,0 +1,33 @@
+---
+import Listen from "./Listen.astro";
+import Play from "./Play.astro";
+import { songName, type Song } from "../songs";
+
+const { songs } = Astro.props as { songs: Song[] };
+---
+<table>
+  <thead><tr><th>Year</th><th>Listen</th><th>Song</th><th>Weeks</th><th>Best place</th><th class="chart">Chart</th></tr></thead>
+  <tbody>
+    {songs.map((song) => (
+      <Fragment>
+        <tr>
+          <td>{song.year}</td>
+          <td><Play video={song.audio} song={songName(song)} /></td>
+          <td>
+            <b>{song.title}</b>
+            <div class="artist">{song.artist}</div>
+          </td>
+          <td class="count">{song.weeks}</td>
+          <td class="count">{song.best}</td>
+          <td class="chart">{song.chart}</td>
+        </tr>
+        <tr class="why">
+          <td colspan="6">
+            <p>{song.why}</p>
+            <Listen song={songName(song)} links={{ youtube: song.audio, spotify: song.spotify, apple: song.apple }} />
+          </td>
+        </tr>
+      </Fragment>
+    ))}
+  </tbody>
+</table>

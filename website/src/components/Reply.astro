@@ -1,0 +1,6 @@
+---
+const { postOnX } = Astro.props;
+const reply = postOnX && `https://x.com/intent/tweet?in_reply_to=${postOnX.match(/status\/(\d+)/)![1]}`;
+// SHOW_DRAFTS=1 shows the button without an address, to judge its look. Never set it for a published build.
+---
+{(reply || process.env.SHOW_DRAFTS === "1") && <a class="button" href={reply} target="_blank" rel="noopener">Tell me on X</a>}

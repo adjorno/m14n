@@ -1,5 +1,6 @@
 package com.ifochka.m14n.rest.mcp
 
+import com.ifochka.m14n.rest.usage.InternalUse
 import com.ifochka.m14n.rest.usage.ProductUsage
 import com.ifochka.m14n.rest.usage.UsageEvent
 import io.micrometer.core.instrument.MeterRegistry
@@ -12,6 +13,7 @@ private const val YEARS_PER_DECADE = 10
 class McpCallCounter(
     private val registry: MeterRegistry,
     private val usage: ProductUsage,
+    private val internalUse: InternalUse,
 ) {
     fun <T> count(
         function: String,
@@ -25,7 +27,14 @@ class McpCallCounter(
         } finally {
             timer.stop(registry.timer("m14n.mcp.calls", "function", function, "result", result))
             val details = topic + mapOf("function" to function, "result" to result)
-            usage.record(UsageEvent(name = "function used", channel = "mcp", details = details))
+            usage.record(
+                UsageEvent(
+                    name = "function used",
+                    channel = "mcp",
+                    details = details,
+                    internal = internalUse.isCurrentRequest(),
+                ),
+            )
         }
     }
 

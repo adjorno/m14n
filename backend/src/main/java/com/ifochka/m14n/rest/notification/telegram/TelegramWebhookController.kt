@@ -1,6 +1,7 @@
 package com.ifochka.m14n.rest.notification.telegram
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.ifochka.m14n.rest.usage.InternalUse
 import org.slf4j.LoggerFactory
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -15,6 +16,7 @@ class TelegramWebhookController(
     private val webhook: TelegramWebhook,
     private val bot: TelegramBot,
     private val usage: TelegramUsage,
+    private val internalUse: InternalUse,
 ) {
     private val logger = LoggerFactory.getLogger(TelegramWebhookController::class.java)
 
@@ -29,7 +31,7 @@ class TelegramWebhookController(
 
     private fun reply(message: TelegramMessage) =
         message.text?.let {
-            usage.countMessage(it)
+            usage.countMessage(it, internal = internalUse.isBy(message.from?.username, message.from?.id?.toString()))
             TelegramReply(message.chat.id, bot.answer(it, message.from?.languageCode))
         }
 
@@ -57,6 +59,8 @@ data class TelegramChat(
 )
 
 data class TelegramUser(
+    val id: Long?,
+    val username: String?,
     @param:JsonProperty("language_code") val languageCode: String?,
 )
 
