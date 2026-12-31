@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component
 class DailyActiveIds(
     private val jdbcClient: JdbcClient,
     private val usage: ProductUsage,
+    private val internalUse: InternalUse,
 ) {
     private val sql = ClassPathResource("sql/active-ids.sql").getContentAsString(Charsets.UTF_8)
 
@@ -18,6 +19,7 @@ class DailyActiveIds(
     fun record() =
         jdbcClient
             .sql(sql)
+            .param("internal", internalUse.users.joinToString(","))
             .query { row, _ ->
                 UsageEvent(
                     name = "day finished",

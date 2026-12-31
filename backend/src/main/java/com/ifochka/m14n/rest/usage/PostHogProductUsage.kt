@@ -57,7 +57,8 @@ class PostHogProductUsage(
             // A new ID each time, so that nobody can be recognized.
             "distinct_id" to UUID.randomUUID().toString(),
             "timestamp" to time,
-            "properties" to event.details + anonymous + ("channel" to event.channel),
+            "properties" to
+                event.details + anonymous + mapOf("channel" to event.channel, "internal" to event.internal),
         )
         try {
             restClient.post().uri("/i/v0/e/").body(body).retrieve().toBodilessEntity()
