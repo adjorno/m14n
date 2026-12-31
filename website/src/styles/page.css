@@ -18,6 +18,10 @@ nav a:not(:hover) { text-decoration: none; }
 
 .lead { max-width: 56ch; margin-bottom: 32px; color: var(--textDim); font-size: 20px; }
 .button { display: inline-block; padding: 12px 20px; border-radius: var(--small); background: var(--main); color: var(--onMain); font-weight: 600; text-decoration: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.tags a { padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--small); font-size: 16px; text-decoration: none; }
+.tags a:hover { background: var(--surface); }
+.tags a[aria-current] { border-color: var(--main); background: var(--main); color: var(--onMain); }
 .channels { display: flex; margin-right: -8px; }
 .channels a { padding: 8px; line-height: 0; }
 .channels a:hover { color: var(--main); }
@@ -29,7 +33,7 @@ main > section, .columns { margin-top: 88px; }
 article { padding: 24px 0; border-top: 1px solid var(--line); }
 article h2 { max-width: 32ch; margin-bottom: 8px; font-size: 24px; }
 article h2 a { text-decoration: underline 2px var(--main); }
-article p { max-width: 62ch; margin: 0; color: var(--textDim); }
+article p { max-width: 62ch; margin: 0 0 4px; color: var(--textDim); }
 .about { padding: 56px 0 72px; border-top: 1px solid var(--line); }
 ol { margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-top: 1px solid var(--line); }
