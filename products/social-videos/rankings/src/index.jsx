@@ -23,6 +23,7 @@ const VIDEOS = [
         portrait: true,
         data: stretch(eras, SECONDS['eras-portrait']),
         title: 'Greatest artists of every era',
+        photoBeside: true,
         subtitle: 'Weeks in the top 10 with own songs, fading over time',
     },
     {

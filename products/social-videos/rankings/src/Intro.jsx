@@ -29,9 +29,10 @@ export const Intro = ({ second, title }) => {
                             ...heading,
                             width: 960,
                             textAlign: 'center',
-                            fontSize: titleSize(title, { normal: 134, long: 100 }),
+                            fontSize: titleSize(title, { normal: 134, long: 94 }),
                             lineHeight: 1.08,
                             letterSpacing: -4,
+                            textWrap: 'balance',
                             color,
                         }}
                     >
