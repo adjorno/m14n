@@ -10,4 +10,5 @@ data class UsageEvent(
     val name: String,
     val channel: String,
     val details: Map<String, Any> = emptyMap(),
+    val internal: Boolean = false,
 )
