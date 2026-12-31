@@ -1,5 +1,5 @@
 -- Merges the approved duplicates from duplicates/artists.tsv (adjorno/billibdata) into one artist each.
--- The songs and the links move to the artist that is kept. Running it again changes nothing.
+-- The songs, the links, the people and the voice move to the artist that is kept. Running it again changes nothing.
 -- The other names are remembered in DUPLICATE_ARTIST, so that new charts do not create the duplicates again.
 -- Shows what would change. Changes the database only when it is called with -v apply=yes.
 --
@@ -11,7 +11,7 @@
 \endif
 
 BEGIN;
-LOCK TABLE artist, track, artist_relation, duplicate_artist IN SHARE ROW EXCLUSIVE MODE;
+LOCK TABLE artist, track, artist_relation, artist_person, artist_voice, duplicate_artist IN SHARE ROW EXCLUSIVE MODE;
 
 CREATE TEMP TABLE duplicate (
     artist TEXT NOT NULL,
@@ -81,6 +81,16 @@ UPDATE duplicate_artist SET artist_id = kept_id FROM merge WHERE artist_id = rem
 INSERT INTO duplicate_artist (duplicate_name, artist_id)
 SELECT duplicate.duplicate, artist._id FROM duplicate JOIN artist ON name = duplicate.artist
 ON CONFLICT (duplicate_name) DO UPDATE SET artist_id = excluded.artist_id;
+
+INSERT INTO artist_person (artist_id, person_id, role, first_year, last_year, source)
+SELECT kept_id, person_id, role, first_year, last_year, source
+FROM artist_person JOIN merge ON removed_id = artist_id
+ON CONFLICT DO NOTHING;
+INSERT INTO artist_voice (artist_id, voice, reviewed)
+SELECT kept_id, voice, reviewed
+FROM artist_voice JOIN merge ON removed_id = artist_id
+ORDER BY reviewed DESC
+ON CONFLICT DO NOTHING;
 
 DELETE FROM artist USING merge WHERE artist._id = removed_id;
 

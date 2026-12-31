@@ -17,10 +17,9 @@ We try many things at the same time and will have to focus on what works. We spe
 |---|---|---|
 | **Reached** | Someone saw or opened something: a video, an article, the app | C |
 | **Real use** | Someone did something with our music content, wherever it is, also on Instagram, YouTube or TikTok | C |
-| **Registered** | Someone with an account, in the app or on the developer site | C |
-| **Recognized** | Someone without an account whom we still know, such as an app user with an anonymous ID | C |
-| **Anonymous** | Everyone else. Possibly new, but we cannot know | C |
-| **New or returning** | We tell this apart only for registered and recognized people | C |
+| **Registered** | Someone who signed in, in the app or on the developer site | C |
+| **Anonymous** | Everyone else. They can have a random ID that recognizes the same browser or phone, but says nothing about the person | C |
+| **New or returning** | Whether the same ID was there before, from a login or a random one. We never look at who it is | C |
 
 ## The Three Questions of Every Day
 
@@ -47,9 +46,9 @@ Each channel is shown separately and never as one sum, because a like is easier 
 
 | Channel | Real use | New and returning people |
 |---|---|---|
-| App | A song or list opened | Yes |
-| Developers | Real API requests | Yes |
-| Blog | Clicks on a song or on one of our channels | No |
+| App | A song or list opened | Yes, by login or by the random ID of the app |
+| Developers | Real API requests | Yes, by login |
+| Blog | Clicks on a song or on one of our channels | Only within the same day |
 | Telegram bot | Questions | No |
 | Telegram channels | Reactions, forwards, new followers | No |
 | AI assistants | Functions used | No |
@@ -76,13 +75,15 @@ Every channel sends the same kind of event when someone really uses something: w
 |---|---|---|
 | Blog | Click on a song or a channel (#425) | The website |
 | App | Song or list opened | The backend |
-| Developers | Real API request, once a day per developer | The backend |
+| Developers | How many used the API, as a total of each day | The backend |
+| App and developers | How many IDs are new and how many returned, as a total of each day | The backend |
 | Telegram bot | Question | The backend, without any information about the person |
 | AI assistants | Function used | The backend, without any information about the person |
 | Instagram, YouTube, TikTok | Totals of each week | By hand at first |
 
-- **Why PostHog:** it shows new and returning people, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
-- **Recognized people** get a scrambled ID, never a name or an email address. The privacy notice has to describe this before the first event is sent.
+- **Why PostHog:** it compares all channels in one place, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
+- **No cookie on `m14n.com` at the start.** (C) PostHog could keep a random ID in the browser and recognize it for months. That would need a cookie banner, and everyone who declines would be missing from all numbers. Without it, the same browser is recognized only within one day. We can add it when there are enough readers.
+- **Everything in PostHog is anonymous.** (C) For the app and for developers, we compare the IDs in our own database, where they already are, and PostHog only gets the totals of new and returning people. (P)
 - **We can leave:** the code that sends events knows PostHog in only one place, so that another tool can replace it.
 - **Start:** 2027-01-01, when the maintainer can create the new project.
 
@@ -96,7 +97,7 @@ We want to know how people use M14N, also when they use it through an AI assista
 | Our own tests | They are marked as `internal` |
 
 ## Privacy
-- For anonymous people, we only store what happened, never who did it.
+- We never connect usage data with a single person. (C)
 - We do not count texts, search words or dates that someone sends us.
 - We do not recognize people where our [privacy notice](../developer-site/pages/privacy.md) says that we do not. If we want to change that, the notice changes first.
 
