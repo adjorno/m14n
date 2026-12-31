@@ -1,0 +1,31 @@
+---
+import { articlesWith, decades, genres } from "../../articles";
+import Header from "../../components/Header.astro";
+import Tags from "../../components/Tags.astro";
+import Page from "../../layouts/Page.astro";
+import { tagsOf, tagUrl } from "../../tags";
+
+export const getStaticPaths = () => [
+  { params: { tag: undefined }, props: {} },
+  ...[...genres, ...decades].map((tag) => ({ params: { tag: tagUrl(tag).split("/")[2] }, props: { tag } })),
+];
+
+const { tag } = Astro.props;
+const lead = "Songs you missed and songs you forgot. Listen while you read.";
+---
+<Page title={tag ? `${tag} – M14N blog` : "Blog – M14N"} description={tag ? `${tag}: ${lead}` : lead}>
+  <Header />
+  <main>
+    <h1>{tag ?? "Blog"}</h1>
+    <p class="lead">{lead}</p>
+    <Tags tags={[...genres, ...decades]} current={tag}><a href="/blog/" aria-current={tag ? undefined : "page"}>All</a></Tags>
+    {articlesWith(tag).map((article) => (
+      <article>
+        <h2><a href={article.url}>{article.title}</a></h2>
+        <p>{article.description}</p>
+        <small>{tagsOf(article).join(" · ")}</small>
+      </article>
+    ))}
+  </main>
+  <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
+</Page>

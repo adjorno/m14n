@@ -1,0 +1,20 @@
+---
+import Header from "../components/Header.astro";
+import Player from "../components/Player.astro";
+import Tags from "../components/Tags.astro";
+import { tagsOf } from "../tags";
+import Page from "./Page.astro";
+import "../styles/article.css";
+
+const { article } = Astro.props;
+---
+<Page title={article.title} description={article.description}>
+  <Header />
+  <main class="article">
+    <h1>{article.title}</h1>
+    <Tags tags={tagsOf(article)} />
+    <slot />
+  </main>
+  <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
+  <Player />
+</Page>

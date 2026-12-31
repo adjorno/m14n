@@ -1,0 +1,9 @@
+---
+import { tagUrl } from "../tags";
+
+const { tags, current } = Astro.props;
+---
+<p class="tags">
+  <slot />
+  {tags.map((tag: string) => <a href={tagUrl(tag)} aria-current={tag === current ? "page" : undefined}>{tag}</a>)}
+</p>
