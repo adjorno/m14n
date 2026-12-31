@@ -2,9 +2,9 @@
 title: Privacy notice
 ---
 
-Version 2026-12-30
+Version 2027-01-01
 
-This notice applies to m14n.com, to this website for developers (dev.m14n.com) and to the M14N API. If you have a question about your data, write to [contact@m14n.com](mailto:contact@m14n.com).
+This notice applies to m14n.com, to this website for developers (dev.m14n.com), to the M14N API, to our functions for AI assistants and to our Telegram bot. If you have a question about your data, write to [contact@m14n.com](mailto:contact@m14n.com).
 
 ## When you only visit our websites
 
@@ -15,6 +15,17 @@ On m14n.com you do not need an account.
 ## Songs in our articles
 
 When you press a play button on m14n.com, the song loads from YouTube, a service of Google. Google then receives your IP address and can store data in your browser. More in the [privacy policy of Google](https://policies.google.com/privacy).
+
+## When you use our Telegram bot or an AI assistant
+
+We count what is used, to learn what people like and what is missing:
+
+- **Telegram bot:** that someone started it or asked a question, whether the bot understood it, and which of our links led there.
+- **AI assistants:** which of our functions was used, whether it found something, and for lists of songs the genre and the decade.
+
+We do not store your message, the date you asked for, the title or artist you searched for, or who you are. Every entry gets a new random number, so we cannot recognize you when you come back.
+
+Telegram and the provider of your AI assistant also process your data, under their own privacy notices.
 
 ## What we store when you use the API
 
@@ -38,6 +49,7 @@ On dev.m14n.com, your browser stores that you are signed in. It also keeps a new
 - **Google Gmail:** the mailbox for these emails
 - **Railway:** the API and its database
 - **Grafana Labs:** usage numbers without names
+- **PostHog:** numbers about the use of our Telegram bot and our functions for AI assistants, stored in the EU
 
 Some of these companies are based in the USA, so data can be processed there. If you sign in with GitHub, GitHub learns that you use M14N.
 
