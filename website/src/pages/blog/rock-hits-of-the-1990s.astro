@@ -17,32 +17,32 @@ const rock = "Mainstream rock";
 const songs: Song[] = [
   { year: 1990, title: "Righteous", artist: "Eric Johnson", weeks: 21, best: 8, chart: rock, audio: "5q6CNtQx9d0", spotify: "5N41qf96BsZPwMpyWI8IXy", apple: "724495198?i=724497390", why: "Nobody sings on this one. It is a guitar instrumental, and it spent five weeks in the top 10." },
   { year: 1991, title: "Heavy Fuel", artist: "Dire Straits", weeks: 28, best: 1, chart: rock, audio: "EExahMsBoWM", spotify: "1ydZRag9jS1VAXcUs8DAu9", apple: "299801486?i=299801570", why: "Number 1 for one week in December 1991. Six years earlier, Dire Straits were number 1 of the Hot 100 with \"Money For Nothing\"." },
-  { year: 1992, title: "Black", artist: "Pearl Jam", weeks: 25, best: 3, chart: rock, audio: "qgaRVvAKoqQ", spotify: "5Xak5fmy089t0FYmh3VJiY", apple: "425465247?i=425465351", why: "It came in the last days of 1992 and stayed until June. Pearl Jam got to number 2 of the Hot 100 in 1999, with \"Last Kiss\"." },
+  { year: 1992, title: "Black", artist: "Pearl Jam", weeks: 25, best: 3, chart: rock, audio: "qgaRVvAKoqQ", spotify: "5Xak5fmy089t0FYmh3VJiY", apple: "425465247?i=425465351", why: "It came in the last days of 1992 and stayed until June. In 1999, Pearl Jam did have a big hit in the Hot 100: \"Last Kiss\" got to number 2." },
   { year: 1993, title: "Plush", artist: "Stone Temple Pilots", weeks: 31, best: 1, chart: rock, audio: "T-h15XluTI4", spotify: "3jJZVeExYzVYiV6Y9Fl3DX", apple: "1285806791?i=1285806817", why: "22 weeks in the top 10. A year later, their \"Interstate Love Song\" was number 1 for 15 weeks, and the Hot 100 missed that one too." },
   { year: 1994, title: "Black Hole Sun", artist: "Soundgarden", weeks: 26, best: 1, chart: rock, audio: "efc7njKAfgo", spotify: "2EoOZnxNgtmZaD8uUmz2nD", apple: "1440811129?i=1440811686", why: "Seven weeks in a row at number 1, in July and August 1994. Pop radio played it as well, up to number 9." },
   { year: 1995, title: "Possum Kingdom", artist: "Toadies", weeks: 35, best: 9, chart: rock, audio: "EkwD5rQ-_d4", spotify: "56SkdBKyR2zOkjk6wVFI9s", apple: "1443785016?i=1443785206", why: "Only four of its 35 weeks were in the top 10. The Toadies never had a song in the Hot 100." },
   { year: 1996, title: "One Headlight", artist: "The Wallflowers", weeks: 30, best: 1, chart: rock, audio: "6sASgRs8jaY", spotify: "0z1b34WikhOH9ZxU8QDWcv", apple: "1440842473?i=1440842480", why: "Five weeks at number 1 of the mainstream rock chart, and five at number 1 of the alternative chart. On pop radio it was number 2." },
-  { year: 1997, title: "Touch, Peel And Stand", artist: "Days Of The New", weeks: 46, best: 1, chart: rock, audio: "Wg-HZd4Lb2Q", spotify: "2eG7o3BfbzohiETArwsX1K", apple: "1423333238?i=1423333503", why: "16 weeks at number 1, more than any other song on this list. Days Of The New never had a song in the Hot 100." },
-  { year: 1998, title: "Whatever", artist: "Godsmack", weeks: 44, best: 7, chart: rock, audio: "srAgS3sBMgU", spotify: "6PHn6aXuM2FkzonGWJxY28", apple: "1440641883?i=1440642084", why: "It needed 20 weeks to reach number 7. Godsmack did it again two years later: \"Awake\" is my song for 2000 in the list of the 2000s." },
+  { year: 1997, title: "Touch, Peel And Stand", artist: "Days Of The New", weeks: 46, best: 1, chart: rock, audio: "Wg-HZd4Lb2Q", spotify: "2eG7o3BfbzohiETArwsX1K", apple: "1423333238?i=1423333503", why: "16 weeks at number 1, more than any other song on this list." },
+  { year: 1998, title: "Whatever", artist: "Godsmack", weeks: 44, best: 7, chart: rock, audio: "srAgS3sBMgU", spotify: "6PHn6aXuM2FkzonGWJxY28", apple: "1440641883?i=1440642084", why: "It needed 20 weeks to reach number 7. \"Awake\", also by Godsmack, is my song for 2000 in the list of the 2000s." },
   { year: 1999, title: "Pardon Me", artist: "Incubus", weeks: 42, best: 3, chart: "Alternative", audio: "PXzuDXZwZtI", spotify: "1Y13csEpu3TK5gQdzGLrd8", apple: "187454164?i=187454524", why: "It arrived in November 1999 and was still climbing in April. In 2001, Incubus reached number 9 of the Hot 100 with \"Drive\"." },
 ];
 const blackHoleSun = songs.find(({ year }) => year === 1994)!;
 ---
 <ArticlePage article={article}>
-  <p>"Black Hole Sun" by Soundgarden was number 1 on rock radio for seven weeks in 1994. It never entered the Hot 100, not even for one week.</p>
+  <p>"Black Hole Sun" by Soundgarden was number 1 on rock radio for seven weeks in 1994. It never entered the Hot 100.</p>
   <div class="inline"><Play video={blackHoleSun.audio} song={songName(blackHoleSun)} wide /></div>
   <p>Neither did "Black" by Pearl Jam, "Plush" by Stone Temple Pilots or "One Headlight" by The Wallflowers. In the 1990s, 246 songs got to number 1 of a rock chart. Almost half of them, 116, never made it into the Hot 100.</p>
 
-  <h2>How could the Hot 100 miss these?</h2>
-  <p>Part of the answer is a rule. Until December 1998, a song could only enter the Hot 100 if you could <a href="https://en.wikipedia.org/wiki/Billboard_Hot_100">buy it as a single</a>. Some songs were <a href="https://www.spokesman.com/stories/1998/dec/06/billboard-retooling-singles-list-to-restore/">sent to radio and never sold that way</a>. If you wanted the song, you bought the album.</p>
-  <p>But the rule does not explain everything. After it was gone, 217 more songs entered the rock charts before the end of 1999, and 178 of them never got into the Hot 100 either. The last two songs on this list had their chance.</p>
+  <h2>Why the Hot 100 missed them</h2>
+  <p>One reason is a rule. Until December 1998, a song could only enter the Hot 100 if you could <a href="https://en.wikipedia.org/wiki/Billboard_Hot_100">buy it as a single</a>. Some songs were <a href="https://www.spokesman.com/stories/1998/dec/06/billboard-retooling-singles-list-to-restore/">sent to radio and never sold that way</a>. If you wanted the song, you bought the album.</p>
+  <p>The rule can't be the only reason. From its end until the end of 1999, 217 more songs entered the rock charts, and 178 of them never got into the Hot 100. "Whatever" and "Pardon Me" were in the rock charts after the rule was gone, and they didn't get in either.</p>
 
   <h2>One song for each year</h2>
   <p>For each year, this is the longest-running rock song that never entered the Hot 100, with one song per artist.</p>
   <Songs songs={songs} />
 
   <h2>Your turn</h2>
-  <p>How many of the ten did you know? Each one is a song the Hot 100 didn't have.</p>
+  <p>How many of the ten did you know? And which song is missing?</p>
   <Reply {...article} />
 
   <h2>How I counted</h2>
