@@ -94,7 +94,8 @@ We want to know how people use M14N, also when they use it through an AI assista
 |---|---|
 | Scanners and crawlers | They mostly open pages or are refused. We count real use, not every request |
 | AI assistants that only connect | We count used functions, not connections |
-| Our own tests | They are marked as `internal` |
+| Our own accounts | They are listed in the Railway variable `INTERNAL_USERS`. Their questions to the Telegram bot are marked as `internal`, and the daily totals leave them out. This does not work for the app without signing in |
+| Our own AI assistants and tests | They use the address `/mcp?internal` and are marked as `internal` |
 
 ## Privacy
 - We never connect usage data with a single person. (C)
