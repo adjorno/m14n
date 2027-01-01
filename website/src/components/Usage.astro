@@ -1,0 +1,10 @@
+---
+const projectToken = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN;
+---
+{projectToken && <meta name="usage" content={projectToken} />}
+<script>
+  const projectToken = document.querySelector<HTMLMetaElement>('meta[name="usage"]')?.content;
+
+  // The library is large, so the page is shown first.
+  if (projectToken) window.addEventListener("load", () => import("../usage").then(({ start }) => start(projectToken)).catch(() => {}));
+</script>
