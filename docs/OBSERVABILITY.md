@@ -78,6 +78,7 @@ Every channel sends the same kind of event when someone really uses something: w
 | Developers | How many used the API, as a total of each day | The backend |
 | App and developers | How many IDs are new and how many returned, as a total of each day | The backend |
 | Telegram bot | Question | The backend, without any information about the person |
+| Telegram channels | Followers of each channel, once a day | The backend |
 | AI assistants | Function used | The backend, without any information about the person |
 | Instagram, YouTube, TikTok | Totals of each week | By hand at first |
 
