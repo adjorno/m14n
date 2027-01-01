@@ -1,29 +1,29 @@
 # Videos
 
-How we make a video and post it. How to calculate and draw one is in the [README of the rankings](../products/social-videos/rankings/README.md), and why we make them this way is in [`products/social-videos`](../products/social-videos/README.md).
+What is true for every video: how we make it, and how we post it on each channel. Each kind of video has its own file, because a new kind may need other steps.
+
+| Kind | What it shows | File |
+|---|---|---|
+| Rankings over time | Songs or artists overtake each other through the years | [`video-rankings-over-time.md`](video-rankings-over-time.md) |
+
+A new kind gets a new file and a line in this table. Why we make videos this way is in [`products/social-videos`](../products/social-videos/README.md).
 
 **C** is decided by the maintainer, **P** is a proposal, **U** is not confirmed.
 
 ## Step by Step
-1. **Topic and title:** the maintainer and Content Creator choose them, see [`plan.md`](plan.md). The video gets a GitHub issue.
-2. **List:** who leads, in which order and for how long, who is missing, and which names look odd. The maintainer checks it before anything is drawn.
-3. **Songs and photos:** the maintainer adds missing songs. Check the license of every photo: only public domain or CC0.
-4. **Draft with music:** the maintainer listens to it and gives feedback. If it is right, this is the version for YouTube.
-5. **Versions:** one recipe, with a version for each channel, see below.
-6. **Title and text:** the maintainer approves the exact words.
-7. **Post,** only after the maintainer said yes to this video on this channel.
-8. **Check on a phone:** the music plays, and the buttons of the app cover nothing.
-9. **Save:** the recipe goes into the repository, the media stays local, and the links and results go into the issue.
-
-## Making a Version for Another Channel
-- **Shorter means fewer songs, not faster bars.** Faster bars are hard to follow. (C)
-- The points and the order stay the same in all versions, so that every number is still true.
-- Each app covers other parts of the picture. Check it in the app, not only in the file.
+1. **Topic, kind and title:** the maintainer and Content Creator choose them, see [`plan.md`](plan.md). The video gets a GitHub issue.
+2. **Make a draft** as described in the file of its kind. Photos are only public domain or CC0, and the license of each one is checked.
+3. **Feedback:** the maintainer sees the draft as people will see it, with its music.
+4. **Versions** for the channels. Each app covers other parts of the picture, so check it in the app, not only in the file.
+5. **Title and text:** the maintainer approves the exact words.
+6. **Post,** only after the maintainer said yes to this video on this channel.
+7. **Check on a phone:** the music plays, and the buttons of the app cover nothing.
+8. **Save:** everything that is needed to make it again goes into the repository, the media stays local, and the links and results go into the issue.
 
 ## Title and Text
 - **Title:** simple and short, such as "Rock songs that conquered the 2000s". (C)
 - **First line:** a question or a personal surprise, not an attack on an artist. Example: "I'm surprised not to see Linkin Park at the top in any of these years. Are you?" (C) It has to work alone, because the apps hide the rest.
-- Then one short paragraph on how we count, and a question to the reader.
+- If the video contains numbers, one short paragraph on how we count. Then a question to the reader.
 - Three hashtags that fit, at the end.
 - Never name the source of the chart data. "Hot 100" is fine.
 
@@ -42,12 +42,3 @@ How we make a video and post it. How to calculate and draw one is in the [README
 
 ## TikTok
 A program can send a draft, and a person finishes it in the app. Public posts from a program need a review by TikTok first.
-
-## How We Find the Right Length
-We do not know the right length, so we publish the same topic in two lengths and compare how much of it people watch and how many follow. After 5 videos of each length, we keep the better one. (P)
-
-| | First | Then |
-|---|---|---|
-| Instagram | 1 to 2 minutes | Under 60 seconds |
-| YouTube, short | 50 to 59 seconds | 25 to 35 seconds |
-| YouTube, long | 3 to 5 minutes | 10 to 12 minutes, because similar successful videos are that long |
