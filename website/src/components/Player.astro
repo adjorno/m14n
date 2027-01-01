@@ -10,7 +10,7 @@ import "../styles/player.css";
   const box = document.querySelector<HTMLElement>("#player")!;
   const title = box.querySelector("b")!;
   const problem = box.querySelector("p")!;
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-video]")];
+  const buttons = () => [...document.querySelectorAll<HTMLButtonElement>("[data-video]")];
   let api: Promise<any> | undefined;
   let player: any;
   let ready = false;
@@ -31,7 +31,7 @@ import "../styles/player.css";
     }));
 
   const markPlaying = (playing: boolean) =>
-    buttons.forEach((button) => button.classList.toggle("playing", playing && button.dataset.video === current));
+    buttons().forEach((button) => button.classList.toggle("playing", playing && button.dataset.video === current));
 
   const showProblem = () => {
     problem.querySelector("a")!.href = `https://www.youtube.com/watch?v=${current}`;
@@ -71,7 +71,7 @@ import "../styles/player.css";
   }
 
   function close() {
-    const last = buttons.find((button) => button.dataset.video === current);
+    const last = buttons().find((button) => button.dataset.video === current);
     if (ready) player.stopVideo();
     markPlaying(false);
     current = "";
@@ -80,6 +80,10 @@ import "../styles/player.css";
     last?.focus({ preventScroll: true });
   }
 
-  buttons.forEach((button) => button.addEventListener("click", () => play(button.dataset)));
+  // Listens on the page, because some buttons are added later.
+  document.addEventListener("click", ({ target }) => {
+    const button = target instanceof Element && target.closest<HTMLElement>("[data-video]");
+    if (button) play(button.dataset);
+  });
   box.querySelector("button")!.addEventListener("click", close);
 </script>

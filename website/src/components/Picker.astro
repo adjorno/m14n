@@ -1,0 +1,76 @@
+---
+import picks from "../picks.json";
+import "../styles/picker.css";
+
+const genres = Object.keys(picks);
+---
+<section class="picker" aria-label="Find songs">
+  <p class="choice">
+    <label>Play me <select name="genre">{genres.map((genre) => <option>{genre}</option>)}</select></label>
+    <label>from <select name="year"></select></label>
+  </p>
+  <div aria-live="polite"></div>
+</section>
+<script>
+  import picks from "../picks.json";
+  import { songName } from "../songs";
+  import videos from "../videos.json";
+
+  type Pick = { title: string; artist: string; best: number; weeks: number; known: boolean };
+  const lists: Record<string, Record<string, Pick[]>> = picks;
+  const videoOf: Record<string, string> = videos;
+  const box = document.querySelector<HTMLElement>(".picker")!;
+  const genre = box.querySelector<HTMLSelectElement>('[name="genre"]')!;
+  const year = box.querySelector<HTMLSelectElement>('[name="year"]')!;
+  const result = box.querySelector<HTMLElement>("[aria-live]")!;
+
+  const element = (tag: string, text = "", className = "") => Object.assign(document.createElement(tag), { textContent: text, className });
+
+  function playButton(pick: Pick) {
+    const song = songName(pick);
+    const video = videoOf[song];
+    const button = element(video ? "button" : "a", "", "play");
+    button.ariaLabel = `Play ${song}`;
+    button.append(element("span", "", "icon"));
+    if (video) Object.assign(button.dataset, { video, song });
+    else Object.assign(button, { href: `https://www.youtube.com/results?search_query=${encodeURIComponent(song)}`, target: "_blank", rel: "noopener" });
+    return button;
+  }
+
+  function row(pick: Pick) {
+    const { title, artist, best, weeks, known } = pick;
+    const text = element("div");
+    text.append(element("b", title), element("div", artist, "artist"));
+    const line = element("li");
+    const chart = known ? "Hot 100" : `${genre.value} chart`;
+    line.append(playButton(pick), text, element("small", `Number ${best} · ${weeks} ${weeks === 1 ? "week" : "weeks"} · ${chart}`));
+    return line;
+  }
+
+  function group(name: string, songs: Pick[]) {
+    const list = element("ul");
+    list.append(...songs.map(row));
+    return [element("h2", name), list];
+  }
+
+  function show() {
+    const songs = lists[genre.value][year.value];
+    const missed = songs.filter(({ known }) => !known);
+    result.replaceChildren(
+      ...group(missed.length ? "You probably know these" : `The biggest songs of ${year.value}`, songs.filter(({ known }) => known)),
+      ...(missed.length ? group("Did you miss these?", missed) : []),
+    );
+  }
+
+  function fillYears(wanted: string) {
+    const years = Object.keys(lists[genre.value]).reverse();
+    year.replaceChildren(...years.map((value) => new Option(value)));
+    year.value = years.includes(wanted) ? wanted : years[0];
+  }
+
+  genre.addEventListener("change", () => { fillYears(year.value); show(); });
+  year.addEventListener("change", show);
+  genre.value = "Pop";
+  fillYears("1999");
+  show();
+</script>
