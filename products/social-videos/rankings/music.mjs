@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { getVideoMetadata, RenderInternals } from '@remotion/renderer';
-import { INTRO, LANDSCAPE_INTRO, MUSIC, partsOf, SECONDS, stretch } from './src/timing.js';
+import { LANDSCAPE_INTRO, partsOf, screensOf, SECONDS, stretch } from './src/timing.js';
 
 const RATE = 44100;
 const FADE = 1;
@@ -89,11 +89,12 @@ const files = fs.readdirSync(folder);
 const songs = JSON.parse(fs.readFileSync(new URL('songs.json', import.meta.url)));
 
 const isPortrait = id.endsWith('-portrait');
-const intro = isPortrait ? INTRO : LANDSCAPE_INTRO;
+const screens = screensOf(data);
+const intro = isPortrait ? screens.intro : LANDSCAPE_INTRO;
 const played = new Map();
 const parts = partsOf(data);
 for (const [i, { leader, from }] of parts.entries()) {
-    const part = { name: leader.name, from: i ? intro + from : isPortrait ? MUSIC : 0, to: i + 1 < parts.length ? intro + parts[i + 1].from : length };
+    const part = { name: leader.name, from: i ? intro + from : isPortrait ? screens.music : 0, to: i + 1 < parts.length ? intro + parts[i + 1].from : length };
     const time = `${part.name}: ${part.from.toFixed(1)} to ${part.to.toFixed(1)} s`;
     const choice = songs.find(({ name, song }) => (leader.artist ? song : name) === part.name);
     const file = choice && files.find((x) => sameName(path.parse(x).name, choice.file ?? `${choice.name} - ${choice.song}`));

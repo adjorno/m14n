@@ -5,6 +5,30 @@ const DECADE = { ...GENRE, loss: 0.05, lead: 1.5, seconds: 60 };
 // The number 1s of a genre, ranked only by their success in the Hot 100
 const CROSSOVER = { ...GENRE, source: '', seconds: 120 };
 
+// Number 1 on a rock chart and also in Mainstream Rock, ranked by the points from the Hot 100.
+// Without Mainstream Rock, pop songs of the other rock charts take part.
+// Another decade only needs its own title and years.
+const ROCK_DECADE = {
+    ...DECADE,
+    numberOnesOf: ['mainstream', 'alternative', 'rock', 'hard'],
+    alsoIn: 'mainstream',
+    source: '',
+    subtitle: 'Rock number 1s in the Hot 100',
+    loss: 0.04,
+    lead: 0.7,
+    seconds: 90,
+};
+// Under a minute for YouTube. Fewer songs make it shorter, because faster bars are hard to follow.
+const SHORT = { format: 'short', best: 3, lead: 0.5, shortest: 4.4, longest: 5.4 };
+
+const ROCK_NOUGHTIES = {
+    ...ROCK_DECADE,
+    title: 'Rock songs that conquered the 2000s',
+    from: '2000-01-01',
+    to: '2009-12-31',
+    withoutPart: ['Second Chance'],
+};
+
 // `source` is a folder in `export`, see README.md
 export const RANKINGS = {
     alternative: { ...GENRE, source: 'alternative', title: 'Alternative hits', seconds: 120 },
@@ -37,4 +61,6 @@ export const RANKINGS = {
     eighties: { ...DECADE, seconds: 100, source: '', title: 'Hits of the 80s', from: '1980-01-01', to: '1989-12-31' },
     nineties: { ...DECADE, source: '', title: 'Hits of the 90s', from: '1990-01-01', to: '1999-12-31' },
     noughties: { ...DECADE, source: '', title: 'Hits of the 2000s', from: '2000-01-01', to: '2009-12-31' },
+    'rock-noughties': ROCK_NOUGHTIES,
+    'rock-noughties-short': { ...ROCK_NOUGHTIES, ...SHORT },
 };

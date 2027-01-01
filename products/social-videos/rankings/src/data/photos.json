@@ -189,7 +189,10 @@
         "Calvin Harris": "calvin-harris",
         "Dua Lipa": "dua-lipa",
         "Ke$ha": "kesha",
-        "LMFAO": "lmfao"
+        "LMFAO": "lmfao",
+        "Creed": "creed",
+        "Kings Of Leon": "kings-of-leon",
+        "Hoobastank": "hoobastank"
     },
     "available": [
         "all-4-one",
@@ -371,7 +374,10 @@
         "calvin-harris",
         "dua-lipa",
         "kesha",
-        "lmfao"
+        "lmfao",
+        "creed",
+        "kings-of-leon",
+        "hoobastank"
     ],
     "credits": {
         "kim-carnes": {
@@ -730,14 +736,14 @@
             "license": "CC BY-SA 3.0"
         },
         "green-day": {
-            "file": "GreenDayIOW230624_(307_of_367)_(cropped).jpg",
-            "author": "Raph_PH",
-            "license": "CC BY 2.0"
+            "file": "Billie_Joe_Armstrong_(Green_Day)_House_Of_Blues_2015.jpg",
+            "author": "JD.LaVanway",
+            "license": "CC0"
         },
         "foo-fighters": {
-            "file": "FoosDublin210819-6_(48620330261)_(cropped).jpg",
-            "author": "Raph_PH",
-            "license": "CC BY 2.0"
+            "file": "2021_Shaky_Knees_-_Foo_Fighters_(3).jpg",
+            "author": "Thomson200",
+            "license": "CC0"
         },
         "muse": {
             "file": "20180603_Nürnberg_Rock_im_Park_Muse_0382.jpg",
@@ -1130,9 +1136,9 @@
             "license": "Public domain"
         },
         "lifehouse": {
-            "file": "Jason_Wade_with_Lifehouse_performing_at_the_2019_Alameda_County_Fair_(Quintin_Soloviev).png",
-            "author": "Quintin Soloviev",
-            "license": "CC BY-SA 4.0"
+            "file": "USMC-081107-M-1645M-116.jpg",
+            "author": "Cpl. Justin M. Martinez",
+            "license": "Public domain"
         },
         "coldplay": {
             "file": "ChrisMartinManch030623_(cropped).jpg",
@@ -1273,6 +1279,21 @@
             "file": "Redfoo_&_Sky_Blu.jpg",
             "author": "RobCrespo",
             "license": "CC BY-SA 3.0"
+        },
+        "creed": {
+            "file": "Creed_(band)_in_2002.jpg",
+            "author": "PA3 Barry Lane",
+            "license": "Public domain"
+        },
+        "kings-of-leon": {
+            "file": "Kings_of_Leon_at_the_Choctaw_Grand_Theatre_10_11_2026_-_Caleb_Followill_1.jpg",
+            "author": "RTSthestardust",
+            "license": "CC0"
+        },
+        "hoobastank": {
+            "file": "Hoobastank_perform_at_Spring_Rockfest_2024_at_McConnell_AFB.jpg",
+            "author": "Gavin Hameed",
+            "license": "Public domain"
         }
     }
 }
