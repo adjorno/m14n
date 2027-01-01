@@ -15,7 +15,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 | Developer site | `dev.m14n.com`, Cloudflare Pages project `m14n-developers-test` | `deploy-developer-site-test.yml`: a merge that touches `developer-site/`, every night, or by hand | C |
 | Telegram bot | [@M14N_Bot](https://t.me/M14N_Bot) | Part of the backend | C |
 | Discord server | [M14N](https://discord.gg/VXXsFqQPmK), for engineers who love music. The link never expires | By hand (2026-12-30) | C |
-| Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend | C |
+| Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ua](https://t.me/m14n_music_ua) (Ukrainian), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend. Ukrainian: #489 | C |
 | Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. | By hand | C |
 | Request numbers | Grafana Cloud, dashboard `m14n-api` | Edited in Grafana, not in the repository yet (#281) | C |
 
@@ -160,7 +160,7 @@ Only names, never values.
 | One access token for one week in the trial phase | A simple start. The data model allows several | 2026-12-26 |
 | Two versions of a model: database and `libraries/m14n-api` | No more copied models | 2026-12-26 |
 | Telegram first for music fans, then X, then perhaps WhatsApp | Telegram is free. X reaches Western Europe and North America | 2026-12-26 |
-| Bot and channels in English and Russian | A large part of the Telegram audience does not speak English | 2026-12-26 |
+| Channels in English, Ukrainian and Russian, the bot in English and Russian | A large part of the Telegram audience does not speak English | 2026-12-26, Ukrainian added on 2027-01-01 |
 | The Russian-language Telegram channel stands on its own. Texts for music fans in English do not mention it, and it does not link to the English channel | It is only there for the Russian-speaking people on Telegram. English readers have no use for it | 2026-12-30 |
 | The bot runs inside the backend | The cheapest way that goes live fastest | 2026-12-26 |
 | Public texts never name the source of the chart data. "Hot 100" is fine | The source may change | 2026-12-26 |
