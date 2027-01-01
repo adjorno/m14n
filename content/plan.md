@@ -16,20 +16,39 @@ One after another. When one is done, it is removed and the next one comes in.
 
 Small things that are still open: the profiles of our channels (#360), Google Search Console, and whether AI crawlers may read our pages.
 
-## Channels
-One topic a week for all channels. (P)
+## Channels: Where
+The places where people can find us. The list can grow. (C)
 
-| Channel | What | How often | Length | State |
-|---|---|---|---|---|
-| Blog | Article | One topic a week | | 3 articles |
-| Instagram | Portrait video | 2 a week | Up to 3 minutes | 2 videos |
-| YouTube Shorts | Portrait video, one part of the topic | 3 a week | 50 to 58 seconds | Not started |
-| YouTube | Landscape video | Every two weeks | 3 to 5 minutes, then test 10 to 12 | Not started |
-| Telegram | The song of the day, automatic. One hidden gem a week | | | The gem has not started (#327) |
-| X | One post a day | | | Not started (#321) |
-| TikTok | Later | | | Not started |
+| Channel | State | What we know about it |
+|---|---|---|
+| Blog on `m14n.com` | 3 articles | |
+| Instagram | 2 videos | Portrait, up to 3 minutes |
+| YouTube Shorts | First one in work | Portrait, under 60 seconds because of the music |
+| YouTube | Nothing yet | Landscape. First test 3 to 5 minutes, then 10 to 12 (P) |
+| Telegram: a bot and two channels | Live, in English and Russian | The bot can answer, the channels can only post |
+| X | Nothing yet | |
+| TikTok | Nothing yet | |
+| Threads | No account yet | |
+| Discord | Open | For developers |
+| Our app | Test version on the web | |
+| API for developers | Live as a trial | Others can build their own channel with it |
 
-- First guess for the time: Tuesday, Thursday or Sunday at 20:00 in Central Europe. Our own numbers decide.
+## Content: What
+What we can show people. The list can grow too, and the ideas are in [`STRATEGY.md`](../docs/STRATEGY.md).
+
+- Hidden gems: good songs that many people missed
+- Rankings over time: who was on top, and when
+- The music of a time in your life
+- The song of the day
+- What is new in the charts
+- Questions and quizzes
+
+**Content and channels are not tied to each other.** (C, 2027-01-01) The same content can appear in the app, an article, a video and Telegram, or in only one of them. What exists today is a start, not a decision: for example, the song of the day is posted on Telegram now, but it can move, spread or stop. We try combinations and let the numbers show which ones work.
+
+## First Guesses
+- One topic a week, shown in several channels. (P)
+- How often: 2 videos a week on Instagram, 3 Shorts a week and a long video every two weeks on YouTube, one post a day on X. (P)
+- When: Tuesday, Thursday or Sunday at 20:00 in Central Europe. (P)
 - Answer comments, above all those that disagree.
 - **Paid promotion** after about 4 weeks, for what worked best without money. First candidate: the Reel about rock songs of the 2000s (C). The budget is open (#387).
 
