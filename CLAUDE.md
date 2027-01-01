@@ -17,7 +17,7 @@ The most important rules. Keep this file short: details belong in the files list
 - For every step the maintainer has to do, name the device, the application and the exact window, tab or button.
 - Repeat a link or location instead of referring to an earlier message.
 
-## Who Does What for Content
+## Who Does What
 Decided by the maintainer on 2027-01-01. Each role is a long-running session and is found by its title.
 
 | Session | Task |
@@ -25,10 +25,12 @@ Decided by the maintainer on 2027-01-01. Each role is a long-running session and
 | **Content Creator** | Plans content with the maintainer, gives out tasks, checks the results |
 | **Video History Progress** | Ranking videos: data, songs, photos, Edits |
 | **Blog Articles** | Articles for the blog |
+| **Engineer (Windows)** | Builds most things. This PC is available 24/7 |
+| **Engineer (Mac)** | Work that needs Apple tools, such as the iOS app |
 
 - Once the maintainer and Content Creator agree on a piece of content, Content Creator hands it over without asking again.
-- It uses these existing sessions and does not start new ones for the same work.
-- The maintainer can give detailed feedback directly in the other two sessions.
+- Content Creator uses the existing sessions and does not start new ones for the same work.
+- The maintainer can give detailed feedback directly in the video and article sessions.
 - The maintainer approves every post and merges every pull request.
 
 ## Where the Details Are
