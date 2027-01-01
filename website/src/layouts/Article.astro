@@ -11,10 +11,12 @@ const { article } = Astro.props;
   <Header />
   <main class="article">
     <h1>{article.title}</h1>
-    <p class="tags">
-      <a href={filterUrl({ genre: article.genre })}>{article.genre}</a>
-      <a href={filterUrl({ decade: article.decade })}>{article.decade}</a>
-    </p>
+    {(article.genre || article.decade) && (
+      <p class="tags">
+        {article.genre && <a href={filterUrl({ genre: article.genre })}>{article.genre}</a>}
+        {article.decade && <a href={filterUrl({ decade: article.decade })}>{article.decade}</a>}
+      </p>
+    )}
     <slot />
   </main>
   <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
