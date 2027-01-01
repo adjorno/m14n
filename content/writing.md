@@ -20,6 +20,10 @@ How our public texts sound: articles, posts, messages and the texts of our video
 - No full name, family, private stories or age, unless the maintainer decides otherwise. Where we introduce the person: #440.
 - No lyrics.
 
+## Languages
+- English first. Telegram also has texts in Russian, only because many people there speak it. (C)
+- **Russian is a language here, not a country.** Write "Russian-speaking", and never mean Russian people by it. We do not promote anything Russian. (C)
+
 ## Names of Songs
 - The artist comes first: "Darude – Sandstorm". Inside a sentence, "Sandstorm" by Darude is fine too. (C)
 - If several artists share a song, a sentence names only the first one. Tables and play buttons keep the full name. (C)
@@ -52,7 +56,7 @@ Readers leave when a text sounds like a machine. One sign can be a coincidence, 
 | Filling words at the start | "Additionally", "Moreover", "It's worth noting that" | Start with the fact |
 | Sounds like a chat | "I hope this helps", "Let me know" | Leave it out |
 
-The words are English, the signs are the same in Russian.
+The example words are English. The signs are the same in every language we write in.
 
 ## Before It Is Published
 1. **Write** with the facts and this file.
