@@ -1,27 +1,40 @@
 ---
+import { articles } from "../articles";
 import Header from "../components/Header.astro";
+import Picker from "../components/Picker.astro";
+import Player from "../components/Player.astro";
 import Track from "../components/Track.astro";
 import Page from "../layouts/Page.astro";
+
+const [newest] = articles;
 ---
 <Page title="M14N – Good music your feed forgot" description="Great songs that never made it to the top, or that nobody plays any more. Articles you can listen to while you read.">
   <Header />
   <main>
     <h1>Good music your feed forgot</h1>
-    <p class="lead">Some great songs never made it to the top. Others were everywhere for a summer, and then nobody played them again. I dig them out and share the good ones here.</p>
-    <a class="button" href="/blog/">Read our blog</a>
+    <p class="lead">Choose a genre and a year. You get songs you probably know, and some you may have missed.</p>
+    <Picker />
+    <section>
+      <h2>New in the blog</h2>
+      <article>
+        <h2><a href={newest.url}>{newest.title}</a></h2>
+        <p>{newest.description}</p>
+      </article>
+      <a class="button" href="/blog/">Read our blog</a>
+    </section>
     <div class="columns">
       <section>
         <h2>Right now</h2>
         <ol>
           <Track number="A1" title="Blog" href="/blog/">Songs you missed and songs you forgot. Listen while you read.</Track>
-          <Track number="A2" title="An API for developers" href="https://dev.m14n.com">Best songs by genre and period, trends, and who worked with whom. Free to try.</Track>
+          <Track number="A2" title="Videos">Short ones, for the way home. On <a href="https://www.instagram.com/m14n_music/">Instagram</a> and <a href="https://www.youtube.com/@m14n_music">YouTube</a>.</Track>
+          <Track number="A3" title="An API for developers" href="https://dev.m14n.com">Best songs by genre and period, trends, and who worked with whom. Free to try.</Track>
         </ol>
       </section>
       <section>
         <h2>Coming soon</h2>
         <ol>
-          <Track number="B1" title="Videos">Short ones, for the way home. On <a href="https://www.instagram.com/m14n_music/">Instagram</a> and <a href="https://www.youtube.com/@m14n_music">YouTube</a>.</Track>
-          <Track number="B2" title="An app">Pick a genre and a few years, and get your list. An early version is already running.</Track>
+          <Track number="B1" title="An app">Pick a genre and a few years, and get your list. An early version is already running.</Track>
         </ol>
       </section>
     </div>
@@ -30,5 +43,6 @@ import Page from "../layouts/Page.astro";
       <p>M14N stands for Music Malfunction, and it's built by one person. Got an idea? Missing a song? Found a mistake? Write to me: <a href="mailto:contact@m14n.com">contact@m14n.com</a></p>
     </section>
   </main>
+  <Player />
   <footer>M14N – Music Malfunction <a href="https://github.com/adjorno/m14n">GitHub</a> <a href="https://discord.gg/VXXsFqQPmK">Discord for developers</a> <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
 </Page>

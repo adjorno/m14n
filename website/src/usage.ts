@@ -13,7 +13,7 @@ function isInternal() {
 }
 
 function linkKind(link: HTMLAnchorElement) {
-  if (link.closest(".listen")) return "song";
+  if (link.closest(".listen, .picker")) return "song";
   return link.href.includes("m14n_music") ? "channel" : "other";
 }
 
@@ -27,6 +27,13 @@ function countClick({ target }: Event) {
   if (!link || link.origin === location.origin) return;
   const name = link.ariaLabel ?? link.textContent?.trim();
   posthog.capture("link clicked", { link: link.href, name, kind: linkKind(link) });
+}
+
+function countChoice({ target }: Event) {
+  const picker = target instanceof Element && target.closest(".picker");
+  if (!picker) return;
+  const [genre, year] = [...picker.querySelectorAll("select")].map(({ value }) => value);
+  posthog.capture("songs chosen", { genre, year });
 }
 
 export function start(projectToken: string) {
@@ -49,4 +56,5 @@ export function start(projectToken: string) {
   posthog.register({ channel: "website", internal: isInternal() });
   posthog.capture("$pageview");
   document.addEventListener("click", countClick);
+  document.addEventListener("change", countChoice);
 }
