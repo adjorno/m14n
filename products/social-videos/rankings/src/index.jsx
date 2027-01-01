@@ -22,16 +22,19 @@ const RANKINGS = files
         return [video, { ...video, id: `${id}-portrait`, portrait: true }];
     });
 
+const ERAS_PORTRAIT = {
+    id: 'eras-portrait',
+    portrait: true,
+    data: stretch(eras, SECONDS['eras-portrait']),
+    title: 'Greatest artists of every era',
+    photoBeside: true,
+    subtitle: 'Weeks in the top 10 with own songs, fading over time',
+};
+
 const VIDEOS = [
     ...RANKINGS,
-    {
-        id: 'eras-portrait',
-        portrait: true,
-        data: stretch(eras, SECONDS['eras-portrait']),
-        title: 'Greatest artists of every era',
-        photoBeside: true,
-        subtitle: 'Weeks in the top 10 with own songs, fading over time',
-    },
+    ERAS_PORTRAIT,
+    { ...ERAS_PORTRAIT, id: 'eras-tiktok', forTikTok: true },
     { id: 'eras', data: eras, title: 'Greatest artists of every era' },
     {
         id: 'hits-portrait',
