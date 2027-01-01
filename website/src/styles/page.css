@@ -6,7 +6,7 @@ h2 { margin: 0 0 16px; font-size: 28px; line-height: 1.2; }
 p { max-width: 48ch; margin: 0 0 16px; }
 b { font-weight: 600; }
 small { display: block; }
-small, .artist, .number, li p, footer { color: var(--textDim); font-size: 16px; }
+small, .date, .artist, .number, li p, footer { color: var(--textDim); font-size: 16px; }
 a { color: inherit; text-underline-offset: 4px; }
 a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 
@@ -48,10 +48,14 @@ li div > a { font-weight: 600; text-decoration: underline 2px var(--main); }
 footer { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 24px 0 40px; border-top: 1px solid var(--line); }
 
 @media (max-width: 700px) {
+  h1 { margin-top: 56px; }
+  main > section, .columns { margin-top: 64px; }
+}
+
+@media (max-width: 540px) {
   header { flex-wrap: wrap; }
+  header::after { content: ""; width: 100%; }
   nav { display: contents; }
   nav > a { order: 1; margin-top: 20px; }
   nav > a:first-child { margin-right: auto; }
-  h1 { margin-top: 56px; }
-  main > section, .columns { margin-top: 64px; }
 }

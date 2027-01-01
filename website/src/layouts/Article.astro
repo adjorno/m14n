@@ -1,22 +1,35 @@
 ---
 import Header from "../components/Header.astro";
 import Player from "../components/Player.astro";
+import PublishDate from "../components/PublishDate.astro";
 import { filterUrl } from "../tags";
 import Page from "./Page.astro";
 import "../styles/article.css";
 
 const { article } = Astro.props;
+const forSearchEngines = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: article.title,
+  description: article.description,
+  datePublished: article.date,
+  url: new URL(Astro.url.pathname, Astro.site),
+}).replaceAll("<", "\\u003c");
 ---
 <Page title={article.title} description={article.description}>
   <Header />
   <main class="article">
     <h1>{article.title}</h1>
-    <p class="tags">
-      <a href={filterUrl({ genre: article.genre })}>{article.genre}</a>
-      <a href={filterUrl({ decade: article.decade })}>{article.decade}</a>
-    </p>
+    <p class="date"><PublishDate date={article.date} /></p>
+    {(article.genre || article.decade) && (
+      <p class="tags">
+        {article.genre && <a href={filterUrl({ genre: article.genre })}>{article.genre}</a>}
+        {article.decade && <a href={filterUrl({ decade: article.decade })}>{article.decade}</a>}
+      </p>
+    )}
     <slot />
   </main>
   <footer>M14N – Music Malfunction <a href="https://dev.m14n.com/privacy">Privacy</a></footer>
   <Player />
+  <script is:inline type="application/ld+json" set:html={forSearchEngines} />
 </Page>

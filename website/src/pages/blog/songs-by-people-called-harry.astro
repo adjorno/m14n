@@ -1,0 +1,127 @@
+---
+import Play from "../../components/Play.astro";
+import Reply from "../../components/Reply.astro";
+import Songs from "../../components/Songs.astro";
+import ArticlePage from "../../layouts/Article.astro";
+import { songName, type Song } from "../../songs";
+
+export const article = {
+  title: "Harry Potter, Harry Da Souza, Harry Styles: who else?",
+  description: "Harry Styles, another Harry whose name is just as big, and everyone else called Harry that I found in our charts since 1958. With a playlist.",
+  date: "2027-01-01",
+};
+
+const hot100 = "Hot 100";
+const songs: Song[] = [
+  { year: 2022, title: "As It Was", artist: "Harry Styles", weeks: 61, best: 1, chart: hot100, audio: "nujn6wbr-e8", spotify: "4Dvkj6JhhA12EX05fT7y2e", apple: "1615584999?i=1615585008", why: "15 weeks at number 1, in 2022." },
+  { year: 2012, title: "What Makes You Beautiful", artist: "One Direction", weeks: 34, best: 4, chart: hot100, audio: "d57qSDCxVA4", spotify: "4cluDES4hQEUhmXj6TXkSo", apple: "505055768?i=505055781", why: "Harry Styles is one of the singers. It was the first song by One Direction in the Hot 100, and the one that stayed longest." },
+  { year: 1979, title: "Please Don't Go", artist: "KC and the Sunshine Band", weeks: 26, best: 1, chart: hot100, audio: "u6OH45sPUrI", spotify: "4zoZQvmST8gliv9S9L8lUw", apple: "1469202807?i=1469204264", why: "It entered the Hot 100 in August 1979 and got to number 1 in the first week of January 1980. That made it the first number 1 of the 1980s." },
+  { year: 1980, title: "Call Me", artist: "Blondie", weeks: 25, best: 1, chart: hot100, audio: "tykf2xYPNdc", spotify: "7HKxTNVlkHsfMLhigmhC0I", apple: "724177327?i=724177451", why: "The singer is Debbie Harry. Six weeks at number 1 in April and May 1980, and one of four number ones for Blondie." },
+  { year: 1981, title: "Backfired", artist: "Debbie Harry", weeks: 10, best: 43, chart: hot100, audio: "vRFODoDIQ9I", spotify: "2BRTt2EUyjI5ckBtwZzN8v", apple: "1629181741?i=1629181837", why: "Debbie Harry without the band, two months after Blondie's \"Rapture\" left the Hot 100. In 1987, \"In Love With Love\" was number 1 of the club chart." },
+  { year: 1982, title: "Sweet Baby", artist: "Harry Ray", weeks: 12, best: 37, chart: "R&B", audio: "djw-7bw4g-M", spotify: "1YtWK47GbCskjI9sl1Tr93", why: "Harry Ray is the Ray in Ray, Goodman & Brown. The trio got to number 5 of the Hot 100 in 1980 with \"Special Lady\". \"Sweet Baby\" is Harry Ray alone, in the R&B chart." },
+  { year: 1971, title: "Without You", artist: "Nilsson", weeks: 19, best: 1, chart: hot100, audio: "OpdFmZFge5g", spotify: "6MrILERJLA3Jcq0E9poZsp", apple: "304815001?i=304815013", why: "The first name is Harry, but the chart only said Nilsson. Four weeks at number 1 in early 1972. The band Badfinger had recorded the song first, in 1970." },
+  { year: 1974, title: "Cat's In The Cradle", artist: "Harry Chapin", weeks: 19, best: 1, chart: hot100, audio: "jmhoOp2fUzg", spotify: "2obblQ6tcePeOEVJV6nEGD", apple: "40286674?i=40286679", why: "Number 1 for one week, right before Christmas 1974. Harry Chapin had seven songs in the Hot 100." },
+  { year: 1958, title: "The Little Drummer Boy", artist: "The Harry Simeone Chorale", weeks: 28, best: 13, chart: hot100, audio: "hrCvwzVL1X0", spotify: "64YiJseVzuYulF2C7wMfMZ", apple: "1539981128?i=1539981403", why: "Harry Simeone directed this choir. The song was in the Hot 100 at five Christmases in a row, from 1958 to 1962." },
+  { year: 1994, title: "(I Could Only) Whisper Your Name", artist: "Harry Connick, Jr.", weeks: 20, best: 67, chart: hot100, audio: "0afFcd5oiKM", spotify: "68EKUNtzGVapUS30PJDVKs", apple: "157396839?i=157397765", why: "20 weeks in the Hot 100, from October 1994 to March 1995." },
+  { year: 1980, title: "Underwater", artist: "Harry Thumann", weeks: 23, best: 17, chart: "Club", audio: "qYxSNIIdfP4", spotify: "6Kx8BnlhpywATbzjFNKgW1", apple: "277854627?i=277854779", why: "An electronic producer from Germany. It was in the club chart from August 1980 until January 1981. Much later, it was in the video game Grand Theft Auto IV." },
+];
+const songCalled = (title: string) => songs.find((song) => song.title === title)!;
+const asItWas = songCalled("As It Was");
+const pleaseDontGo = songCalled("Please Don't Go");
+const inNumbers = [
+  { what: "Number ones", styles: 3, casey: 5 },
+  { what: "Songs", styles: 34, casey: 14 },
+  { what: "Weeks", styles: 331, casey: 188 },
+  { what: "First song", styles: 2017, casey: 1975 },
+];
+const moreHarrys = [
+  { year: 1958, harry: "Harry Robinson", group: "Lord Rockingham's XI", song: "Fried Onions", best: 96 },
+  { year: 1961, harry: "Harry Boyle", group: "The Echoes", song: "Baby Blue", best: 12 },
+  { year: 1961, harry: "Harry Green", group: "The Edsels", song: "Rama Lama Ding Dong", best: 21 },
+  { year: 1961, harry: "Harry James", group: "The Rays", song: "Magic Moon (Clair De Lune)", best: 49 },
+  { year: 1962, harry: "Harry Womack", group: "The Valentinos", song: "Lookin' For A Love", best: 72 },
+  { year: 1964, harry: "Harry Dunn", group: "The Hullaballoos", song: "I'm Gonna Love You Too", best: 56 },
+  { year: 1967, harry: "Harry Vanda", group: "The Easybeats", song: "Friday On My Mind", best: 16 },
+  { year: 1968, harry: "Harry Mills", group: "The Mills Brothers", song: "Cab Driver", best: 23 },
+  { year: 1969, harry: "Harry Elston", group: "The Friends Of Distinction", song: "Grazing In The Grass", best: 3 },
+  { year: 1969, harry: "Harry Sandler", group: "Orpheus", song: "Can't Find The Time", best: 80 },
+  { year: 1969, harry: "Harry Compton", group: "The Compton Brothers", song: "Haunted House", best: 11, chart: "country chart" },
+  { year: 1973, harry: "Harry Williams", group: "Bloodstone", song: "Natural High", best: 10 },
+  { year: 1976, harry: "Harry Stinson", group: "Silver", song: "Wham Bam (Shang-A-Lang)", best: 16 },
+  { year: 1985, harry: "Harry Belafonte", group: "USA For Africa", song: "We Are The World", best: 1 },
+  { year: 1987, harry: "Harry Travers", group: "Hipsway", song: "The Honeythief", best: 19 },
+  { year: 1989, harry: "Harry Bowens", group: "Was (Not Was)", song: "Walk The Dinosaur", best: 7 },
+  { year: 1991, harry: "Harry James", group: "Thunder", song: "Dirty Love", best: 55 },
+  { year: 1992, harry: "Harry Rushakoff", group: "Concrete Blonde", song: "Ghost Of Texas Ladies' Man", best: 2, chart: "alternative chart" },
+  { year: 1997, harry: "Harry Hamer", group: "Chumbawamba", song: "Tubthumping", best: 6 },
+  { year: 2000, harry: "Harry McGilberry", group: "The Temptations", song: "I'm Here", best: 40, chart: "R&B chart" },
+  { year: 2001, harry: "Durdy Harry", group: "Durdy Harry & Killa C", song: "Whae Da' Freaks", best: 26, chart: "rap chart" },
+  { year: 2003, harry: "Harry \"Choo Choo\" Romero", group: "with Jessica Eve", song: "Calling Me", best: 55, chart: "club chart" },
+  { year: 2010, harry: "Harry Judd", group: "McFly", song: "Shine A Light", best: 15, chart: "European chart" },
+  { year: 2014, harry: "Harry West", group: "Wild Cub", song: "Thunder Clatter", best: 16, chart: "alternative chart" },
+  { year: 2018, harry: "Harry", group: "Superorganism", song: "Everybody Wants To Be Famous", best: 29, chart: "alternative chart" },
+  { year: 2021, harry: "Harry Breen", group: "Crawlers", song: "Come Over (Again)", best: 25, chart: "rock chart" },
+  { year: 2022, harry: "Harry Draper", group: "Seafret", song: "Atlantis", best: 98, chart: "Canadian chart" },
+];
+const bornHarry = [
+  { year: 1958, name: "Bing Crosby", born: "Harry Lillis Crosby Jr.", page: "Bing_Crosby", song: "White Christmas", best: 12, weeks: 49 },
+  { year: 1970, name: "Michael Parks", born: "Harry Samuel Parks", page: "Michael_Parks", song: "Long Lonesome Highway", best: 20, weeks: 12 },
+  { year: 1976, name: "Cliff Richard", born: "Harry Rodger Webb", page: "Cliff_Richard", song: "Devil Woman", best: 6, weeks: 22 },
+  { year: 2013, name: "Baauer", born: "Harry Bauer Rodrigues", page: "Baauer", song: "Harlem Shake", best: 1, weeks: 20 },
+  { year: 2021, name: "Masked Wolf", born: "Harry Michael", page: "Masked_Wolf", song: "Astronaut In The Ocean", best: 6, weeks: 28 },
+  { year: 2023, name: "HARBER", born: "Harry Berman", page: "Harber_(DJ)", song: "Medicine", best: 10, weeks: 11, chart: "dance radio chart" },
+];
+---
+<ArticlePage article={article}>
+  <p>Two Harrys are huge on TV: Harry Potter, and Harry Da Souza from MobLand. But what about music? How many Harrys can you list? I can name Harry Styles off the top of my head. Anyone else?</p>
+
+  <h2>Harry Styles</h2>
+  <p>Yes, of course. But Harry Styles is the name we all know, so we start there.</p>
+  <p>One Direction was formed on July 23, 2010. From Harry Styles' birthday to that day, it was 6,016 days. From that day to January 11, 2027, it is 6,016 days again. That makes it half a life in public. The idea is from <a href="https://x.com/DirtySweetStyle/status/2012572756160721056">DirtySweetStyle on X</a>, a fan.</p>
+  <p>In the Hot 100, those years are 29 songs with One Direction and 34 solo songs. Three of the solo songs were number 1: "Watermelon Sugar", "As It Was" and "Aperture".</p>
+  <div class="inline"><Play video={asItWas.audio} song={songName(asItWas)} wide /></div>
+
+  <h2>Harry Wayne Casey</h2>
+  <p>This name is just as big. It comes from another generation. Maybe you know the initials better: KC, the singer of KC and the Sunshine Band. Five of their songs were number 1 of the Hot 100: "Get Down Tonight" and "That's The Way (I Like It)" in 1975, "Shake Your Booty" in 1976, "I'm Your Boogie Man" in 1977 and "Please Don't Go" in 1980.</p>
+  <div class="inline"><Play video={pleaseDontGo.audio} song={songName(pleaseDontGo)} wide /></div>
+  <table>
+    <thead><tr><th>In the Hot 100</th><th>Harry Styles, solo</th><th>KC and the Sunshine Band</th></tr></thead>
+    <tbody>{inNumbers.map(({ what, styles, casey }) => <tr><td>{what}</td><td class="count">{styles}</td><td class="count">{casey}</td></tr>)}</tbody>
+  </table>
+  <p>The weeks are from two different times. A number 1 from 1975 to 1980 stayed in the Hot 100 for 22 weeks on average. One from 2017 to 2025 stayed for 36. The songs by One Direction, and those KC made without the band, are not in the table.</p>
+
+  <h2>My playlist of the top Harrys</h2>
+  <p>After these two come Harry Chapin, Harry Nilsson, Harry Ray, Harry Simeone, Harry Connick, Jr. and Harry Thumann. Debbie Harry is here with Blondie and solo. Yes, that Harry is a last name. I count it anyway.</p>
+  <Songs songs={songs} />
+
+  <h2>Your turn</h2>
+  <p>Which Harry did we forget?</p>
+  <Reply {...article} />
+
+  <h2>Who else?</h2>
+  <p>To be complete, here are the other {moreHarrys.length} I found, each with one song and its best place. If I don't name a chart, it is the Hot 100.</p>
+  <ul>
+    {moreHarrys.map(({ year, harry, group, song, best, chart }) => (
+      <li><b>{harry}</b>, {group}: "{song}", number {best}{chart && ` of the ${chart}`} ({year})</li>
+    ))}
+  </ul>
+
+  <h2>Born Harry, known as someone else</h2>
+  <p>Do these six count? You decide.</p>
+  <ul>
+    {bornHarry.map(({ year, name, born, page, song, best, weeks, chart }) => (
+      <li><b>{name}</b>, born <a href={`https://en.wikipedia.org/wiki/${page}`}>{born}</a>: "{song}", number {best}{chart && ` of the ${chart}`}, {weeks} weeks ({year})</li>
+    ))}
+  </ul>
+
+  <h2>How I counted</h2>
+  <ul>
+    <li>I searched our charts since 1958 for artists called Harry, and for bands with a Harry in them. I only took people I could confirm, and only songs from their time in the band.</li>
+    <li>In the playlist, each artist has the song with the most points in the Hot 100: 100 points for a week at number 1, 99 for a week at number 2, and so on. Harry Ray alone and Harry Thumann were not in the Hot 100, so their songs are from other charts.</li>
+    <li>In the two lists, I took the song with the best place in the Hot 100. If there was none, I took another chart.</li>
+    <li>The year is the one in which the song first entered the chart. For the number ones of KC and the Sunshine Band in the text, it is the year at number 1.</li>
+    <li>"White Christmas" comes back to the Hot 100 in many years. I added all its weeks.</li>
+    <li>The Hot 100 started in August 1958. Harry Belafonte's <a href="https://en.wikipedia.org/wiki/Day-O_(The_Banana_Boat_Song)">"Day-O"</a> was a hit in 1957, so it is missing here.</li>
+    <li>All numbers are from the day I wrote this.</li>
+  </ul>
+</ArticlePage>
