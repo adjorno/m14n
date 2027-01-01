@@ -13,7 +13,7 @@ The places where people can find us. The list can grow. (C)
 | Instagram | Portrait videos of up to 3 minutes |
 | YouTube Shorts | Portrait videos under 60 seconds, because of the music |
 | YouTube | Landscape videos. First test 3 to 5 minutes, then 10 to 12 (P) |
-| Telegram | The bot can answer, the channels can only post. English and Russian |
+| Telegram | The bot can answer, the channels can only post. One channel each in English, Ukrainian and Russian |
 | X | |
 | TikTok | |
 | Threads | |
