@@ -73,7 +73,7 @@ Every channel sends the same kind of event when someone really uses something: w
 
 | Channel | Event | Sent by |
 |---|---|---|
-| Blog and start page | Page opened, song played, link clicked (#425) | The website |
+| Blog and start page | Page opened, song played, link clicked (#425), genre and year chosen (#513) | The website |
 | App | Song or list opened | The backend |
 | Developers | How many used the API, how many requests they made, and whether from our developer site or their own program, as totals of each day | The backend |
 | App and developers | How many IDs are new and how many returned, as a total of each day | The backend |
