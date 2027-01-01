@@ -33,9 +33,10 @@ npm run render -- artists-portrait out/test.png 40
 ## Plan a new ranking
 
 1. **Definition:** say in one sentence who counts, for example "at least 5 weeks at number 1". Show it in the video. If it needs more than one sentence, it is too complicated.
-2. **Data:** check that nobody important is missing. Correct what changes the top 10.
-3. **List:** before making a video, write down all leaders in order and how long each one leads, well-known names that are left out, and names that look odd. The maintainer checks this list.
-4. **Quick draft,** then the final version, then the music.
+2. **Years:** start where the charts of the ranking start and run until now. Or show one range on purpose, usually exactly one decade, such as the 90s. Do not stop in another year, such as 1996 to 2010, unless the maintainer chose that range.
+3. **Data:** check that nobody important is missing. Correct what changes the top 10.
+4. **List:** before making a video, write down all leaders in order and how long each one leads, well-known names that are left out, and names that look odd. The maintainer checks this list.
+5. **Quick draft,** then the final version, then the music.
 
 Three numbers can be changed: the minimum, the points for each place and the loss per month. Change them when the video is dull or the list looks odd, not to help a certain artist or song. "Greatest" is our opinion, but the rule is clear, so people can argue about it.
 
@@ -85,7 +86,8 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 **Picture**
 - Only the name of the artist next to a bar. A second line that changes all the time cannot be read.
 - In portrait, only a photo of the leader is at the bottom. Text next to it that changes all the time was too much, and the top bar already has the name.
-- In portrait, the layout uses the whole height and keeps 180 px free on the right for the buttons of the apps (`COVERED` in `src/Portrait.jsx`). Their caption covers about 320 px at the bottom, which is an estimate. Check with a private upload before publishing.
+- In portrait, everything stays in the area that Instagram leaves free (`FREE` in `src/Portrait.jsx`). It was measured on screenshots of an iPhone and an Android phone on 2026-12-31: Instagram covers about 240 px at the top, the right side from 920 px on in the lower part, and the bottom from about 1580 px on. The iPhone also cuts off 49 px on each side.
+- The year and the logo stay at the top right, and the photo stays at the bottom right, left of the buttons. With `photoBeside`, the photo is next to the last bars. This only works if these bars and names stay short, as in `eras-portrait`. In all other videos the photo is below the bars.
 - A photo of the leader is recognized faster than a name. The files are in `public/artists` and stay out of Git. `src/data/photos.json` has the file name on Wikimedia Commons, the author and the license of each one. Name the authors in the description of a published video.
 - For a band, the singer alone is easier to recognize than a picture of the whole stage. Check that the photo shows the right person, because names are not unique.
 - The background is the same everywhere. A blurred photo behind the bottom part left a visible line.

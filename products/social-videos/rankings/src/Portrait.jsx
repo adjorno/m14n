@@ -7,13 +7,14 @@ import { COLOR, DECADE, fontFamily, heading, numbers, shorten, titleSize } from 
 import { Outro } from './Outro';
 import { FPS, INTRO, OUTRO, partAt, rowsAt, TITLE, weekAt } from './timing';
 
-const LEFT = 60;
-const WIDTH = 760;
-const TOP = 340;
-const PHOTO = 280;
-// The apps show their buttons on the right. Their caption covers about 320 pixels at the bottom, which is not kept free.
-const COVERED = { bottom: 70, right: 180 };
-const CHART = 1920 - TOP - COVERED.bottom - PHOTO - 30;
+// Instagram covers the top, the bottom and the lower right with its own elements, and tall phones cut off the sides
+const FREE = { top: 270, left: 100, right: 980, besideButtons: 885 };
+const LEFT = FREE.left;
+const WIDTH = 680;
+const TOP = 500;
+// Beside the last bars, the photo only fits if these bars and their names stay short
+const BELOW = { chart: 920, photo: 250, photoBottom: 1685, name: 34 };
+const BESIDE = { chart: 1070, photo: 215, photoBottom: 1630, name: 25 };
 
 // Guests are left out when the line would not fit
 const artistNextTo = ({ name, artist }) => {
@@ -21,8 +22,8 @@ const artistNextTo = ({ name, artist }) => {
     return shorten(artist.length > space ? artist.split(' Featuring ')[0] : artist, space);
 };
 
-const Row = ({ item, value, place, scale, places }) => {
-    const ROW = CHART / places;
+const Row = ({ item, value, place, scale, places, layout }) => {
+    const ROW = layout.chart / places;
     const BAR = ROW * 0.46;
     const opacity = interpolate(place, [places - 0.8, places - 0.05], [1, 0], {
         extrapolateLeft: 'clamp',
@@ -51,7 +52,7 @@ const Row = ({ item, value, place, scale, places }) => {
                     whiteSpace: 'nowrap',
                 }}
             >
-                {shorten(item.name, item.artist ? 30 : 34)}
+                {shorten(item.name, item.artist ? 30 : layout.name)}
                 {item.artist && (
                     <span style={{ marginLeft: 16, fontSize: ROW * 0.27, fontWeight: 400, color: COLOR.dim }}>
                         {artistNextTo(item)}
@@ -108,7 +109,8 @@ const Photos = ({ part: { leader, before, since }, style }) => {
     );
 };
 
-export const Portrait = ({ data, title, places = 10 }) => {
+export const Portrait = ({ data, title, places = 10, photoBeside = false }) => {
+    const layout = photoBeside ? BESIDE : BELOW;
     const { durationInFrames } = useVideoConfig();
     const frame = useCurrentFrame();
     const outro = (frame - durationInFrames) / FPS + OUTRO;
@@ -119,19 +121,20 @@ export const Portrait = ({ data, title, places = 10 }) => {
     const year = data.dates[Math.floor(weekAt(data.at, second))].slice(0, 4);
     return (
         <AbsoluteFill style={{ background: COLOR.background, fontFamily, color: COLOR.text }}>
-            <div style={{ position: 'absolute', left: LEFT, top: 90, width: 660 }}>
+            <div style={{ position: 'absolute', left: LEFT, top: FREE.top + 4, width: 590 }}>
                 <div
                     style={{
                         ...heading,
-                        fontSize: titleSize(title, { normal: 72, long: 62 }),
+                        fontSize: titleSize(title, { normal: 66, long: 58 }),
                         lineHeight: 1.08,
                         letterSpacing: -2,
+                        textWrap: 'balance',
                     }}
                 >
                     {title}
                 </div>
             </div>
-            <div style={{ position: 'absolute', right: 60, top: 86, textAlign: 'right' }}>
+            <div style={{ position: 'absolute', right: 1080 - FREE.right, top: FREE.top, textAlign: 'right' }}>
                 <div style={{ ...numbers, fontSize: 128, lineHeight: 1, letterSpacing: -5 }}>{year}</div>
                 <Logo height={52} color={COLOR.accent} style={{ margin: '14px -4px 0 auto' }} />
             </div>
@@ -140,23 +143,23 @@ export const Portrait = ({ data, title, places = 10 }) => {
                     position: 'absolute',
                     top: TOP,
                     width: 1080,
-                    height: CHART,
+                    height: layout.chart,
                     overflow: 'hidden',
                     isolation: 'isolate',
                 }}
             >
                 {rows.map((row) => (
-                    <Row key={row.item.name + row.item.artist} {...row} scale={scale} places={places} />
+                    <Row key={row.item.name + row.item.artist} {...row} scale={scale} places={places} layout={layout} />
                 ))}
             </div>
             <Photos
                 part={part}
                 style={{
                     position: 'absolute',
-                    right: COVERED.right,
-                    bottom: COVERED.bottom,
-                    width: PHOTO,
-                    height: PHOTO,
+                    right: 1080 - FREE.besideButtons,
+                    bottom: 1920 - layout.photoBottom,
+                    width: layout.photo,
+                    height: layout.photo,
                     borderRadius: 24,
                     objectFit: 'cover',
                     objectPosition: '50% 20%',
