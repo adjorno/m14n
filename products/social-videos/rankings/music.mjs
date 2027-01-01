@@ -81,11 +81,13 @@ const sameName = (a, b) => a.normalize() === b.normalize();
 const inSeconds = (time) => time.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
 
 const { durationInSeconds: length } = await getVideoMetadata(video);
-const source = new URL(`src/data/${id.replace('-portrait', '')}.json`, import.meta.url);
+const ranking = id.replace(/-(portrait|tiktok)$/, '');
+const source = new URL(`src/data/${ranking}.json`, import.meta.url);
 const numbers = JSON.parse(fs.readFileSync(source));
 const landscape = JSON.parse(fs.readFileSync(new URL('landscape.json', import.meta.url)));
-const isPortrait = id.endsWith('-portrait');
-const stretched = SECONDS[id] ? stretch(numbers, SECONDS[id]) : numbers;
+const isPortrait = ranking !== id;
+const seconds = SECONDS[id.replace('-tiktok', '-portrait')];
+const stretched = seconds ? stretch(numbers, seconds) : numbers;
 const data = isPortrait ? stretched : inLandscape(stretched, landscape[id]);
 const mix = new Float32Array(Math.ceil(length * RATE) * 2);
 const files = fs.readdirSync(folder);
@@ -95,7 +97,8 @@ const screens = screensOf(data);
 const { intro } = screens;
 const played = new Map();
 const parts = partsOf(data);
-for (const [i, { leader, from, song: chosen }] of parts.entries()) {
+for (const [i, { leader, from, song }] of parts.entries()) {
+    const chosen = song ?? landscape[ranking]?.[i]?.song;
     const part = { name: leader.name, from: i ? intro + from : screens.music, to: i + 1 < parts.length ? intro + parts[i + 1].from : length };
     const time = `${part.name}: ${part.from.toFixed(1)} to ${part.to.toFixed(1)} s`;
     const choice = songs.find(({ name, song }) => (leader.artist ? song : name) === part.name && (!chosen || song === chosen));

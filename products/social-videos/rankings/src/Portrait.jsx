@@ -17,6 +17,8 @@ const SHORT = { chart: 735, photo: 270, photoBottom: 1530, name: 34, places: 7 }
 // Beside the last bars, the photo only fits if these bars and their names stay short
 const BELOW = { chart: 920, photo: 250, photoBottom: 1685, name: 34 };
 const BESIDE = { chart: 1070, photo: 215, photoBottom: 1630, name: 25 };
+// TikTok covers more of the bottom than Instagram
+const TIKTOK = { ...BESIDE, chart: 950, photo: 205, photoBottom: 1500, intro: 0.88, outro: 0.84 };
 
 // Guests are left out when the line would not fit
 const artistNextTo = ({ name, artist }) => {
@@ -88,8 +90,8 @@ const Row = ({ item, value, place, scale, places, layout }) => {
     );
 };
 
-export const Portrait = ({ data, title, photoBeside = false }) => {
-    const layout = data.format === 'short' ? SHORT : photoBeside ? BESIDE : BELOW;
+export const Portrait = ({ data, title, photoBeside = false, forTikTok = false }) => {
+    const layout = data.format === 'short' ? SHORT : forTikTok ? TIKTOK : photoBeside ? BESIDE : BELOW;
     const { places = 10 } = layout;
     const screens = screensOf(data);
     const { durationInFrames } = useVideoConfig();
@@ -146,8 +148,8 @@ export const Portrait = ({ data, title, photoBeside = false }) => {
                     objectPosition: '50% 20%',
                 }}
             />
-            {frame < screens.title * FPS && <Intro second={frame / FPS} title={title} music={screens.music} />}
-            {outro >= 0 && <Outro second={outro} />}
+            {frame < screens.title * FPS && <Intro second={frame / FPS} title={title} music={screens.music} scale={layout.intro} />}
+            {outro >= 0 && <Outro second={outro} scale={layout.outro} />}
         </AbsoluteFill>
     );
 };
