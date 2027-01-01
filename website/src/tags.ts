@@ -2,8 +2,9 @@ export type Article = {
   title: string;
   description: string;
   date: string;
-  genre: string;
-  decade: string;
+  /** Leave out the genre or the decade if the songs come from several. The article is then only under "All". */
+  genre?: string;
+  decade?: string;
   /** The address of our post on X about the article. The button "Tell me on X" appears once it is filled in. */
   postOnX?: string;
 };
