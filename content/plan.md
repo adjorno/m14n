@@ -10,8 +10,8 @@ One after another. When one is done, it is removed and the next one comes in.
 | | Step | To decide | Issue |
 |---|---|---|---|
 | 1 | **See what works:** count the readers of our articles with PostHog (C), and write down the numbers of our videos | When an engineer starts | #425 |
-| 2 | **First YouTube Short:** rock songs of the 2000s, under 60 seconds (P) | Which music | #224 |
-| 3 | **First long YouTube video:** the greatest artists of every era, landscape (P) | Which music | #224 |
+| 2 | **First YouTube Short:** rock songs of the 2000s, under 60 seconds (C). In work | Which songs to leave out | #224 |
+| 3 | **First long YouTube video:** the greatest artists of every era, landscape (P) | Whether we start with this video | #224 |
 | 4 | **Next article:** rap of the early 1990s, or the biggest artists since 1958 (P) | The topic | #383 |
 
 Small things that are still open: the profiles of our channels (#360), Google Search Console, and whether AI crawlers may read our pages.
@@ -67,3 +67,4 @@ Followers alone say little. Search results take months, so do not judge them aft
 ## Our Limits
 - Free solutions first. Money is fine if the result justifies it.
 - A blocked or muted post is acceptable, a blocked account is not.
+- **Music on YouTube:** our videos contain the real songs (C, 2027-01-01). Shorts stay under 60 seconds, because a longer one is blocked worldwide as soon as a music owner claims a song. We upload privately first and look at the result of the copyright check.
