@@ -87,10 +87,10 @@ export const shortLeads = (items, weeks, seconds) => {
     return cumulative(soft.map((x) => (x * seconds) / total));
 };
 
-// Every part of the video lasts between `shortest` and `longest` seconds
-export const evenParts = (data, shortest, longest) => {
+// Every part of the video lasts between `shortest` and `longest` seconds. Songs in `withoutPart` lead without an own one.
+export const evenParts = (data, shortest, longest, withoutPart = []) => {
     const weeks = data.at.length;
-    const found = partsOf(data);
+    const found = partsOf(data).filter(({ leader }) => !withoutPart.includes(leader.name));
     const starts = found.map(({ from }) => Math.floor(weekAt(data.at, from)));
     const parts = starts.map((from, i) => ({ from, to: starts[i + 1] ?? weeks - 1 }));
     const secondsOf = (at, { from, to }) => at[to] - at[from];
