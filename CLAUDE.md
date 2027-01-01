@@ -1,0 +1,51 @@
+# M14N
+
+The most important rules. Keep this file short: details belong in the files listed at the end.
+
+## Ask First
+- The maintainer is the source of truth for this project. Do not assume: ask.
+- Until the maintainer lifts this rule, make no changes without explicit agreement. This covers edits, commits, pushes, dependency changes, deployments and closing issues or PRs.
+- Reading and investigating is always fine.
+- When code, docs and intent disagree, point it out and ask which is right.
+
+## This Repository Is Public
+- Never write secrets, tokens, keys, personal data, or paths and names from a personal machine into it.
+- Never ask for secrets in chat. Say where the maintainer should put them.
+
+## Messages
+- Be concise but specific. Each message must make sense on its own.
+- For every step the maintainer has to do, name the device, the application and the exact window, tab or button.
+- Repeat a link or location instead of referring to an earlier message.
+
+## Who Does What for Content
+Decided by the maintainer on 2027-01-01. Each role is a long-running session and is found by its title.
+
+| Session | Task |
+|---|---|
+| **Content Creator** | Plans content with the maintainer, gives out tasks, checks the results |
+| **Video History Progress** | Ranking videos: data, songs, photos, Edits |
+| **Blog Articles** | Articles for the blog |
+
+- Once the maintainer and Content Creator agree on a piece of content, Content Creator hands it over without asking again.
+- It uses these existing sessions and does not start new ones for the same work.
+- The maintainer can give detailed feedback directly in the other two sessions.
+- The maintainer approves every post and merges every pull request.
+
+## Where the Details Are
+The files in `.claude/rules` are read at the start of every session too.
+
+| File | What it is for |
+|---|---|
+| `Collaboration.md` | How we work and share knowledge |
+| `Goals.md` | For whom we build, and in which order |
+| `Knowledge.md` | Facts, settings, decisions, known problems and the next steps |
+| `Project.md` | Name and addresses |
+| `Prompt_Implementation.md` | Unclear tasks, pull requests, issues, dependencies |
+| `Coding.md` | Style of the code |
+| `Testing.md` | What we test |
+| `GIT.md` | Branches |
+| `Data.md` | Chart data and the live database |
+| `Data_Analysis.md` | How data becomes lists, articles and videos, and when we trust a number |
+| `Social.md` | Texts for social media |
+
+The plan for articles, videos and channels is in `docs/STRATEGY.md`.
