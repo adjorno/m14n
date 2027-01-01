@@ -18,7 +18,7 @@ A progression runs over time for now. Another dimension is possible. A new type 
 ## Keep the Outcome Open
 - The same result can become an article, a feature of the app, a message of the Telegram bot, or a video for Instagram or YouTube. We often do not know which one when we start.
 - So the analysis is separate from its presentation: keep the query and the result in a form that every channel can use.
-- Which channel gets it is decided later, see `docs/STRATEGY.md`.
+- Which channel gets it is decided later, see `content/plan.md`.
 
 ## Before We Trust a Number
 - Say what was counted: which charts, which years, which formula, and the date.

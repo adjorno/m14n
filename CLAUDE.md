@@ -51,4 +51,4 @@ The files in `.claude/rules` are read at the start of every session too.
 | `Data_Analysis.md` | How data becomes lists, articles and videos, and when we trust a number |
 | `Social.md` | Texts for social media |
 
-The plan for articles, videos and channels is in `docs/STRATEGY.md`.
+The plan for articles, videos and channels is in `content/plan.md`. Details and ideas are still in `docs/STRATEGY.md`.
