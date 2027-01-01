@@ -8,7 +8,7 @@ How we make a video and post it. How to calculate and draw one is in the [README
 1. **Topic and title:** the maintainer and Content Creator choose them, see [`plan.md`](plan.md). The video gets a GitHub issue.
 2. **List:** who leads, in which order and for how long, who is missing, and which names look odd. The maintainer checks it before anything is drawn.
 3. **Songs and photos:** the maintainer adds missing songs. Check the license of every photo: only public domain or CC0.
-4. **Draft with music,** only for ourselves. A silent draft is hard to judge, so the maintainer always gets one with music.
+4. **Draft with music:** the maintainer listens to it and gives feedback. If it is right, this is the version for YouTube.
 5. **Versions:** one recipe, with a version for each channel, see below.
 6. **Title and text:** the maintainer approves the exact words.
 7. **Post,** only after the maintainer said yes to this video on this channel.
