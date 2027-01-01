@@ -3,6 +3,7 @@ import "@fontsource/ibm-plex-mono/latin-700.css";
 import "@fontsource-variable/ibm-plex-sans/index.css";
 import "../styles/page.css";
 import icon from "../../../design/logo/logo-small.svg?url";
+import Usage from "../components/Usage.astro";
 import tokens from "../../../design/tokens.json";
 
 const { title, description } = Astro.props;
@@ -33,6 +34,7 @@ const colors = `:root{${variables(light)};--small:${tokens.corner.small.$value};
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@m14n_music" />
     <link rel="icon" type="image/svg+xml" href={icon} />
+    <Usage />
     <style is:inline set:html={colors}></style>
   </head>
   <body>
