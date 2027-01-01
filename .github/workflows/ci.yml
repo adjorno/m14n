@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [ "main" ]
-    paths-ignore: [ "**/*.md", "scripts/**", "products/**", "developer-site/**", "design/**" ]
+    paths-ignore: [ "**/*.md", "scripts/**", "products/**", "developer-site/**", "website/**", "design/**" ]
   pull_request:
     branches: [ "main" ]
 
@@ -30,6 +30,7 @@ jobs:
               - "!scripts/**"
               - "!products/**"
               - "!developer-site/**"
+              - "!website/**"
               - "!design/**"
 
       - name: Set up JDK 21

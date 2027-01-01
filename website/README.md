@@ -9,6 +9,6 @@ npm ci
 npm run dev
 ```
 
-`src/usage.ts` counts opened pages, played songs and clicked links in PostHog, without cookies. It only runs when `PUBLIC_POSTHOG_PROJECT_TOKEN` is set during the build, which the deployment does. Why we count what: [`docs/OBSERVABILITY.md`](../docs/OBSERVABILITY.md).
+`src/usage.ts` counts opened pages, chosen genres and years, played songs and clicked links in PostHog, without cookies. It only runs when `PUBLIC_POSTHOG_PROJECT_TOKEN` is set during the build, which the deployment does. Why we count what: [`docs/OBSERVABILITY.md`](../docs/OBSERVABILITY.md).
 
 `npm run build` writes the finished page into `dist/`. A merge that touches this folder or `design/` publishes it to Cloudflare Pages, project `m14n-website`.

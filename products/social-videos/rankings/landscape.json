@@ -1,0 +1,21 @@
+{
+    "eras": [
+        {"leader": "Bobby Darin", "seconds": 10.5},
+        {"leader": "Elvis Presley", "seconds": 14.5},
+        {"leader": "The Beatles", "seconds": 15.7},
+        {"leader": "Bee Gees", "seconds": 14.9},
+        {"leader": "Stevie Wonder", "seconds": 12.2},
+        {"leader": "Michael Jackson", "seconds": 14.3},
+        {"leader": "Daryl Hall & John Oates", "seconds": 14.2},
+        {"leader": "Lionel Richie", "seconds": 14.5},
+        {"leader": "Michael Jackson", "seconds": 14.3, "song": "Thriller"},
+        {"leader": "Madonna", "seconds": 14.5},
+        {"leader": "Janet Jackson", "seconds": 14.6},
+        {"leader": "Mariah Carey", "seconds": 15},
+        {"leader": "Usher", "seconds": 13.8},
+        {"leader": "Rihanna", "seconds": 15.9},
+        {"leader": "Post Malone", "seconds": 10.4},
+        {"leader": "Justin Bieber", "seconds": 14.3},
+        {"leader": "Taylor Swift", "seconds": 13}
+    ]
+}

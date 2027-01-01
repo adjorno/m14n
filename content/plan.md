@@ -22,7 +22,7 @@ The places where people can find us. The list can grow. (C)
 | API for developers | Others can build their own channel with it |
 
 ## Content: What
-What we can show people. The list can grow too, and the ideas are in [`STRATEGY.md`](../docs/STRATEGY.md).
+What we can show people. The list can grow too. What people need is in [`insights.md`](insights.md), and ideas are in GitHub issues that start with "Idea".
 
 - Hidden gems: good songs that many people missed
 - Rankings over time: who was on top, and when
@@ -70,6 +70,20 @@ When we look at the numbers is in #335. Proposals for the decision (P):
 | Developers | 5 people make real requests | Nobody gets past the access token |
 
 Followers alone say little. Search results take months, so do not judge them after a few weeks.
+
+## What We Measure
+Before we start something, we write down **the number, where it comes from, and what we compare it with**. If we cannot see it yet, making it visible is part of the work.
+
+| What | Number | Compared with |
+|---|---|---|
+| Articles | Opened, read to the end, songs played, where people come from | The week before, other articles |
+| Videos | Watched to the end, shared, saved, new followers | The middle value of our last 10 videos |
+| Telegram | Questions to the bot, followers, reactions | The week before |
+| API | New access tokens, developers with real requests | The week before |
+
+- Results are written into the GitHub issue: date, number, comparison, and what we learned.
+- Small numbers are a hint, not proof. We say so.
+- What our words mean and which tool counts what is in [`OBSERVABILITY.md`](../docs/OBSERVABILITY.md).
 
 ## Our Limits
 - Free solutions first. Money is fine if the result justifies it.

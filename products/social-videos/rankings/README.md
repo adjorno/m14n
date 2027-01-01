@@ -13,7 +13,11 @@ Animated rankings from our own chart data, made with [Remotion](https://www.remo
 | `rock-noughties-portrait` | 1080 x 1920 | 75 s | Rock songs that conquered the 2000s, for Instagram |
 | `rock-noughties-short-portrait` | 1080 x 1920 | 59 s | The same for YouTube Shorts |
 | `eras-portrait` | 1080 x 1920 | 2 min | The greatest artists of every era |
+| `eras` | 1920 x 1080 | 4 min | The same for normal YouTube |
+| `eras-preview` | 1280 x 720 | picture | The preview picture of `eras` on YouTube |
 | `songs` | 1920 x 1080 | 85 s | First draft, replaced by `hits-portrait` |
+
+Every ranking from `data/rankings.mjs` also has a landscape version. Its name is the one without `-portrait`, for example `rock-noughties`.
 
 ## Make a video
 
@@ -30,7 +34,7 @@ npm run render -- artists-portrait out/test.png 40
 - For a quick draft, set `DRAFT=1` and `CRF=26`. It has half of the frames, is smaller, and fits the upload limits for phones.
 - `WORKERS` sets how many pictures are drawn at the same time. The default is 4.
 - The first start downloads a browser. To use an installed Chrome instead, set `CHROME_PATH`.
-- Tested on Windows only. macOS should work, but nobody has tried it yet.
+- Works on Windows and macOS.
 
 ## Plan a new ranking
 
@@ -94,6 +98,14 @@ To make a video shorter, leave songs out instead of running faster. Faster bars 
 | `rock` | `rock-songs` |
 | `hard` | `hot-hard-rock-songs` |
 
+## Landscape for normal YouTube
+
+The layout is shared (`src/Landscape.jsx`): 10 bars, the photo of the leader at the right, and below it the name and the song that is playing. The last screen stays for 10 seconds, so that YouTube can show links to other videos there.
+
+1. **Speed:** without an entry in `landscape.json`, a ranking runs as fast as its numbers say. An entry lists all leaders in order, how many `seconds` each one stays, and another `song` if somebody leads twice. Points and order stay the same. About 14 seconds for each leader worked well for `eras`. Make parts slower than in portrait, not faster.
+2. **Photos:** they are large here, so check that they are sharp and show only the right person.
+3. **Preview picture:** add up to four leaders with their years to `preview.json`. `x` and `y` are the middle of the face in percent of the photo, and `zoom` is the width of the photo compared with its frame. Then draw it: `npm run render -- eras-preview out/preview.png`.
+
 ## Listen to the number 1
 
 `npm run music` puts songs into a finished video. Every artist or song that is number 1 for long enough gets one. Shorter changes in between share one song, from whoever leads most of that time, so there is always music.
@@ -117,7 +129,7 @@ npm run music -- artists-portrait out/artists-portrait.mp4 music out/with-music.
 - In portrait, only a photo of the leader is at the bottom. Text next to it that changes all the time was too much, and the top bar already has the name.
 - In portrait, everything stays in the area that Instagram leaves free (`FREE` in `src/Portrait.jsx`). It was measured on screenshots of an iPhone and an Android phone on 2026-12-31: Instagram covers about 240 px at the top, the right side from 920 px on in the lower part, and the bottom from about 1580 px on. The iPhone also cuts off 49 px on each side.
 - The year and the logo stay at the top right, and the photo stays at the bottom right, left of the buttons. With `photoBeside`, the photo is next to the last bars. This only works if these bars and names stay short, as in `eras-portrait`. In all other videos the photo is below the bars.
-- A photo of the leader is recognized faster than a name. The files are in `public/artists` and stay out of Git. `src/data/photos.json` has the file name on Wikimedia Commons, the author and the license of each one. Only photos that need no credits may be in a published video, see [`products/social-videos`](../README.md).
+- A photo of the leader is recognized faster than a name. The files are in `public/artists` and stay out of Git. `src/data/photos.json` has the file name on Wikimedia Commons, the author and the license of each one. Which ones may be in a published video is in [`products/social-videos`](../README.md).
 - For a band, the singer alone is easier to recognize than a picture of the whole stage. Check that the photo shows the right person, because names are not unique.
 - The background is the same everywhere. A blurred photo behind the bottom part left a visible line.
 - A photo and a song need time: 7 to 9 seconds for an artist and 5 to 6 for a song (`shortest` and `longest` in `data/build.mjs`). The years pass more slowly when the lead changes often. Very short leads get no part of their own, so the photo can differ from the top bar for a moment.
