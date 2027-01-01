@@ -12,7 +12,7 @@ A new kind gets a new file and a line in this table. Why we make videos this way
 
 ## Step by Step
 1. **Topic, kind and title:** the maintainer and Content Creator choose them, see [`plan.md`](plan.md). The video gets a GitHub issue.
-2. **Make a draft** as described in the file of its kind. Photos are only public domain or CC0, and the license of each one is checked.
+2. **Make a draft** as described in the file of its kind. The license of each photo is checked, see the [decisions](../products/social-videos/README.md).
 3. **Feedback:** the maintainer sees the draft as people will see it, with its music.
 4. **Versions** for the channels. Each app covers other parts of the picture, so check it in the app, not only in the file.
 5. **Title and text:** the maintainer approves the exact words.
@@ -38,7 +38,8 @@ A new kind gets a new file and a line in this table. Why we make videos this way
 - **Captions:** YouTube writes them by itself, also for music. Delete them after asking the maintainer.
 - **Settings:** language English, not made for kids.
 - **Links** in the text of a Short [cannot be clicked](https://support.google.com/youtube/answer/13748639).
-- **Preview picture:** YouTube Studio [offers it for Shorts](https://support.google.com/youtube/answer/72431), but did not accept ours. The channel may have to be verified first. (U)
+- **Preview picture:** an own picture of 1280 x 720 for a normal video. YouTube accepts it only from a channel that is verified with a phone number, and ours is. For Shorts, it did not accept ours before that, and we have not tried again. (U)
+- **Large files:** Claude's browser tool sends up to 10 MB. The maintainer drags a larger video into the upload window, and Claude does the rest.
 
 ## TikTok
 A program can send a draft, and a person finishes it in the app. Public posts from a program need a review by TikTok first.

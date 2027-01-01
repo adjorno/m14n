@@ -2,14 +2,15 @@ export const FPS = 60;
 // The title is shown first, and the music starts when it breaks up. The last ranking stays for `hold` seconds.
 const SCREENS = {
     normal: { music: 2.25, title: 2.6, intro: 3.2, hold: 3.33, outro: 3.6 },
+    // The last screen stays long enough for links to other videos on YouTube
+    landscape: { music: 2.25, title: 2.6, intro: 3.2, hold: 3.33, outro: 10 },
     short: { music: 1.3, title: 1.6, intro: 2, hold: 1.3, outro: 2.2 },
 };
 export const screensOf = ({ format = 'normal' }) => SCREENS[format];
-export const aroundPortrait = (data) => {
+export const secondsAround = (data) => {
     const { intro, hold, outro } = screensOf(data);
     return intro + hold + outro;
 };
-export const LANDSCAPE_INTRO = 1.5;
 export const SECONDS = { artists: 112, 'artists-portrait': 54, songs: 78, 'hits-portrait': 240, 'eras-portrait': 132 };
 const SWAP = 17;
 
@@ -75,12 +76,28 @@ export const leaderAt = (data, second) => {
 
 export const stretch = (data, seconds) => ({ ...data, at: data.at.map((x) => (x * seconds) / data.at.at(-1)) });
 
+// `lengths` from landscape.json says how long each leader stays, and can choose another song
+export const inLandscape = (data, lengths) => {
+    if (!lengths) return { ...data, format: 'landscape' };
+    const at = [0];
+    const parts = data.parts.map(([week, item], i) => {
+        const { leader, seconds, song } = lengths[i];
+        if (data.items[item].name !== leader) throw new Error(`landscape.json: expected ${data.items[item].name}, not ${leader}`);
+        const next = data.parts[i + 1]?.[0] ?? data.at.length - 1;
+        const from = at[week];
+        const scale = seconds / (data.at[next] - data.at[week]);
+        for (let w = week + 1; w <= next; w++) at[w] = from + (data.at[w] - data.at[week]) * scale;
+        return [week, item, song];
+    });
+    return { ...data, at, parts, format: 'landscape' };
+};
+
 const partsByData = new WeakMap();
 
 // Everyone who leads long enough gets a part with an own photo and song. Short changes in between share one.
 export const partsOf = (data) => {
     if (partsByData.has(data)) return partsByData.get(data);
-    if (data.parts) return data.parts.map(([week, item]) => ({ from: data.at[week], leader: data.items[item] }));
+    if (data.parts) return data.parts.map(([week, item, song]) => ({ from: data.at[week], leader: data.items[item], song }));
     const shortest = data.shortest ?? 5;
     const end = data.at.at(-1) + 3;
     const leads = [];
@@ -108,5 +125,5 @@ export const partsOf = (data) => {
 export const partAt = (data, second) => {
     const parts = partsOf(data);
     const index = parts.findLastIndex(({ from }) => from <= second);
-    return { leader: parts[index].leader, before: parts[index - 1]?.leader, since: second - parts[index].from };
+    return { ...parts[index], before: parts[index - 1]?.leader, since: second - parts[index].from };
 };

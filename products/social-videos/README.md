@@ -24,7 +24,7 @@ Every new kind of video gets its own folder and a line in this table.
 | No media in Git: videos, songs, photos and preview pictures. They are stored locally and backed up in our own network. Git has everything else: the rules, the formulas, the data, and the lists of songs and photos | Media is large, and a video can be made again from the rest | 2027-01-01 |
 | On Instagram, hits come from the music library of the app, for example with the program Edits | The library is meant for posts in the app, not for ads | 2026-12-28 |
 | Our YouTube videos contain the real songs, from our own files | YouTube can block a video because of a song, and we accept this risk. Then we choose another song or a shorter part | 2027-01-01 |
-| Only photos that need no credits: public domain or CC0 | We do not name photographers in our posts | 2027-01-01 |
+| Only photos that need no credits: public domain or CC0. If there is none of an artist, a photo with credits is fine on YouTube, and the credits are in the text below the video | We do not name photographers in our posts on Instagram | 2027-01-01 |
 
 ## Publishing
 How we make and post a video, step by step, is in [`content/videos.md`](../../content/videos.md).
