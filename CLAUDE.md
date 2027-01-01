@@ -57,4 +57,4 @@ The files in `.claude/rules` are read at the start of every session too.
 | `Data.md` | Chart data and the live database |
 | `Data_Analysis.md` | How data becomes lists, articles and videos, and when we trust a number |
 
-The plan for articles, videos and channels is in `content/plan.md`. How our public texts sound is in `content/writing.md`, read it before writing one. How we make an article is in `content/articles.md`. Details and ideas are still in `docs/STRATEGY.md`.
+The plan for articles, videos and channels is in `content/plan.md`. How our public texts sound is in `content/writing.md`, read it before writing one. How we make an article is in `content/articles.md`. How we make and post a video is in `content/videos.md`. Details and ideas are still in `docs/STRATEGY.md`.
