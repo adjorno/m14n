@@ -56,6 +56,5 @@ The files in `.claude/rules` are read at the start of every session too.
 | `GIT.md` | Branches |
 | `Data.md` | Chart data and the live database |
 | `Data_Analysis.md` | How data becomes lists, articles and videos, and when we trust a number |
-| `Social.md` | Texts for social media |
 
-The plan for articles, videos and channels is in `content/plan.md`. Details and ideas are still in `docs/STRATEGY.md`.
+The plan for articles, videos and channels is in `content/plan.md`. How our public texts sound is in `content/writing.md`, read it before writing one. Details and ideas are still in `docs/STRATEGY.md`.

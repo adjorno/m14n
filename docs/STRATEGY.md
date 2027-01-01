@@ -190,26 +190,8 @@ The maintainer chose the first one. The remix of "I Remember" from 2023 does not
 
 We note the angle of each article before it is published, and compare how many people open it, read to the end and play a song. With few readers, a difference is only a hint, because the topic matters too.
 
-### How We Write
-**Data with a personal voice.** (C, 2026-12-29) We write for people. What helps readers, such as a clear answer and a table, probably helps AI assistants too.
-
-An article usually has these parts. Their order is not a rule, each article can have its own:
-
-1. **The answer first:** one surprising fact in one or two sentences.
-2. **Two or three personal sentences:** where the maintainer heard a song, or why a result was a surprise. They are true and come from the maintainer. An agent corrects the grammar and never invents them.
-3. **The data:** songs, years and weeks in a table, with one reason for each song.
-4. **How we counted,** and what could be unfair about it.
-5. **A question to the reader.**
-
-**Example, the order of the first article (#388):** one song as the hook, the claim, the personal story, one sentence on how the songs were chosen, the songs, how we counted in detail, what is unfair about it, and the question. To test: whether the details of the counting belong after the songs or before them.
-
-- **Song names:** the artist comes first, "Darude – Sandstorm", as in our Telegram posts. Inside a sentence, "Sandstorm" by Darude is fine too. If several artists share a song, a sentence names only the first one: "Let Me Think About It" by Ida Corr. The table and the play button keep the full name. (C, 2026-12-31)
-- No full name, family or private stories, unless the maintainer decides otherwise. The years may show which generation the author belongs to, but the text does not state an age.
-- No introduction of the author at the beginning, a reader comes for the topic. Where we introduce the person instead: #440.
-- Check every text for signs of AI writing before it is published, see `.claude/rules/Social.md`.
-- **Test:** use this style for the first three articles, and compare how many people read to the end or click a song. We cannot measure either yet, so making it visible is part of the first article.
-
-**What the reader can do in an article** (C, 2026-12-30)
+### What the Reader Can Do in an Article
+(C)
 - **Listen while reading:** one play button per song, and one small player that stays visible. It is the player of YouTube, because it plays whole songs without an account. We prefer the version with the album cover, because moving pictures distract from the text. Nothing is loaded from YouTube before the first click.
 - **Open a song elsewhere:** icons for YouTube Music, Spotify and Apple Music. A person or an agent checks each link, because the first search result can be a cover or another band.
 - **Keep the songs:** a playlist, see #441.
@@ -217,7 +199,7 @@ An article usually has these parts. Their order is not a rule, each article can 
 - **Computer first, phone too:** we expect people to read on a computer, but the page has to work well on a phone.
 - The maintainer reads each article on a local page, on a computer and a phone, before it is published.
 
-**Why we think so,** checked on 2026-12-29:
+**Why we write the way [`content/writing.md`](../content/writing.md) says,** checked on 2026-12-29:
 - **Reading blogs:** we found no reliable number for 2026. The popular "83% of people read blogs" is [mostly copied between websites](https://deepsmith.ai/blog/do-people-still-read-blogs).
 - **Google sends fewer readers:** in an [experiment with 1,065 people](https://ppc.land/researchers-find-google-ai-overviews-cut-publisher-clicks-39-8/), clicks to websites fell by about 40% when Google showed an AI answer. An article that only gives a number is easy to replace.
 - **What AI assistants quote:** in a [study of 193,507 answers](https://tjrobertson.com/ai-citation-study/) by a marketing agency, quoted pages more often had a direct answer at the top, a table, first-hand experience and recent information. Well-known websites were quoted more, and pages that name an author less. This is not proof of cause and effect.
