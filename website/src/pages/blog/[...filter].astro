@@ -2,6 +2,7 @@
 import { articlesWith, decades, filters, genres } from "../../articles";
 import FilterRow from "../../components/Filter.astro";
 import Header from "../../components/Header.astro";
+import PublishDate from "../../components/PublishDate.astro";
 import Page from "../../layouts/Page.astro";
 import { filterPath, type Filter } from "../../tags";
 
@@ -25,7 +26,7 @@ const lead = "Songs you missed and songs you forgot. Listen while you read.";
       <article>
         <h2><a href={article.url}>{article.title}</a></h2>
         <p>{article.description}</p>
-        <small>{[article.genre, article.decade].filter(Boolean).join(" · ")}</small>
+        <small><PublishDate date={article.date} />{[article.genre, article.decade].filter(Boolean).map((tag) => ` · ${tag}`)}</small>
       </article>
     ))}
   </main>
