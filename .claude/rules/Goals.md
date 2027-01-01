@@ -33,7 +33,7 @@ Confirmed by the maintainer on 2026-12-28. This is the base for features, landin
 - **Music fans** get a bot, daily posts and videos in channels such as Telegram, X, YouTube, TikTok and Instagram. These also show developers what they can build.
 - First comes an MVP, then numbers, then the decision which audience matters more. What the MVP has to reach: #335.
 - Think of the product first, then of the tools it needs.
-- The next steps, what we measure, the rough direction and all ideas: `docs/STRATEGY.md`. Read it before working on the website, articles, videos or channels.
+- The next steps, what we measure, the rough direction and all ideas: the folder `content/`. Read its `README.md` before working on the website, articles, videos or channels.
 
 ## Order of Work
 State on 2026-12-27: the data is cleaned up and the API is live for a trial. The current work is the MVP above.
