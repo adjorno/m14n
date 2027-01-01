@@ -34,6 +34,7 @@ Telegram and the provider of your AI assistant also process your data, under the
 | Data | Why |
 | --- | --- |
 | Your name, email address, profile picture and user ID from Google or GitHub | To sign you in and to recognize you. We never receive your password. |
+| The day when you last used the API | To know how many developers use it. |
 | The beginning of your access token, a fingerprint from which it cannot be restored, its permissions, and when it was created and expires | To check your requests. We do not store the complete access token. |
 | Which version of the terms you accepted, and when | To be able to prove it. |
 | How often each part of the API is used, and whether through this website | To find errors and to improve the API. These numbers do not contain your name or your user ID. |
