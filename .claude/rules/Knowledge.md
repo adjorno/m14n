@@ -16,7 +16,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 | Telegram bot | [@M14N_Bot](https://t.me/M14N_Bot) | Part of the backend | C |
 | Discord server | [M14N](https://discord.gg/VXXsFqQPmK), for engineers who love music. The link never expires | By hand (2026-12-30) | C |
 | Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ua](https://t.me/m14n_music_ua) (Ukrainian), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend. Ukrainian: #489 | C |
-| Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. | By hand | C |
+| Accounts for videos and posts | `m14n_music` on Instagram, YouTube, X and TikTok | By hand | C |
 | Request numbers | Grafana Cloud, dashboard `m14n-api` | Edited in Grafana, not in the repository yet (#281) | C |
 
 - There is no production environment. `m14n.com` does not resolve, although `Project.md` lists it. `api.m14n.com` is the only backend. (C)
