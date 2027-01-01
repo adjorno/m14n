@@ -201,7 +201,7 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 ## GitHub
 - `main` is protected: `build-and-test` and `pr-size` have to pass, and the branch has to be up to date. The maintainer merges. (C)
 - CI does not build the developer site. Build it locally before a pull request. (C)
-- The Kotlin checks are skipped if only documentation, `scripts/`, `products/`, `developer-site/` or `design/` changed. (C, 2026-12-28)
+- The Kotlin checks are skipped if only documentation, `scripts/`, `products/`, `developer-site/`, `website/` or `design/` changed. (C, 2027-01-01)
 
 ## Known Problems
 - The API answers with errors for a few seconds during every deployment (#270). Not important before there are users. (C)
