@@ -12,6 +12,13 @@ The most important rules. Keep this file short: details belong in the files list
 - Never write secrets, tokens, keys, personal data, or paths and names from a personal machine into it.
 - Never ask for secrets in chat. Say where the maintainer should put them.
 
+## Documents Hold Rules, Not the Current State
+Markdown files contain our vision, rules and ways of working. They change when we change our mind, not when we continue our work.
+
+- **Ask before you write:** would this line have to change when we post the next video, merge the next pull request or start the next week? Then it does not belong here.
+- Leave out what is published or in work, how many there are, results, next steps and today's date.
+- Current work and its results belong in GitHub issues. Numbers belong in the tool that counts them.
+
 ## Messages
 - Be concise but specific. Each message must make sense on its own.
 - For every step the maintainer has to do, name the device, the application and the exact window, tab or button.
@@ -51,4 +58,4 @@ The files in `.claude/rules` are read at the start of every session too.
 | `Data_Analysis.md` | How data becomes lists, articles and videos, and when we trust a number |
 | `Social.md` | Texts for social media |
 
-The plan for articles, videos and channels is in `docs/STRATEGY.md`.
+The plan for articles, videos and channels is in `content/plan.md`. Details and ideas are still in `docs/STRATEGY.md`.
