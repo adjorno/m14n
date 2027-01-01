@@ -5,13 +5,15 @@ import { Intro } from './Intro';
 import { Logo } from './Logo';
 import { COLOR, DECADE, fontFamily, heading, numbers, shorten, titleSize } from './theme';
 import { Outro } from './Outro';
-import { FPS, INTRO, OUTRO, partAt, rowsAt, TITLE, weekAt } from './timing';
+import { FPS, partAt, rowsAt, screensOf, weekAt } from './timing';
 
 // Instagram covers the top, the bottom and the lower right with its own elements, and tall phones cut off the sides
 const FREE = { top: 270, left: 100, right: 980, besideButtons: 885 };
 const LEFT = FREE.left;
 const WIDTH = 680;
 const TOP = 500;
+// YouTube covers more of the bottom than Instagram
+const SHORT = { chart: 735, photo: 270, photoBottom: 1530, name: 34, places: 7 };
 // Beside the last bars, the photo only fits if these bars and their names stay short
 const BELOW = { chart: 920, photo: 250, photoBottom: 1685, name: 34 };
 const BESIDE = { chart: 1070, photo: 215, photoBottom: 1630, name: 25 };
@@ -109,12 +111,14 @@ const Photos = ({ part: { leader, before, since }, style }) => {
     );
 };
 
-export const Portrait = ({ data, title, places = 10, photoBeside = false }) => {
-    const layout = photoBeside ? BESIDE : BELOW;
+export const Portrait = ({ data, title, photoBeside = false }) => {
+    const layout = data.format === 'short' ? SHORT : photoBeside ? BESIDE : BELOW;
+    const { places = 10 } = layout;
+    const screens = screensOf(data);
     const { durationInFrames } = useVideoConfig();
     const frame = useCurrentFrame();
-    const outro = (frame - durationInFrames) / FPS + OUTRO;
-    const second = Math.max(0, frame / FPS - INTRO);
+    const outro = (frame - durationInFrames) / FPS + screens.outro;
+    const second = Math.max(0, frame / FPS - screens.intro);
     const rows = rowsAt(data, second, places);
     const part = partAt(data, second);
     const scale = WIDTH / Math.max(10, ...rows.map((row) => row.value));
@@ -165,7 +169,7 @@ export const Portrait = ({ data, title, places = 10, photoBeside = false }) => {
                     objectPosition: '50% 20%',
                 }}
             />
-            {frame < TITLE * FPS && <Intro second={frame / FPS} title={title} />}
+            {frame < screens.title * FPS && <Intro second={frame / FPS} title={title} music={screens.music} />}
             {outro >= 0 && <Outro second={outro} />}
         </AbsoluteFill>
     );

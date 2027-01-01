@@ -15,19 +15,17 @@ class TelegramFollowers(
     private val usage: ProductUsage,
     @Value("\${m14n.telegram.url}") url: String,
     @Value("\${m14n.telegram.bot-token}") private val botToken: String,
-    @Value("\${m14n.telegram.channel}") englishChannel: String,
-    @Value("\${m14n.telegram.channel-ru}") russianChannel: String,
+    private val channels: TelegramChannels,
 ) {
     private val logger = LoggerFactory.getLogger(TelegramFollowers::class.java)
     private val restClient = RestClient.create(url)
-    private val channels = mapOf("en" to englishChannel, "ru" to russianChannel).filterValues { it.isNotBlank() }
 
     @Scheduled(cron = "\${m14n.daily-totals.cron}", zone = "UTC")
     fun record() {
         if (botToken.isBlank()) return
-        channels.forEach { (language, channel) ->
+        channels.byLanguage.forEach { (locale, channel) ->
             val followers = count(channel) ?: return@forEach
-            val details = mapOf("language" to language, "followers" to followers)
+            val details = mapOf("language" to locale.language, "followers" to followers)
             usage.record(UsageEvent(name = "followers counted", channel = "telegram", details = details))
         }
     }

@@ -1,10 +1,15 @@
 export const FPS = 60;
-// The title is shown first, and the music starts when it breaks up
-export const MUSIC = 2.25;
-export const TITLE = 2.6;
-export const INTRO = 3.2;
+// The title is shown first, and the music starts when it breaks up. The last ranking stays for `hold` seconds.
+const SCREENS = {
+    normal: { music: 2.25, title: 2.6, intro: 3.2, hold: 3.33, outro: 3.6 },
+    short: { music: 1.3, title: 1.6, intro: 2, hold: 1.3, outro: 2.2 },
+};
+export const screensOf = ({ format = 'normal' }) => SCREENS[format];
+export const aroundPortrait = (data) => {
+    const { intro, hold, outro } = screensOf(data);
+    return intro + hold + outro;
+};
 export const LANDSCAPE_INTRO = 1.5;
-export const OUTRO = 3.6;
 export const SECONDS = { artists: 112, 'artists-portrait': 54, songs: 78, 'hits-portrait': 240, 'eras-portrait': 132 };
 const SWAP = 17;
 
@@ -81,7 +86,7 @@ export const partsOf = (data) => {
     const leads = [];
     for (let frame = 0; frame <= data.at.at(-1) * FPS; frame++) {
         const leader = leaderAt(data, frame / FPS);
-        if (leads.at(-1)?.leader !== leader) leads.push({ leader, from: frame ? frame / FPS : -INTRO });
+        if (leads.at(-1)?.leader !== leader) leads.push({ leader, from: frame ? frame / FPS : -screensOf(data).intro });
     }
     const groups = [];
     leads.forEach(({ leader, from }, i) => {

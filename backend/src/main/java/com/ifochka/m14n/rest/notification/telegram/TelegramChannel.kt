@@ -12,20 +12,17 @@ import java.util.Locale
 class TelegramChannel(
     @Value("\${m14n.telegram.url}") url: String,
     @Value("\${m14n.telegram.bot-token}") private val botToken: String,
-    @Value("\${m14n.telegram.channel}") englishChannel: String,
-    @Value("\${m14n.telegram.channel-ru}") russianChannel: String,
+    private val channels: TelegramChannels,
 ) : PublicChannel {
     private val logger = LoggerFactory.getLogger(TelegramChannel::class.java)
     private val restClient = RestClient.create(url)
-    private val channels = mapOf(Locale.ENGLISH to englishChannel, RUSSIAN to russianChannel)
-        .filterValues { it.isNotBlank() }
 
     override fun post(write: (Locale) -> String) {
-        if (botToken.isBlank() || channels.isEmpty()) {
+        if (botToken.isBlank() || channels.byLanguage.isEmpty()) {
             logger.info("Telegram is not configured, nothing was posted")
             return
         }
-        channels.forEach { (locale, channel) -> send(channel, write(locale)) }
+        channels.byLanguage.forEach { (locale, channel) -> send(channel, write(locale)) }
     }
 
     private fun send(
