@@ -1,166 +1,132 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
-import { Leader } from './Leader';
-import { COLOR, DECADE, fontFamily, numbers, shorten } from './theme';
-import { FPS, LANDSCAPE_INTRO, rowsAt, weekAt } from './timing';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import songs from '../songs.json';
+import { Intro } from './Intro';
+import { Logo } from './Logo';
+import { Outro } from './Outro';
+import { Photos } from './Photos';
+import { COLOR, DECADE, fontFamily, heading, numbers, shorten } from './theme';
+import { FPS, partAt, rowsAt, screensOf, weekAt } from './timing';
 
-const LEFT = 560;
-const WIDTH = 1140;
-const TOP = 200;
-const ROW = 75;
+const EDGE = 70;
+const BARS = 510;
+const WIDTH = 640;
+const ROW = 80;
 const BAR = 56;
+const PLACES = 10;
+const PHOTO = { left: 1350, top: 330, width: 500, height: 540 };
 
-const Label = ({ item }) => {
-    const style = {
-        position: 'absolute',
-        right: 1920 - LEFT + 20,
-        paddingLeft: 14,
-        textAlign: 'right',
-        whiteSpace: 'nowrap',
-        background: COLOR.background,
-        fontWeight: 600,
-    };
-    if (!item.artist) {
-        return (
-            <div style={{ ...style, fontSize: item.name.length > 24 ? 31 : 38, lineHeight: `${BAR}px` }}>
-                {shorten(item.name, 30)}
-            </div>
-        );
-    }
-    return (
-        <div style={style}>
-            <div style={{ fontSize: 30, lineHeight: '33px' }}>{shorten(item.name, 30)}</div>
-            <div style={{ fontSize: 20, fontWeight: 400, color: COLOR.dim, lineHeight: '24px' }}>
-                {shorten(item.artist, 42)}
-            </div>
-        </div>
-    );
-};
+const Label = ({ name, artist }) => (
+    <div style={{ position: 'absolute', left: EDGE, width: BARS - EDGE - 22, textAlign: 'right', fontWeight: 600 }}>
+        {artist ? (
+            <>
+                <div style={{ fontSize: 30, lineHeight: '32px' }}>{shorten(name, 28)}</div>
+                <div style={{ fontSize: 21, lineHeight: '24px', fontWeight: 400, color: COLOR.dim }}>{shorten(artist, 40)}</div>
+            </>
+        ) : (
+            <div style={{ fontSize: name.length > 20 ? 34 : 39, lineHeight: `${BAR}px` }}>{shorten(name, 25)}</div>
+        )}
+    </div>
+);
 
 const Row = ({ item, value, place, scale }) => {
-    const opacity = interpolate(place, [9.2, 9.95], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const opacity = interpolate(place, [PLACES - 0.8, PLACES - 0.05], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
     const width = Math.max(4, value * scale);
     return (
         <div
             style={{
                 position: 'absolute',
-                top: 8 + place * ROW,
-                width: 1920,
-                height: BAR,
+                top: place * ROW,
+                width: '100%',
+                height: ROW,
+                background: COLOR.background,
+                whiteSpace: 'nowrap',
                 opacity,
                 zIndex: Math.round(1000 + value),
             }}
         >
-            <Label item={item} />
+            <Label {...item} />
             <div
                 style={{
                     position: 'absolute',
-                    left: LEFT,
+                    left: BARS,
                     width,
                     height: BAR,
                     background: DECADE[item.decade],
                     borderRadius: '0 8px 8px 0',
-                    boxShadow: `0 0 0 3px ${COLOR.background}`,
                 }}
             />
-            <div
-                style={{
-                    ...numbers,
-                    position: 'absolute',
-                    left: LEFT + width + 16,
-                    padding: '0 6px',
-                    fontSize: 32,
-                    lineHeight: `${BAR}px`,
-                    background: COLOR.background,
-                }}
-            >
-                {Math.floor(value + 1e-6)}
+            <div style={{ ...numbers, position: 'absolute', left: BARS + width + 16, fontSize: 36, lineHeight: `${BAR}px` }}>
+                {Math.floor(value + 1e-6).toLocaleString('en-US')}
             </div>
         </div>
     );
 };
 
-const Grid = ({ max, scale }) => {
-    const step = [1, 2, 5, 10, 20, 50, 100].find((x) => x * scale > 150) ?? 200;
-    const lines = Array.from({ length: Math.floor(max / step) }, (_, i) => (i + 1) * step);
-    return lines.map((x) => (
-        <div
-            key={x}
-            style={{
-                position: 'absolute',
-                left: LEFT + x * scale,
-                top: TOP,
-                height: ROW * 10,
-                width: 2,
-                background: COLOR.grid,
-            }}
-        />
-    ));
+// Who leads, and the song that is playing
+const Playing = ({ part: { leader, song: chosen }, top }) => {
+    const song = chosen ?? (leader.artist ? leader.name : songs.find(({ name }) => name === leader.name)?.song);
+    return (
+        <div style={{ position: 'absolute', left: PHOTO.left, top, whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: 40, fontWeight: 600 }}>{shorten(leader.artist ?? leader.name, 24)}</div>
+            <div style={{ fontSize: 30, color: COLOR.dim, marginTop: 4 }}>{song && shorten(song, 34)}</div>
+        </div>
+    );
 };
 
-const Legend = ({ text }) => (
-    <div style={{ position: 'absolute', left: 70, bottom: 34 }}>
-        <div style={{ fontSize: 20, color: COLOR.dim, marginBottom: 8 }}>{text}</div>
-        <div style={{ display: 'flex', gap: 20 }}>
-            {Object.entries(DECADE).map(([decade, color]) => (
-                <div key={decade} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 21 }}>
-                    <span style={{ width: 18, height: 18, borderRadius: 4, background: color }} />
-                    {decade}s
-                </div>
-            ))}
-        </div>
-    </div>
-);
-
-export const Landscape = ({ data, title, subtitle, legend }) => {
+export const Landscape = ({ data, title }) => {
+    const screens = screensOf(data);
+    const { durationInFrames } = useVideoConfig();
     const frame = useCurrentFrame();
-    const second = Math.max(0, frame / FPS - LANDSCAPE_INTRO);
-    const rows = rowsAt(data, second);
-    const max = Math.max(10, ...rows.map((row) => row.value));
-    const date = data.dates[Math.floor(weekAt(data.at, second))];
-    const month = new Date(`${date}T00:00Z`).toLocaleString('en', { month: 'long', timeZone: 'UTC' });
+    const outro = (frame - durationInFrames) / FPS + screens.outro;
+    const second = Math.max(0, frame / FPS - screens.intro);
+    const rows = rowsAt(data, second, PLACES);
+    const part = partAt(data, second);
+    const scale = WIDTH / Math.max(10, ...rows.map((row) => row.value));
+    const year = data.dates[Math.floor(weekAt(data.at, second))].slice(0, 4);
     return (
-        <AbsoluteFill
-            style={{
-                background: COLOR.background,
-                fontFamily,
-                color: COLOR.text,
-                opacity: interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' }),
-            }}
-        >
-            <div style={{ position: 'absolute', left: 70, top: 44 }}>
-                <div style={{ fontSize: 58, fontWeight: 800, letterSpacing: -1 }}>{title}</div>
-                <div style={{ fontSize: 29, color: COLOR.dim, marginTop: 4 }}>{subtitle}</div>
+        <AbsoluteFill style={{ background: COLOR.background, fontFamily, color: COLOR.text }}>
+            <div
+                style={{
+                    ...heading,
+                    position: 'absolute',
+                    left: EDGE,
+                    top: 62,
+                    fontSize: 62,
+                    letterSpacing: -2,
+                    whiteSpace: 'nowrap',
+                }}
+            >
+                {title}
             </div>
-            <div style={{ position: 'absolute', right: 70, top: 22, textAlign: 'right' }}>
-                <div style={{ ...numbers, fontSize: 124, lineHeight: 1, letterSpacing: -3 }}>{date.slice(0, 4)}</div>
-                <div style={{ fontSize: 28, color: COLOR.dim }}>{month}</div>
+            <div style={{ position: 'absolute', right: EDGE, top: 48, textAlign: 'right' }}>
+                <div style={{ ...numbers, fontSize: 176, lineHeight: 1, letterSpacing: -5 }}>{year}</div>
+                <Logo height={56} color={COLOR.accent} style={{ margin: '16px 0 0 auto' }} />
             </div>
-            <Grid max={max} scale={WIDTH / max} />
-            <div style={{ position: 'absolute', top: TOP, width: 1920, height: ROW * 10 + 4, overflow: 'hidden' }}>
-                {rows.map((row) => (
-                    <Row key={row.item.name + row.item.artist} {...row} scale={WIDTH / max} />
-                ))}
-            </div>
-            <Legend text={legend} />
-            {data.items[0].top && (
-                <div style={{ position: 'absolute', right: 270, bottom: 30 }}>
-                    <Leader data={data} second={second} />
-                </div>
-            )}
             <div
                 style={{
                     position: 'absolute',
-                    right: 70,
-                    bottom: 34,
-                    fontSize: 44,
-                    fontWeight: 800,
-                    color: COLOR.accent,
-                    letterSpacing: 1,
+                    top: 215,
+                    width: PHOTO.left - 30,
+                    height: ROW * PLACES,
+                    overflow: 'hidden',
+                    isolation: 'isolate',
                 }}
             >
-                M14N
+                {rows.map((row) => (
+                    <Row key={row.item.name + row.item.artist} {...row} scale={scale} />
+                ))}
             </div>
+            <Photos
+                part={part}
+                style={{ position: 'absolute', ...PHOTO, borderRadius: 24, objectFit: 'cover', objectPosition: '50% 20%' }}
+            />
+            <Playing part={part} top={PHOTO.top + PHOTO.height + 18} />
+            {frame < screens.title * FPS && <Intro second={frame / FPS} title={title} music={screens.music} width={1500} />}
+            {outro >= 0 && <Outro second={outro} />}
         </AbsoluteFill>
     );
 };

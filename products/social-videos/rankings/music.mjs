@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { getVideoMetadata, RenderInternals } from '@remotion/renderer';
-import { LANDSCAPE_INTRO, partsOf, screensOf, SECONDS, stretch } from './src/timing.js';
+import { inLandscape, partsOf, screensOf, SECONDS, stretch } from './src/timing.js';
 
 const RATE = 44100;
 const FADE = 1;
@@ -83,29 +83,31 @@ const inSeconds = (time) => time.split(':').reduce((sum, part) => sum * 60 + Num
 const { durationInSeconds: length } = await getVideoMetadata(video);
 const source = new URL(`src/data/${id.replace('-portrait', '')}.json`, import.meta.url);
 const numbers = JSON.parse(fs.readFileSync(source));
-const data = SECONDS[id] ? stretch(numbers, SECONDS[id]) : numbers;
+const landscape = JSON.parse(fs.readFileSync(new URL('landscape.json', import.meta.url)));
+const isPortrait = id.endsWith('-portrait');
+const stretched = SECONDS[id] ? stretch(numbers, SECONDS[id]) : numbers;
+const data = isPortrait ? stretched : inLandscape(stretched, landscape[id]);
 const mix = new Float32Array(Math.ceil(length * RATE) * 2);
 const files = fs.readdirSync(folder);
 const songs = JSON.parse(fs.readFileSync(new URL('songs.json', import.meta.url)));
 
-const isPortrait = id.endsWith('-portrait');
 const screens = screensOf(data);
-const intro = isPortrait ? screens.intro : LANDSCAPE_INTRO;
+const { intro } = screens;
 const played = new Map();
 const parts = partsOf(data);
-for (const [i, { leader, from }] of parts.entries()) {
-    const part = { name: leader.name, from: i ? intro + from : isPortrait ? screens.music : 0, to: i + 1 < parts.length ? intro + parts[i + 1].from : length };
+for (const [i, { leader, from, song: chosen }] of parts.entries()) {
+    const part = { name: leader.name, from: i ? intro + from : screens.music, to: i + 1 < parts.length ? intro + parts[i + 1].from : length };
     const time = `${part.name}: ${part.from.toFixed(1)} to ${part.to.toFixed(1)} s`;
-    const choice = songs.find(({ name, song }) => (leader.artist ? song : name) === part.name);
+    const choice = songs.find(({ name, song }) => (leader.artist ? song : name) === part.name && (!chosen || song === chosen));
     const file = choice && files.find((x) => sameName(path.parse(x).name, choice.file ?? `${choice.name} - ${choice.song}`));
     if (!file) {
         console.log(`${time}, ${choice ? `no file "${choice.name} - ${choice.song}"` : 'not in songs.json'}`);
         continue;
     }
     // A song that comes back continues where it stopped
-    const start = played.get(part.name) ?? inSeconds(choice.start);
+    const start = played.get(choice.song) ?? inSeconds(choice.start);
     add(mix, await readSong(path.join(folder, file)), start, part, length, i ? FADE : FIRST_FADE);
-    played.set(part.name, start + part.to - part.from);
+    played.set(choice.song, start + part.to - part.from);
     console.log(`${time}, ${choice.song} from second ${start.toFixed(1)}`);
 }
 
@@ -125,7 +127,7 @@ await ffmpeg(
     '-c:a',
     'aac',
     '-b:a',
-    '192k',
+    '384k',
     '-movflags',
     '+faststart',
     output,

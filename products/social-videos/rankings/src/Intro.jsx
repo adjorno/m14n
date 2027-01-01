@@ -5,7 +5,7 @@ import { Logo } from './Logo';
 import { COLOR, heading, titleSize } from './theme';
 
 // The first picture is calm, because the apps use it as the preview
-export const Intro = ({ second, title, music }) => {
+export const Intro = ({ second, title, music, width = 960 }) => {
     return (
         <AbsoluteFill
             style={{ background: COLOR.background, alignItems: 'center', justifyContent: 'center', paddingBottom: 160 }}
@@ -26,7 +26,7 @@ export const Intro = ({ second, title, music }) => {
                     <div
                         style={{
                             ...heading,
-                            width: 960,
+                            width,
                             textAlign: 'center',
                             fontSize: titleSize(title, { normal: 134, long: 94 }),
                             lineHeight: 1.08,

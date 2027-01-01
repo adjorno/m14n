@@ -1,0 +1,8 @@
+{
+    "eras": [
+        {"photo": "elvis-presley", "year": 1960, "x": 45, "y": 20, "zoom": 2.1},
+        {"photo": "michael-jackson", "year": 1984, "x": 54, "y": 27, "zoom": 1.5},
+        {"photo": "madonna", "year": 1992, "x": 42, "y": 26, "zoom": 1.9},
+        {"photo": "taylor-swift", "year": 2024, "x": 45, "y": 16, "zoom": 2}
+    ]
+}
