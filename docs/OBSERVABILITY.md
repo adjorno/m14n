@@ -29,7 +29,7 @@ We try many things at the same time and will have to focus on what works. We spe
 |---|---|---|
 | a | Do the website, the API, the bot and the functions for AI assistants answer right now? | Yes, all four |
 | b | How many requests of real users failed because of us yesterday? | 0 |
-| c | Was the song of the day posted in both Telegram channels? | Yes |
+| c | Was the song of the day posted in all Telegram channels? | Yes |
 | d | Did all charts of this week arrive? | Yes, or which ones are missing |
 | e | Is the data right? | Yes, or what is wrong |
 
