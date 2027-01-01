@@ -28,6 +28,7 @@ class DailyActiveIds(
                         "people" to row.getString("people"),
                         "new" to row.getInt("new"),
                         "returned" to row.getInt("returned"),
+                        "active" to row.getInt("active"),
                     ),
                 )
             }.list()
