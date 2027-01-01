@@ -29,5 +29,5 @@ Every new kind of video gets its own folder and a line in this table.
 - A person can add songs from the library of the app when posting a video. Long videos can use the free YouTube Audio Library.
 - TikTok accepts drafts from a program, which a person finishes in the app. Public posts from a program need a review by TikTok first.
 - The videos show our own analysis, so they do not wait for the question about data rights in the API (#180).
-- Name the authors of the photos in the text of the post.
+- Use only photos that need no credits: public domain or CC0. We do not name photographers in our posts, so photos with a CC BY license cannot be used. Decided by the maintainer on 2027-01-01.
 - The accounts exist. The next steps are in [`content/plan.md`](../../content/plan.md).

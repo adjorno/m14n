@@ -5,7 +5,7 @@ How we make and post a video. How to calculate and render one is in the [README 
 ## Step by Step
 1. **Topic and title:** the maintainer and Content Creator choose them. A video runs until now, or shows exactly one decade, unless the maintainer chose another range.
 2. **List:** who leads, in which order and for how long, who is missing, and which names look odd. The maintainer checks it before anything is drawn.
-3. **Songs and photos:** the maintainer adds missing songs with their start times, and photos with a free license and the link to their page.
+3. **Songs and photos:** the maintainer adds missing songs with their start times, and photos that need no credits (public domain or CC0) with the link to their page. Check the license of every photo in the video before it is rendered.
 4. **Draft with music,** only for watching ourselves. The maintainer gives feedback after hearing it, because a silent draft is hard to judge.
 5. **Edits:** the final silent video, with the same songs from Instagram's own library. Some recordings differ, so listen to the whole video once.
 6. **Text:** the first line is a question or a provocation. Then one short paragraph on how we count, and a question to the reader. A few hashtags that fit.
