@@ -160,7 +160,7 @@ Only names, never values.
 | One access token for one week in the trial phase | A simple start. The data model allows several | 2026-12-26 |
 | Two versions of a model: database and `libraries/m14n-api` | No more copied models | 2026-12-26 |
 | Telegram first for music fans, then X, then perhaps WhatsApp | Telegram is free. X reaches Western Europe and North America | 2026-12-26 |
-| Channels in English, Ukrainian and Russian, the bot in English and Russian | A large part of the Telegram audience does not speak English | 2026-12-26, Ukrainian added on 2027-01-01 |
+| Telegram channels in English, Ukrainian and Russian. From users, we accept only English, also in the bot | A large part of the Telegram audience does not speak English | 2027-01-01 |
 | The Russian-language Telegram channel stands on its own. Texts for music fans in English do not mention it, and it does not link to the English channel | It is only there for the Russian-speaking people on Telegram. English readers have no use for it | 2026-12-30 |
 | The bot runs inside the backend | The cheapest way that goes live fastest | 2026-12-26 |
 | Public texts never name the source of the chart data. "Hot 100" is fine | The source may change | 2026-12-26 |
