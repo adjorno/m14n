@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.RestClientException
 import java.time.Duration
+import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -41,17 +42,21 @@ class PostHogProductUsage(
 
     override fun record(event: UsageEvent) {
         if (projectToken.isBlank()) return
-        sender.execute { send(event) }
+        val time = Instant.now().toString()
+        sender.execute { send(event, time) }
     }
 
-    private fun send(event: UsageEvent) {
+    private fun send(
+        event: UsageEvent,
+        time: String,
+    ) {
         val anonymous = mapOf("\$process_person_profile" to false, "\$geoip_disable" to true)
         val body = mapOf(
             "api_key" to projectToken,
             "event" to event.name,
             // A new ID each time, so that nobody can be recognized.
             "distinct_id" to UUID.randomUUID().toString(),
-            "timestamp" to event.time.toString(),
+            "timestamp" to time,
             "properties" to
                 event.details + anonymous + mapOf("channel" to event.channel, "internal" to event.internal),
         )

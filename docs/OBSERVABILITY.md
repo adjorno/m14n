@@ -80,8 +80,8 @@ Every channel sends the same kind of event when someone really uses something: w
 | Telegram bot | Question | The backend, without any information about the person |
 | Telegram channels | Followers of each channel, once a day | The backend |
 | AI assistants | Function used | The backend, without any information about the person |
-| YouTube | Subscribers, and for each video the views, likes, comments, shares, new subscribers and minutes watched of a day, four days later. We may keep them as long as the owner of the channel allows it. If the permission ends, we delete them | The backend |
-| Instagram, TikTok | Totals of each week | By hand at first |
+| YouTube | Subscribers, once a day. We may keep the numbers as long as the owner of the channel allows it. If the permission ends, we delete them | The backend |
+| Instagram, TikTok, videos on YouTube | Totals of each week | By hand at first |
 
 - **Why PostHog:** it compares all channels in one place, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
 - **No cookie on `m14n.com` at the start.** (C) PostHog could keep a random ID in the browser and recognize it for months. That would need a cookie banner, and everyone who declines would be missing from all numbers. Without it, the same browser is recognized only within one day. We can add it when there are enough readers.

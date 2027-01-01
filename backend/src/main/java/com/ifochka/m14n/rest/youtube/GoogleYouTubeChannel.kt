@@ -9,13 +9,11 @@ import org.springframework.util.LinkedMultiValueMap
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.body
 import java.time.Duration
-import java.time.LocalDate
 
 @Component
 class GoogleYouTubeChannel(
     @param:Value("\${m14n.youtube.token-url}") private val tokenUrl: String,
     @param:Value("\${m14n.youtube.data-url}") private val dataUrl: String,
-    @param:Value("\${m14n.youtube.analytics-url}") private val analyticsUrl: String,
     @param:Value("\${m14n.youtube.client-id}") private val clientId: String,
     @param:Value("\${m14n.youtube.client-secret}") private val clientSecret: String,
     @param:Value("\${m14n.youtube.refresh-token}") private val refreshToken: String,
@@ -30,44 +28,16 @@ class GoogleYouTubeChannel(
         ).build()
 
     override fun subscribers(): Long? =
-        get<Channels>("$dataUrl/channels?part=statistics&mine=true")
+        restClient
+            .get()
+            .uri("$dataUrl/channels?part=statistics&mine=true")
+            .headers { it.setBearerAuth(accessToken()) }
+            .retrieve()
+            .body<Channels>()
             ?.items
             ?.firstOrNull()
             ?.statistics
             ?.subscriberCount
-
-    override fun videosOn(day: LocalDate): List<VideoDay> {
-        val report = get<Report>(
-            "$analyticsUrl/reports?ids={channel}&startDate={day}&endDate={day}&dimensions={dimensions}" +
-                "&metrics={metrics}&sort=-views&maxResults=$MAX_VIDEOS",
-            mapOf("channel" to "channel==MINE", "day" to day, "dimensions" to DIMENSIONS, "metrics" to METRICS),
-        )
-        val names = report?.columnHeaders.orEmpty().map { it.name }
-        val videos = report?.rows.orEmpty().map { names.zip(it).toMap() }
-        if (videos.isEmpty()) return emptyList()
-        val titles = titles(videos.map { it.getValue(VIDEO).toString() })
-        return videos.map { video ->
-            val id = video.getValue(VIDEO).toString()
-            VideoDay(id = id, title = titles[id] ?: id, numbers = video - VIDEO)
-        }
-    }
-
-    private fun titles(ids: List<String>): Map<String, String> =
-        get<Videos>("$dataUrl/videos?part=snippet&id={ids}", mapOf("ids" to ids.joinToString(",")))
-            ?.items
-            .orEmpty()
-            .associate { it.id to it.snippet.title }
-
-    private inline fun <reified T : Any> get(
-        url: String,
-        values: Map<String, Any> = emptyMap(),
-    ): T? =
-        restClient
-            .get()
-            .uri(url, values)
-            .headers { it.setBearerAuth(accessToken()) }
-            .retrieve()
-            .body<T>()
 
     private fun accessToken(): String {
         val form = LinkedMultiValueMap<String, String>()
@@ -101,35 +71,7 @@ class GoogleYouTubeChannel(
         val subscriberCount: Long,
     )
 
-    private data class Videos(
-        val items: List<Video>?,
-    )
-
-    private data class Video(
-        val id: String,
-        val snippet: Snippet,
-    )
-
-    private data class Snippet(
-        val title: String,
-    )
-
-    private data class Report(
-        val columnHeaders: List<Column>?,
-        val rows: List<List<Any>>?,
-    )
-
-    private data class Column(
-        val name: String,
-    )
-
     private companion object {
-        const val VIDEO = "video"
-        const val DIMENSIONS = "video,creatorContentType"
-        const val METRICS = "views,likes,comments,shares,subscribersGained,estimatedMinutesWatched"
-
-        // YouTube answers with the titles of at most 50 videos.
-        const val MAX_VIDEOS = 50
         val TIMEOUT: Duration = Duration.ofSeconds(10)
     }
 }
