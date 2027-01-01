@@ -18,18 +18,18 @@ class TelegramFollowers(
     private val registry: MeterRegistry,
     @Value("\${m14n.telegram.url}") url: String,
     @Value("\${m14n.telegram.bot-token}") private val botToken: String,
-    @Value("\${m14n.telegram.channel}") englishChannel: String,
-    @Value("\${m14n.telegram.channel-ru}") russianChannel: String,
+    private val channels: TelegramChannels,
 ) {
     private val logger = LoggerFactory.getLogger(TelegramFollowers::class.java)
     private val restClient = RestClient.create(url)
-    private val channels = mapOf("en" to englishChannel, "ru" to russianChannel).filterValues { it.isNotBlank() }
     private val followers = ConcurrentHashMap<String, AtomicLong>()
 
     @Scheduled(fixedDelay = 1, timeUnit = TimeUnit.HOURS)
     fun refresh() {
         if (botToken.isBlank()) return
-        channels.forEach { (language, channel) -> count(channel)?.let { followersOf(language).set(it) } }
+        channels.byLanguage.forEach { (locale, channel) ->
+            count(channel)?.let { followersOf(locale.language).set(it) }
+        }
     }
 
     private fun followersOf(language: String) =
