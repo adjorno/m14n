@@ -27,10 +27,7 @@ Every new kind of video gets its own folder and a line in this table.
 | Only photos that need no credits: public domain or CC0 | We do not name photographers in our posts | 2027-01-01 |
 
 ## Publishing
-- Never name the source of the chart data. "Hot 100" is fine.
-- A person can add songs from the library of the app when posting a video. Long videos can use the free YouTube Audio Library.
-- YouTube blocks a Short of more than a minute if it contains a protected song, so Shorts with music stay under a minute.
-- TikTok accepts drafts from a program, which a person finishes in the app. Public posts from a program need a review by TikTok first.
+How we make and post a video, step by step, is in [`content/videos.md`](../../content/videos.md).
+
+- Before a video is published, the license of every photo in it is checked in `rankings/src/data/photos.json`.
 - The videos show our own analysis, so they do not wait for the question about data rights in the API (#180).
-- Before publishing, check the license of every photo in the video in `rankings/src/data/photos.json`. Some of them still need credits and have to be replaced first.
-- The accounts exist. The plan is in [`content/plan.md`](../../content/plan.md).

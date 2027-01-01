@@ -18,17 +18,6 @@ A first plan: each day has its own kind of post, so that we do not start with an
 - The link belongs in the profile. If the backend posts, a post with a link costs $0.20 instead of $0.015 (#321).
 - #321 plans the song of the day as an automatic post. Compare it with this plan before building it.
 
-## How We Find the Right Length
-We do not know the right length for our videos yet, so we measure it. We publish the same topic in two lengths and compare how much of it people watch and how many follow.
-
-| | First | Then |
-|---|---|---|
-| Instagram | About 2 minutes | Under 60 seconds |
-| YouTube, short | 50 to 58 seconds | 25 to 35 seconds |
-| YouTube, long | 3 to 5 minutes | 10 to 12 minutes, because similar successful videos are that long |
-
-After 5 videos of each length we keep the better one.
-
 ## What We Measure
 What we want to know every day, and what our words mean, is in [`OBSERVABILITY.md`](OBSERVABILITY.md).
 
