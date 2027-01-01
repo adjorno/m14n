@@ -50,7 +50,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 
 There is no Flyway. All scripts are run by hand with `psql`, only with the approval of the maintainer.
 
-All migrations up to `V11` were run on the live database. Update this line only when a new migration was run.
+All migrations up to `V13` were run on the live database. Update this line only when a new migration was run.
 
 The scripts in `scripts/` can be run again at any time. Without `-v apply=yes`, they show what is still missing.
 
