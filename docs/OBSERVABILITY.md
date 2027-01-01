@@ -73,7 +73,7 @@ Every channel sends the same kind of event when someone really uses something: w
 
 | Channel | Event | Sent by |
 |---|---|---|
-| Blog | Click on a song or a channel (#425) | The website |
+| Blog and start page | Page opened, song played, link clicked (#425) | The website |
 | App | Song or list opened | The backend |
 | Developers | How many used the API, as a total of each day | The backend |
 | App and developers | How many IDs are new and how many returned, as a total of each day | The backend |
@@ -95,6 +95,7 @@ We want to know how people use M14N, also when they use it through an AI assista
 | Scanners and crawlers | They mostly open pages or are refused. We count real use, not every request |
 | AI assistants that only connect | We count used functions, not connections |
 | Our own accounts | They are listed in the Railway variable `INTERNAL_USERS`. Their questions to the Telegram bot are marked as `internal`, and the daily totals leave them out. This does not work for the app without signing in |
+| Our own browsers | Open `m14n.com/?internal` once on each device. Its visits are then marked as `internal`, until someone opens `m14n.com/?internal=no`. The browsers inside Telegram or Instagram need it separately |
 | Our own AI assistants and tests | They use the address `/mcp?internal` and are marked as `internal` |
 
 ## Privacy

@@ -10,6 +10,8 @@ This notice applies to m14n.com, to this website for developers (dev.m14n.com), 
 
 We count visits to m14n.com and dev.m14n.com with Cloudflare Web Analytics: which page was opened, which website the visit came from, the country, the browser, the kind of device, and how fast the page loaded. We only see totals. This uses no cookies and does not recognize you when you come back.
 
+On m14n.com, we also count opened pages, played songs and clicked links with PostHog, without cookies. PostHog uses your IP address to recognize the same browser within one day, but does not store it.
+
 On m14n.com you do not need an account.
 
 ## Songs in our articles
@@ -49,7 +51,7 @@ On dev.m14n.com, your browser stores that you are signed in. It also keeps a new
 - **Google Gmail:** the mailbox for these emails
 - **Railway:** the API and its database
 - **Grafana Labs:** usage numbers without names
-- **PostHog:** numbers about the use of our Telegram bot and our functions for AI assistants, stored in the EU
+- **PostHog:** numbers about the use of m14n.com, our Telegram bot and our functions for AI assistants, stored in the EU
 
 Some of these companies are based in the USA, so data can be processed there. If you sign in with GitHub, GitHub learns that you use M14N.
 
