@@ -30,6 +30,7 @@ Decided by the maintainer on 2027-01-01. Each role is a long-running session and
 
 - Once the maintainer and Content Creator agree on a piece of content, Content Creator hands it over without asking again.
 - Content Creator uses the existing sessions and does not start new ones for the same work.
+- Building tasks for the engineers are written as GitHub issues. The maintainer decides when an engineer starts, so other sessions do not send them tasks.
 - The maintainer can give detailed feedback directly in the video and article sessions.
 - The maintainer approves every post and merges every pull request.
 
