@@ -1,6 +1,6 @@
 # Strategy
 
-Details and ideas for our articles, videos and posts. The plan moved to [`content/plan.md`](../content/plan.md). The other parts follow one by one, until this file is empty. State: 2026-12-28.
+Details and ideas for our articles, videos and posts. The plan moved to [`content/plan.md`](../content/plan.md). The other parts follow one by one, until this file is empty.
 
 ## What We Post on X
 A first plan: each day has its own kind of post, so that we do not start with an empty page. An agent prepares all 7 for the week, and the maintainer approves them once.

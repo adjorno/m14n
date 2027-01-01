@@ -16,7 +16,7 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 | Telegram bot | [@M14N_Bot](https://t.me/M14N_Bot) | Part of the backend | C |
 | Discord server | [M14N](https://discord.gg/VXXsFqQPmK), for engineers who love music. The link never expires | By hand (2026-12-30) | C |
 | Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend | C |
-| Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. Two videos are on Instagram | By hand (2027-01-01) | C |
+| Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. | By hand | C |
 | Request numbers | Grafana Cloud, dashboard `m14n-api` | Edited in Grafana, not in the repository yet (#281) | C |
 
 - There is no production environment. `m14n.com` does not resolve, although `Project.md` lists it. `api.m14n.com` is the only backend. (C)
@@ -216,8 +216,8 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 2. **What the MVP has to reach:** #335.
 3. **Developer site:** show what people can build (#330).
 4. **Waiting for the maintainer:** finish the profiles of the channels (#360), get the developer access of X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
-5. **Chart videos** (#224): the template is in `products/social-videos/rankings`. Two videos are on Instagram.
-6. **Website and articles** on `m14n.com` (#359, #388, #383). The next steps are in `content/plan.md`.
+5. **Chart videos** (#224): the template is in `products/social-videos/rankings`.
+6. **Website and articles** on `m14n.com` (#359, #388, #383). The plan is in `content/plan.md`.
 7. **New design** (`design/`): use it on the developer site (#362) and in the app (#363, #364).
 
 Before the public launch: answer the question about data rights (#180) and have the terms checked. Our own videos do not wait for this, because they show our own analysis (decided on 2026-12-28).
