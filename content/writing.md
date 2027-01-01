@@ -23,6 +23,7 @@ How our public texts sound: articles, posts, messages and the texts of our video
 ## Languages
 - **We support Ukraine, everywhere.** We also acknowledge that there is a large Russian-speaking community on the internet. (C)
 - English first. Telegram also has a channel in Ukrainian and one in Russian. (C)
+- **The Telegram bot speaks English, with minimal support for Russian.** It does not learn Ukrainian. (C)
 - We write in Russian only because many people on Telegram speak it. (C)
 - **Russian is a language here, not a country.** Write "Russian-speaking", and never mean Russian people by it. We do not promote anything Russian. (C)
 
