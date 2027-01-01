@@ -64,6 +64,7 @@ SELECT (SELECT count(*) FROM removed) AS removed, (SELECT count(*) FROM added) A
 SELECT count(*) AS links_after FROM artist_relation;
 
 \if :apply
+    SELECT refresh_global_rankings();
     COMMIT;
     \echo Saved.
 \else

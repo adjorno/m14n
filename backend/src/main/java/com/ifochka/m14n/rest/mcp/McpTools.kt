@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component
 class McpTools(
     private val forgottenSongs: ForgottenSongPicker,
     private val songDetails: SongDetailsCatalog,
+    private val calls: McpCallCounter,
 ) {
     @McpTool(
         name = "find_forgotten_songs",
@@ -33,11 +34,16 @@ class McpTools(
         @McpToolParam(description = "Last year in which the songs came out, for example 2003") toYear: Int,
         @McpToolParam(description = "How many songs, 1 to 30. 10 without it", required = false) size: Int?,
     ): List<ForgottenSong> =
-        forgottenSongs.pick(
-            genre = genre,
-            years = fromYear..toYear,
-            size = (size ?: DEFAULT_SIZE).coerceIn(1, MAX_SIZE),
-        )
+        calls.count(
+            function = "find_forgotten_songs",
+            topic = calls.topicOf(genre = genre, fromYear = fromYear, knownGenres = forgottenSongs.genres()),
+        ) {
+            forgottenSongs.pick(
+                genre = genre,
+                years = fromYear..toYear,
+                size = (size ?: DEFAULT_SIZE).coerceIn(1, MAX_SIZE),
+            )
+        }
 
     @McpTool(
         name = "get_song_details",
@@ -55,7 +61,9 @@ class McpTools(
         @McpToolParam(description = "Title of the song or a part of it") title: String,
         @McpToolParam(description = "Name of the artist or a part of it", required = false) artist: String?,
     ): List<SongDetails> =
-        songDetails.find(title = SearchText(title), artist = artist?.takeIf { it.isNotBlank() }?.let(::SearchText))
+        calls.count("get_song_details") {
+            songDetails.find(title = SearchText(title), artist = artist?.takeIf { it.isNotBlank() }?.let(::SearchText))
+        }
 
     private companion object {
         const val DEFAULT_SIZE = 10

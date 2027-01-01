@@ -6,13 +6,13 @@ New products and videos take their values from here. The exact colors, fonts and
 
 ## Name and texts
 
-| | English | Russian |
-|---|---|---|
-| Name | M14N | M14N |
-| Full name | Music Malfunction | Music Malfunction |
-| Slogan | Good music your feed forgot | Not decided yet |
-| One sentence | Hidden gems from any year | Забытые и незамеченные песни любых лет |
-| Headline for landing pages | Hidden gems your feed won't show you. | Not decided yet |
+| | English | Ukrainian | Russian |
+|---|---|---|---|
+| Name | M14N | M14N | M14N |
+| Full name | Music Malfunction | Music Malfunction | Music Malfunction |
+| Slogan | Good music your feed forgot | Not decided yet | Not decided yet |
+| One sentence | Hidden gems from any year | Гарна музика, яку не покажуть алгоритми | Забытые и незамеченные песни любых лет |
+| Headline for landing pages | Hidden gems your feed won't show you. | Not decided yet | Not decided yet |
 
 - "Music Malfunction" is what M14N stands for. It is a longer form of the name, not a slogan.
 - The sentence explains what we do, the slogan does not. Where only one fits, use the sentence. The loading screen of the app shows the slogan.

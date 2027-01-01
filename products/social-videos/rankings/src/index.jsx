@@ -6,7 +6,7 @@ import hits from './data/hits.json';
 import songs from './data/songs.json';
 import { Landscape } from './Landscape';
 import { Portrait } from './Portrait';
-import { FPS, INTRO, LANDSCAPE_INTRO, OUTRO, SECONDS, stretch } from './timing';
+import { aroundPortrait, FPS, LANDSCAPE_INTRO, SECONDS, stretch } from './timing';
 
 // The files made by data/ranking.mjs contain their own title
 const files = import.meta.webpackContext('./data', { recursive: false, regExp: /\.json$/ });
@@ -22,7 +22,8 @@ const VIDEOS = [
         id: 'eras-portrait',
         portrait: true,
         data: stretch(eras, SECONDS['eras-portrait']),
-        title: 'Artists of every era',
+        title: 'Greatest artists of every era',
+        photoBeside: true,
         subtitle: 'Weeks in the top 10 with own songs, fading over time',
     },
     {
@@ -58,7 +59,7 @@ const VIDEOS = [
 registerRoot(() =>
     VIDEOS.map(({ id, portrait, ...props }) => {
         const Video = portrait ? Portrait : Landscape;
-        const around = portrait ? INTRO + 3.33 + OUTRO : LANDSCAPE_INTRO + 5.5;
+        const around = portrait ? aroundPortrait(props.data) : LANDSCAPE_INTRO + 5.5;
         return (
             <Composition
                 key={id}

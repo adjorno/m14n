@@ -11,7 +11,9 @@ class ClientChannelObservationConvention(
     @param:Value("\${m14n.client-channels}") private val knownChannels: Set<String>,
 ) : DefaultServerRequestObservationConvention() {
     override fun getLowCardinalityKeyValues(context: ServerRequestObservationContext): KeyValues {
-        val client = context.carrier?.getHeader(CLIENT_HEADER)?.lowercase()
+        val request = context.carrier
+        // AI assistants do not name themselves.
+        val client = if (request?.requestURI == MCP_PATH) "mcp" else request?.getHeader(CLIENT_HEADER)?.lowercase()
         // The header can contain anything, and every new value would become a metric of its own.
         val channel = client?.takeIf { it in knownChannels } ?: UNKNOWN_CHANNEL
         return super.getLowCardinalityKeyValues(context).and("channel", channel)
@@ -20,5 +22,6 @@ class ClientChannelObservationConvention(
     private companion object {
         const val CLIENT_HEADER = "X-M14N-Client"
         const val UNKNOWN_CHANNEL = "unknown"
+        const val MCP_PATH = "/mcp"
     }
 }

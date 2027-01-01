@@ -1450,5 +1450,90 @@
         "song": "Party Rock Anthem",
         "start": "3:39",
         "why": "Most replayed part on YouTube"
+    },
+    {
+        "name": "Goo Goo Dolls",
+        "song": "Name",
+        "start": "1:19",
+        "why": "First chorus"
+    },
+    {
+        "name": "Sugar Ray",
+        "song": "Every Morning",
+        "start": "1:13",
+        "why": "Most replayed part on YouTube"
+    },
+    {
+        "name": "Creed",
+        "song": "Higher",
+        "start": "1:00",
+        "why": "Most replayed part after the intro, the line with the title"
+    },
+    {
+        "name": "Creed",
+        "song": "With Arms Wide Open",
+        "start": "0:40",
+        "why": "Most replayed part on YouTube, the line with the title"
+    },
+    {
+        "name": "Hoobastank",
+        "song": "The Reason",
+        "start": "0:28",
+        "why": "Most replayed part on YouTube, the opening line"
+    },
+    {
+        "name": "Nickelback",
+        "song": "Photograph",
+        "start": "0:58",
+        "why": "Chorus, a replay peak on YouTube"
+    },
+    {
+        "name": "Finger Eleven",
+        "song": "Paralyzer",
+        "start": "0:12",
+        "why": "Most replayed part on YouTube, the opening riff"
+    },
+    {
+        "name": "Kings of Leon",
+        "song": "Use Somebody",
+        "start": "3:38",
+        "why": "The last verse, until the end of the song",
+        "file": "Kings Of Leon - Use Somebody"
+    },
+    {
+        "name": "Eric Clapton",
+        "song": "I Can't Stand It",
+        "start": "0:31",
+        "why": "Most replayed part on YouTube, the chorus"
+    },
+    {
+        "name": "Foreigner",
+        "song": "Waiting For A Girl Like You",
+        "start": "1:28",
+        "why": "Most replayed part on YouTube, the chorus"
+    },
+    {
+        "name": "Joan Jett & The Blackhearts",
+        "song": "I Love Rock 'N Roll",
+        "start": "0:42",
+        "why": "Most replayed part on YouTube, the chorus"
+    },
+    {
+        "name": "Meat Loaf",
+        "song": "I'd Do Anything For Love (But I Won't Do That)",
+        "start": "5:50",
+        "why": "Most replayed part on YouTube, the line with the title. Long version of 7:41"
+    },
+    {
+        "name": "Foo Fighters",
+        "song": "Learn To Fly",
+        "start": "0:59",
+        "why": "First chorus"
+    },
+    {
+        "name": "blink-182",
+        "song": "All The Small Things",
+        "start": "0:15",
+        "why": "Most replayed part after the intro, the line with the title"
     }
 ]

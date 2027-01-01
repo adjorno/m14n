@@ -15,8 +15,8 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 | Developer site | `dev.m14n.com`, Cloudflare Pages project `m14n-developers-test` | `deploy-developer-site-test.yml`: a merge that touches `developer-site/`, every night, or by hand | C |
 | Telegram bot | [@M14N_Bot](https://t.me/M14N_Bot) | Part of the backend | C |
 | Discord server | [M14N](https://discord.gg/VXXsFqQPmK), for engineers who love music. The link never expires | By hand (2026-12-30) | C |
-| Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend | C |
-| Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. Nothing is published yet | By hand (2026-12-28) | C |
+| Telegram channels | [@m14n_music](https://t.me/m14n_music) (English), [@m14n_music_ua](https://t.me/m14n_music_ua) (Ukrainian), [@m14n_music_ru](https://t.me/m14n_music_ru) (Russian) | Part of the backend. Ukrainian: #489 | C |
+| Accounts for videos and posts | `m14n_music` on Instagram, YouTube and X. TikTok exists too, its exact name was not checked. | By hand | C |
 | Request numbers | Grafana Cloud, dashboard `m14n-api` | Edited in Grafana, not in the repository yet (#281) | C |
 
 - There is no production environment. `m14n.com` does not resolve, although `Project.md` lists it. `api.m14n.com` is the only backend. (C)
@@ -50,13 +50,14 @@ Facts that are not obvious from the code. How to maintain this file: see `Collab
 
 There is no Flyway. All scripts are run by hand with `psql`, only with the approval of the maintainer.
 
-All migrations up to `V9` were run on the live database. Update this line only when a new migration was run.
+All migrations up to `V11` were run on the live database. Update this line only when a new migration was run.
 
 The scripts in `scripts/` can be run again at any time. Without `-v apply=yes`, they show what is still missing.
 
 - A song has exactly one performer. A duet is its own artist with its own songs.
 - A relation in `artist_relation` is only between two artists, the duet and one of its artists. It never contains a song.
 - Artists without a song are fine. The rankings only use chart positions.
+- A song of several artists counts for each of them in the artist ranking. The points are split by the number of linked artists, at least by 2. The joint name keeps its full points.
 
 No script in the repository is waiting to be run. What still has to be done:
 - The trends of the corrected weeks were not generated again, and the JSON files still contain the wrong values (#304). (C)
@@ -82,6 +83,18 @@ No script in the repository is waiting to be run. What still has to be done:
 | `track` | A song with its one performer. The same title by another performer is another song |
 | `artist_relation` | Connects a duet with its artists. Without it, nobody could tell that "Drake & Future" has something to do with Drake. Each pair is stored once, without songs |
 | `duplicate_track`, `duplicate_artist` | Other spellings of a song or artist, so that new charts do not create a duplicate again |
+
+**People behind the artists**
+
+| Table | Why it exists |
+|---|---|
+| `person` | A real person with first and last name and gender, as a source gives them. Without a real name, only the name they are known by |
+| `artist_person` | Connects a person with their artists, for example with a band and a solo career |
+| `artist_voice` | Whether the voice is female, male, both, or depends on the song (`varies`). No row means unknown. A duet has the voices of its artists |
+
+- Voice and gender are separate: a male DJ often has women singing on his songs.
+- Only the voice is public. Real names and gender stay out of the API and of public repositories.
+- The files for the import are private, next to the backups on the Windows PC. (C, 2026-12-31)
 
 **Calculated, can be created again**
 
@@ -121,7 +134,7 @@ Only names, never values.
 - Database: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`
 - Firebase: `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT_JSON`, `FB_WEB_API_KEY`
 - Grafana: `OTLP_METRICS_ENABLED`, `OTLP_METRICS_URL`, `OTLP_METRICS_AUTHORIZATION`
-- Telegram: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL`, `TELEGRAM_CHANNEL_RU`
+- Telegram: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL`, `TELEGRAM_CHANNEL_RU`, `TELEGRAM_CHANNEL_UA`
 - MCP: `MCP_ENABLED`, and optional and not set `MCP_REQUESTS_PER_MINUTE` (600 without it)
 - Others: `SPRING_PROFILES_ACTIVE`, `PLAY_INTEGRITY_ALLOWED_PACKAGES`, `RAILPACK_JDK_VERSION`, `RAILPACK_GRADLE_VERSION`
 - Optional and not set: `ACCESS_TOKEN_LIFETIME` (7 days without it)
@@ -147,8 +160,8 @@ Only names, never values.
 | One access token for one week in the trial phase | A simple start. The data model allows several | 2026-12-26 |
 | Two versions of a model: database and `libraries/m14n-api` | No more copied models | 2026-12-26 |
 | Telegram first for music fans, then X, then perhaps WhatsApp | Telegram is free. X reaches Western Europe and North America | 2026-12-26 |
-| Bot and channels in English and Russian | A large part of the Telegram audience does not speak English | 2026-12-26 |
-| The Russian Telegram channel stands on its own. Texts for music fans in English do not mention it, and it does not link to the English channel | It is only there for the Russian-speaking people on Telegram. English readers have no use for it | 2026-12-30 |
+| Telegram channels in English, Ukrainian and Russian. The bot speaks English, with minimal support for Russian, and does not learn Ukrainian | A large part of the Telegram audience does not speak English | 2027-01-01 |
+| The Russian-language Telegram channel stands on its own. Texts for music fans in English do not mention it, and it does not link to the English channel | It is only there for the Russian-speaking people on Telegram. English readers have no use for it | 2026-12-30 |
 | The bot runs inside the backend | The cheapest way that goes live fastest | 2026-12-26 |
 | Public texts never name the source of the chart data. "Hot 100" is fine | The source may change | 2026-12-26 |
 | Regular jobs run on GitHub Actions, the backup on the Windows PC | The logs there are public, and backups contain personal data | 2026-12-25 |
@@ -203,8 +216,8 @@ Updated: Kotlin 2.5.0, Compose Multiplatform 1.12.2, Compose adaptive 1.3.0, Gra
 2. **What the MVP has to reach:** #335.
 3. **Developer site:** show what people can build (#330).
 4. **Waiting for the maintainer:** finish the profiles of the channels (#360), get the developer access of X (#321), upload the pictures of the Telegram bot and channels (#310), test whether a YouTube link plays inside Telegram (#325).
-5. **Chart videos** (#224): the template is in `products/social-videos/rankings`. The maintainer renders and checks the videos. They are published only after `m14n.com` works.
-6. **Website and articles** on `m14n.com` (#359, #388, #383). The next steps are in `docs/STRATEGY.md`.
+5. **Chart videos** (#224): the template is in `products/social-videos/rankings`.
+6. **Website and articles** on `m14n.com` (#359, #388, #383). The plan is in `content/plan.md`.
 7. **New design** (`design/`): use it on the developer site (#362) and in the app (#363, #364).
 
 Before the public launch: answer the question about data rights (#180) and have the terms checked. Our own videos do not wait for this, because they show our own analysis (decided on 2026-12-28).

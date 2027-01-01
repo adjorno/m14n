@@ -1,0 +1,53 @@
+---
+import Play from "../../components/Play.astro";
+import Reply from "../../components/Reply.astro";
+import Songs from "../../components/Songs.astro";
+import ArticlePage from "../../layouts/Article.astro";
+import { songName, type Song } from "../../songs";
+
+export const article = {
+  title: "Hidden dance gems of the 2000s: ten songs the Hot 100 missed",
+  description: "Ten dance songs, one for each year from 2000 to 2009. One of them stayed in the dance chart for a full year, and none of them ever entered the Hot 100.",
+  date: "2026-12-31",
+  genre: "Dance",
+  decade: "2000s",
+};
+
+const club = "Club";
+const radio = "Dance radio";
+const songs: Song[] = [
+  { year: 2000, title: "Love One Another", artist: "Amber", weeks: 18, best: 1, chart: club, audio: "WkFFgxCr3Lo", spotify: "7d3lLolR7U95VJsxhOZ6xM", apple: "1604633681?i=1604633686", why: "Number 1 for one week in December 2000. Amber already had four songs in the Hot 100 by then, but this one never got in." },
+  { year: 2001, title: "Feel The Beat", artist: "Darude", weeks: 28, best: 5, chart: club, audio: "rRBQaPY0SKs", spotify: "464Q6gFqBPItwWNZF8WbjR", apple: "338332132?i=338332289", why: "Yes, the \"Sandstorm\" one. \"Sandstorm\" entered the Hot 100 in July 2001. \"Feel The Beat\" left the club chart in May and came back in December for 15 more weeks." },
+  { year: 2002, title: "Addicted To Bass", artist: "Puretone", weeks: 23, best: 1, chart: club, audio: "NZ4gFzZOFRI", spotify: "6HV4jwHrovGzss1rijtwRF", apple: "1847639771?i=1847639777", why: "It came in February, was gone by the summer, and returned in August. In October it was number 1." },
+  { year: 2003, title: "As The Rush Comes", artist: "Motorcycle", weeks: 45, best: 1, chart: radio, audio: "FGH8rnraxoE", spotify: "6TBDaSHwcjMPqkGbVYqAfk", apple: "1594411891?i=1594411892", why: "35 of its 45 weeks were in the top 10, and three of them at number 1." },
+  { year: 2004, title: "I Like It", artist: "Narcotic Thrust", weeks: 27, best: 5, chart: radio, audio: "kq1iZ9cWeAI", spotify: "2ImBZyxZFNhMnPks8GyIsY", apple: "1453374932?i=1453374933", why: "12 of its 27 weeks were in the top 10. It got as high as number 5, for one week." },
+  { year: 2005, title: "The Creeps", artist: "Camille Jones", weeks: 27, best: 13, chart: club, audio: "7UK-mGo1wR8", spotify: "4G4aFKOyo9e3i2iQ7Shn2M", apple: "6829267600?i=6829267601", why: "It left the club chart in December 2005 and came back more than a year later. The version here is the one with Fedde Le Grand, who is on this list again in 2007." },
+  { year: 2006, title: "I Need Someone", artist: "Ralph Falcon", weeks: 27, best: 2, chart: club, audio: "TUVvW6b5hAM", spotify: "5xBUupvMjfIi8MB7jvCF6r", apple: "1677418870?i=1677418872", why: "It climbed for 15 weeks to reach number 2, and stayed there for one. The song takes its time too: almost nine minutes." },
+  { year: 2007, title: "Let Me Think About It", artist: "Ida Corr vs Fedde Le Grand", weeks: 52, best: 1, chart: radio, audio: "uTv5Em-Lxtk", spotify: "7AYnMWFgdrhTikKOVUPQQp", apple: "645663990?i=645664201", why: "A full year without a break, with six weeks at number 1." },
+  { year: 2008, title: "Every Word", artist: "Ercola feat. Daniella", weeks: 46, best: 1, chart: radio, audio: "3wm1KhRG0YQ", spotify: "7FCCAMxlSYsKdjWdsJNyOL", apple: "1217010902?i=1217011604", why: "It needed 20 weeks to get to number 1, and 37 of its 46 weeks were in the top 10." },
+  { year: 2009, title: "Infinity 2008", artist: "Guru Josh Project", weeks: 27, best: 1, chart: radio, audio: "jzy2dgEUOhY", spotify: "3aQz0z86zrKjd1mcZlonxE", apple: "281099322?i=281099353", why: "Europe was faster: it was a top 3 download there in November 2008, half a year before American dance radio picked it up. This year was a tie: \"Ghosts 'N Stuff\" by Deadmau5 also stayed for 27 weeks. I took \"Infinity 2008\" because it was number 1 for two weeks, not one." },
+];
+const letMeThink = songs.find(({ year }) => year === 2007)!;
+---
+<ArticlePage article={article}>
+  <p>"Just Dance" by Lady Gaga stayed in the dance radio chart for 44 weeks. "Let Me Think About It" by Ida Corr stayed for 52. Lady Gaga went to number 1 of the Hot 100. Ida Corr never entered it.</p>
+  <div class="inline"><Play video={letMeThink.audio} song={songName(letMeThink)} wide /></div>
+  <p>Between 2000 and 2009, 2,864 songs entered the club or the dance radio chart, and more than four out of five never made it into the Hot 100. Four of those stayed longer than "Just Dance". Three are on this list. The fourth is "Feel Your Love" by Kim Sozzi. In 2008, "Every Word" by Ercola stayed one week longer, and I took only one song for each year.</p>
+
+  <h2>One song for each year</h2>
+  <p>For each year, this is the longest-running dance song that never entered the Hot 100.</p>
+  <Songs songs={songs} />
+
+  <h2>Your turn</h2>
+  <p>Which dance song from these years do you still play that nobody around you knows?</p>
+  <Reply {...article} />
+
+  <h2>How I counted</h2>
+  <ul>
+    <li>I used two charts: what DJs played in clubs, and what dance radio stations played. The radio chart in my data starts in August 2003, so the first three songs come from the clubs.</li>
+    <li>A song belongs to the year in which it first entered one of the two charts. All its later weeks count too.</li>
+    <li>I took the song that stayed longest in one of the two charts. I did not add the weeks of both together.</li>
+    <li>"Never entered the Hot 100" means not a single week in any year, up to the day I wrote this.</li>
+    <li>The club chart often counts remixes. The version you hear on this page can be a different one.</li>
+  </ul>
+</ArticlePage>

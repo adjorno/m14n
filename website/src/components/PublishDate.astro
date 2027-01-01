@@ -1,0 +1,5 @@
+---
+const { date } = Astro.props;
+const text = new Date(date).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+---
+<time datetime={date}>{text}</time>
