@@ -15,7 +15,7 @@ The places where people can find us. The list can grow. (C)
 | YouTube | Landscape videos. First test 3 to 5 minutes, then 10 to 12 (P) |
 | Telegram | The bot can answer, the channels can only post. One channel each in English, Ukrainian and Russian |
 | X | |
-| TikTok | |
+| TikTok | Portrait videos. Under 60 seconds is safer, because of the music |
 | Threads | |
 | Discord | For developers |
 | Our app | |
