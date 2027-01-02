@@ -37,19 +37,39 @@ class GoogleYouTubeChannel(
             ?.subscriberCount
 
     override fun videosOn(day: LocalDate): List<VideoDay> {
-        val report = get<Report>(
-            "$analyticsUrl/reports?ids={channel}&startDate={day}&endDate={day}&dimensions=$VIDEO" +
-                "&metrics={metrics}&sort=-views&maxResults=$MAX_VIDEOS",
-            mapOf("channel" to "channel==MINE", "day" to day, "metrics" to METRICS),
-        )
-        val names = report?.columnHeaders.orEmpty().map { it.name }
-        val videos = report?.rows.orEmpty().map { names.zip(it).toMap() }
+        val videos = report(day = day, dimension = VIDEO, metrics = "$VIEWS,$REACTIONS")
         if (videos.isEmpty()) return emptyList()
         val titles = titles(videos.map { it.getValue(VIDEO).toString() })
         return videos.map { video ->
             val id = video.getValue(VIDEO).toString()
             VideoDay(id = id, title = titles[id] ?: id, numbers = video - VIDEO)
         }
+    }
+
+    override fun sourcesOn(day: LocalDate): List<ViewsFrom> = viewsBy("insightTrafficSourceType", day)
+
+    override fun countriesOn(day: LocalDate): List<ViewsFrom> = viewsBy("country", day)
+
+    private fun viewsBy(
+        dimension: String,
+        day: LocalDate,
+    ): List<ViewsFrom> =
+        report(day = day, dimension = dimension, metrics = VIEWS).map {
+            ViewsFrom(origin = it.getValue(dimension).toString(), numbers = it - dimension)
+        }
+
+    private fun report(
+        day: LocalDate,
+        dimension: String,
+        metrics: String,
+    ): List<Map<String, Any>> {
+        val report = get<Report>(
+            "$analyticsUrl/reports?ids={channel}&startDate={day}&endDate={day}&dimensions={dimension}" +
+                "&metrics={metrics}&sort=-views&maxResults=$MAX_ROWS",
+            mapOf("channel" to "channel==MINE", "day" to day, "dimension" to dimension, "metrics" to metrics),
+        )
+        val names = report?.columnHeaders.orEmpty().map { it.name }
+        return report?.rows.orEmpty().map { names.zip(it).toMap() }
     }
 
     private fun titles(ids: List<String>): Map<String, String> =
@@ -127,11 +147,11 @@ class GoogleYouTubeChannel(
         const val VIDEO = "video"
 
         // A view of a Short counts as soon as it starts. Engaged views leave out everyone who swiped it away.
-        const val METRICS =
-            "views,engagedViews,averageViewPercentage,estimatedMinutesWatched,likes,comments,shares,subscribersGained"
+        const val VIEWS = "views,engagedViews,averageViewPercentage,estimatedMinutesWatched"
+        const val REACTIONS = "likes,comments,shares,subscribersGained"
 
         // YouTube answers with the titles of at most 50 videos.
-        const val MAX_VIDEOS = 50
+        const val MAX_ROWS = 50
         val TIMEOUT: Duration = Duration.ofSeconds(10)
     }
 }
