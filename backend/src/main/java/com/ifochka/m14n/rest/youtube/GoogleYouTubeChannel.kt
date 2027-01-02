@@ -125,7 +125,10 @@ class GoogleYouTubeChannel(
 
     private companion object {
         const val VIDEO = "video"
-        const val METRICS = "views,likes,comments,shares,subscribersGained,estimatedMinutesWatched"
+
+        // A view of a Short counts as soon as it starts. Engaged views leave out everyone who swiped it away.
+        const val METRICS =
+            "views,engagedViews,averageViewPercentage,estimatedMinutesWatched,likes,comments,shares,subscribersGained"
 
         // YouTube answers with the titles of at most 50 videos.
         const val MAX_VIDEOS = 50
