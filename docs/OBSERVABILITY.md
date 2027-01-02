@@ -80,7 +80,7 @@ Every channel sends the same kind of event when someone really uses something: w
 | Telegram bot | Question | The backend, without any information about the person |
 | Telegram channels | Followers of each channel, once a day | The backend |
 | AI assistants | Function used | The backend, without any information about the person |
-| YouTube | Subscribers, and for each video the views, likes, comments, shares, new subscribers and minutes watched of a day, four days later. We may keep them as long as the owner of the channel allows it. If the permission ends, we delete them | The backend |
+| YouTube | Subscribers, and for each video the views, engaged views (people who kept watching, this is real use), average part watched, minutes watched, likes, comments, shares and new subscribers of a day, four days later. We may keep them as long as the owner of the channel allows it. If the permission ends, we delete them | The backend |
 | Instagram, TikTok | Totals of each week | By hand at first |
 
 - **Why PostHog:** it compares all channels in one place, can leave out our own tests, keeps events for one year and is free up to 1 million events a month (checked in its documentation on 2026-12-30). Our own table would need charts and comparisons that we would have to build.
