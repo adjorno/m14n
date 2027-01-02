@@ -28,19 +28,26 @@ class YouTubeNumbers(
                     UsageEvent(name = "followers counted", channel = YOUTUBE, details = mapOf("followers" to it)),
                 )
             }
-            recordVideos(LocalDate.now(ZoneOffset.UTC).minusDays(DAYS_UNTIL_COMPLETE))
+            recordDay(LocalDate.now(ZoneOffset.UTC).minusDays(DAYS_UNTIL_COMPLETE))
         } catch (e: RestClientException) {
             // The message of the exception can contain parts of the answer, such as an access token.
             logger.warn("The numbers of YouTube could not be read: {}", e.javaClass.simpleName)
         }
     }
 
-    private fun recordVideos(day: LocalDate) {
+    private fun recordDay(day: LocalDate) {
         val noon = day.atTime(LocalTime.NOON).toInstant(ZoneOffset.UTC)
-        channel.videosOn(day).forEach { video ->
-            val details = video.numbers + mapOf("video" to video.id, "title" to video.title)
-            usage.record(UsageEvent(name = "video watched", channel = YOUTUBE, details = details, time = noon))
+
+        fun send(
+            name: String,
+            details: Map<String, Any>,
+        ) = usage.record(UsageEvent(name = name, channel = YOUTUBE, details = details, time = noon))
+
+        channel.videosOn(day).forEach {
+            send("video watched", it.numbers + mapOf("video" to it.id, "title" to it.title))
         }
+        channel.sourcesOn(day).forEach { send("views by source", it.numbers + mapOf("source" to it.origin)) }
+        channel.countriesOn(day).forEach { send("views by country", it.numbers + mapOf("country" to it.origin)) }
     }
 
     private companion object {
